@@ -295,7 +295,450 @@ function FestivalScene() {
   );
 }
 
+// --- Tết: cành mai vàng, đèn lồng đỏ, bao lì xì, pháo hoa, cánh mai rơi ---
+
+// Một bông mai 5 cánh, vẽ quanh gốc (0,0) rồi dời tới (x,y).
+function Blossom({ x, y, r, turn = 0 }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${turn})`}>
+      {[0, 72, 144, 216, 288].map((a) => (
+        <ellipse
+          key={a}
+          cx="0"
+          cy={-r * 0.55}
+          rx={r * 0.42}
+          ry={r * 0.56}
+          transform={`rotate(${a})`}
+          fill="#ffcf33"
+          stroke="#f0a21c"
+          strokeWidth="0.6"
+        />
+      ))}
+      <circle r={r * 0.24} fill="#e07b10" />
+      {[20, 92, 164, 236, 308].map((a) => (
+        <circle key={a} cx={Math.cos((a * Math.PI) / 180) * r * 0.36} cy={Math.sin((a * Math.PI) / 180) * r * 0.36} r={r * 0.07} fill="#a64b06" />
+      ))}
+    </g>
+  );
+}
+
+const MAI_BLOSSOMS = [
+  [300, 30, 12, 10], [262, 50, 10, 40], [228, 72, 13, 5], [194, 90, 11, 30],
+  [158, 106, 12, 15], [118, 122, 9, 50], [84, 134, 10, 20], [268, 86, 10, 60],
+  [252, 118, 11, 25], [234, 150, 9, 45], [188, 44, 10, 35], [166, 132, 10, 12],
+  [148, 164, 9, 55], [214, 168, 8, 18],
+];
+const MAI_BUDS = [[58, 146], [170, 30], [222, 172], [140, 176], [280, 64], [100, 126]];
+
+function MaiBranch() {
+  return (
+    <div className="ev-mai">
+      <svg viewBox="0 0 360 200" fill="none" aria-hidden="true">
+        <g stroke="#4a2615" strokeLinecap="round">
+          <path d="M360 16C318 26 282 40 246 60" strokeWidth="7" />
+          <path d="M246 60C210 80 176 98 140 112" strokeWidth="5" />
+          <path d="M140 112C112 122 86 132 58 146" strokeWidth="3" />
+          <path d="M282 40C272 68 262 96 250 122" strokeWidth="3.5" />
+          <path d="M250 122C244 140 236 156 222 170" strokeWidth="2" />
+          <path d="M210 80C200 60 188 44 170 30" strokeWidth="3" />
+          <path d="M176 98C170 126 160 150 142 174" strokeWidth="2.5" />
+        </g>
+        {MAI_BUDS.map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="3.6" fill="#f5b52a" stroke="#4a2615" strokeWidth="0.8" />
+        ))}
+        {MAI_BLOSSOMS.map(([x, y, r, t]) => (
+          <Blossom key={`${x}-${y}`} x={x} y={y} r={r} turn={t} />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+function RedLantern({ left, top, scale, delay }) {
+  return (
+    <div className="ev-lantern ev-lantern--tet" style={{ left, top, "--ev-lantern-scale": scale, animationDelay: `${delay}s` }}>
+      <svg width="52" height="104" viewBox="0 0 52 104" fill="none" aria-hidden="true">
+        <line x1="26" y1="0" x2="26" y2="18" stroke="#f2c14e" strokeWidth="1.4" opacity="0.8" />
+        <rect x="16" y="16" width="20" height="6" rx="2" fill="#f2c14e" />
+        <ellipse cx="26" cy="44" rx="22" ry="22" fill="#e0262f" />
+        <ellipse cx="26" cy="44" rx="11" ry="22" stroke="#ffd36b" strokeWidth="0.9" opacity="0.55" />
+        <path d="M26 22v44" stroke="#ffd36b" strokeWidth="0.9" opacity="0.55" />
+        <path d="M5 38h42M5 50h42" stroke="#ffd36b" strokeWidth="0.9" opacity="0.35" />
+        <rect x="16" y="64" width="20" height="6" rx="2" fill="#f2c14e" />
+        <circle cx="26" cy="74" r="2.4" fill="#f2c14e" />
+        <path d="M21 76l1 22M26 76v26M31 76l-1 22" stroke="#e0262f" strokeWidth="1.6" />
+      </svg>
+    </div>
+  );
+}
+
+function LiXi({ left, top, scale, delay, tilt }) {
+  return (
+    <div className="ev-kit ev-lixi" style={{ left, top, "--ev-kit-scale": scale, animationDelay: `${delay}s`, rotate: `${tilt}deg` }}>
+      <svg width="30" height="40" viewBox="0 0 30 40" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="28" height="38" rx="3" fill="#e0262f" stroke="#f2c14e" strokeWidth="1.4" />
+        <path d="M1.5 4l13.5 11L28.5 4" stroke="#f2c14e" strokeWidth="1.2" opacity="0.8" />
+        <circle cx="15" cy="24" r="6" fill="#f2c14e" />
+        <rect x="12.5" y="21.5" width="5" height="5" rx="0.6" fill="#e0262f" transform="rotate(45 15 24)" />
+      </svg>
+    </div>
+  );
+}
+
+function Firework({ left, top, size, delay, color }) {
+  return (
+    <div className="ev-firework" style={{ left, top, width: size, height: size, animationDelay: `${delay}s` }}>
+      <svg viewBox="-50 -50 100 100" fill="none" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, i) => {
+          const a = (i / 14) * Math.PI * 2;
+          const c = Math.cos(a);
+          const s = Math.sin(a);
+          return (
+            <g key={i}>
+              <line x1={c * 14} y1={s * 14} x2={c * 38} y2={s * 38} stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx={c * 45} cy={s * 45} r="2.4" fill={color} />
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+// Dải "mây" bán nguyệt nối nhau — hoa văn hay gặp trên thiệp/câu đối Tết.
+function cloudRow(y, r, count) {
+  let d = `M0 110V${y}`;
+  for (let i = 0; i < count; i++) d += `a${r} ${r} 0 0 1 ${r * 2} 0`;
+  return `${d}V110z`;
+}
+
+function TetScene() {
+  return (
+    <>
+      <Firework left="62%" top="2%" size="84px" delay={0} color="#ffd36b" />
+      <Firework left="84%" top="40%" size="70px" delay={1.6} color="#ff9aa8" />
+      <Firework left="74%" top="-6%" size="60px" delay={2.9} color="#fff0c2" />
+
+      <MaiBranch />
+
+      <RedLantern left="4%" top="-12%" scale={0.8} delay={0.4} />
+      <RedLantern left="72%" top="-10%" scale={0.95} delay={0} />
+      <RedLantern left="86%" top="-4%" scale={0.7} delay={1.3} />
+
+      <LiXi left="76%" top="46%" scale={1} delay={0.5} tilt={-12} />
+      <LiXi left="93%" top="34%" scale={0.85} delay={1.8} tilt={14} />
+
+      {Array.from({ length: 16 }, (_, i) => (
+        <span
+          key={i}
+          className="ev-petal"
+          style={{
+            left: `${(i * 37 + 11) % 100}%`,
+            animationDelay: `${(i % 8) * 1.2}s`,
+            animationDuration: `${10 + (i % 5) * 1.8}s`,
+          }}
+        >
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
+            <ellipse cx="7" cy="7" rx="4.2" ry="6" fill="#ffcf33" opacity="0.9" />
+          </svg>
+        </span>
+      ))}
+
+      <svg className="ev-baseline ev-baseline--short" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d={cloudRow(78, 30, 20)} fill="#f2c14e" opacity="0.16" />
+        <path d={cloudRow(96, 20, 30)} fill="#3a0508" opacity="0.45" />
+      </svg>
+    </>
+  );
+}
+
+// --- Tất niên: đốm sáng vàng bay lên, hai ly champagne cụng nhau, pháo vàng ---
+
+function Bokeh({ count = 18, color = "255, 220, 140" }) {
+  return (
+    <>
+      {Array.from({ length: count }, (_, i) => {
+        const size = 10 + ((i * 7) % 5) * 7;
+        return (
+          <span
+            key={i}
+            className="ev-bokeh"
+            style={{
+              left: `${(i * 23 + 5) % 100}%`,
+              width: `${size}px`,
+              height: `${size}px`,
+              background: `radial-gradient(circle, rgba(${color}, 0.7) 0%, rgba(${color}, 0) 70%)`,
+              animationDelay: `${(i % 9) * -1.7}s`,
+              animationDuration: `${12 + (i % 5) * 2.4}s`,
+            }}
+          />
+        );
+      })}
+    </>
+  );
+}
+
+function Flute({ x, tilt }) {
+  return (
+    <g transform={`rotate(${tilt} ${x} 100)`}>
+      <path d={`M${x - 11} 8h22c0 24-4 36-11 38-7-2-11-14-11-38z`} fill="#fff3cf" opacity="0.18" stroke="#f3d58a" strokeWidth="1.4" />
+      <path d={`M${x - 9.5} 18h19c-1 16-4 25-9.5 27-5.5-2-8.5-11-9.5-27z`} fill="#f2c14e" opacity="0.85" />
+      <circle cx={x - 3} cy="28" r="1.3" fill="#fff6dc" />
+      <circle cx={x + 2} cy="35" r="1" fill="#fff6dc" />
+      <path d={`M${x} 46v46`} stroke="#f3d58a" strokeWidth="1.8" />
+      <ellipse cx={x} cy="94" rx="12" ry="3" fill="#f3d58a" />
+    </g>
+  );
+}
+
+function GalaScene() {
+  return (
+    <>
+      <Sky stars={22} />
+      <Bokeh />
+      <Firework left="60%" top="4%" size="80px" delay={0.3} color="#f3d58a" />
+      <Firework left="88%" top="52%" size="60px" delay={2.2} color="#ffffff" />
+      <div className="ev-glasses">
+        <svg viewBox="0 0 120 110" fill="none" aria-hidden="true">
+          <Flute x={44} tilt={-14} />
+          <Flute x={76} tilt={14} />
+          <path d="M60 2v8M54 6l-4-4M66 6l4-4" stroke="#fff3cf" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      </div>
+      <svg className="ev-baseline ev-baseline--short" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="galaGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#c99a2e" stopOpacity="0" />
+            <stop offset="1" stopColor="#c99a2e" stopOpacity="0.28" />
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="110" fill="url(#galaGlow)" />
+        <path d="M0 100h1200" stroke="#e3cf9a" strokeWidth="1" opacity="0.4" strokeDasharray="2 10" />
+      </svg>
+    </>
+  );
+}
+
+// --- Valentine: tim bay lên + bóng bay hình tim ---
+
+const HEART = "M20 35C8 26 2 19 2 12a8.5 8.5 0 0 1 18-4 8.5 8.5 0 0 1 18 4c0 7-6 14-18 23z";
+
+function HeartBalloon({ left, top, scale, delay, color }) {
+  return (
+    <div className="ev-kit" style={{ left, top, "--ev-kit-scale": scale, animationDelay: `${delay}s` }}>
+      <svg width="40" height="84" viewBox="0 0 40 84" fill="none" aria-hidden="true">
+        <path d={HEART} fill={color} />
+        <path d="M9 12a6 6 0 0 1 6-5" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+        <path d="M20 35c-3 10 4 18-1 28s3 14 1 20" stroke="#ffd6e2" strokeWidth="1" opacity="0.7" />
+      </svg>
+    </div>
+  );
+}
+
+function HeartScene() {
+  const pinks = ["#ff8fb1", "#ff5c8a", "#ffc2d4", "#ffffff"];
+  return (
+    <>
+      <Bokeh count={10} color="255, 170, 200" />
+      {Array.from({ length: 18 }, (_, i) => {
+        const size = 10 + ((i * 5) % 4) * 5;
+        return (
+          <span
+            key={i}
+            className="ev-heart"
+            style={{
+              left: `${(i * 31 + 7) % 100}%`,
+              animationDelay: `${(i % 9) * -1.5}s`,
+              animationDuration: `${9 + (i % 5) * 1.8}s`,
+            }}
+          >
+            <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+              <path d={HEART} fill={pinks[i % pinks.length]} opacity="0.75" />
+            </svg>
+          </span>
+        );
+      })}
+      <HeartBalloon left="72%" top="10%" scale={1.2} delay={0} color="#ff3d71" />
+      <HeartBalloon left="84%" top="22%" scale={1} delay={1.2} color="#ff8fb1" />
+      <HeartBalloon left="93%" top="6%" scale={0.85} delay={2.1} color="#ffffff" />
+      <svg className="ev-baseline ev-baseline--short" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110V70c160 28 320-12 480 4s340 26 480 0 180-14 240-4v40z" fill="#ff8fb1" opacity="0.18" />
+      </svg>
+    </>
+  );
+}
+
+// --- 2/9: sao vàng lớn, cờ đuôi nheo, pháo hoa ---
+
+function starPath(cx, cy, R, r) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const rad = i % 2 === 0 ? R : r;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    pts.push(`${(cx + Math.cos(a) * rad).toFixed(1)} ${(cy + Math.sin(a) * rad).toFixed(1)}`);
+  }
+  return `M${pts.join("L")}z`;
+}
+
+// Dây cờ võng xuống giữa: y = top + sag·(1 − ((x−600)/600)²)
+function Bunting({ top, sag, offset, colors }) {
+  const yAt = (x) => top + sag * (1 - ((x - 600) / 600) ** 2);
+  let line = `M0 ${yAt(0)}`;
+  for (let x = 40; x <= 1200; x += 40) line += `L${x} ${yAt(x).toFixed(1)}`;
+  const flags = [];
+  for (let x = offset, i = 0; x < 1200; x += 56, i++) {
+    const y = yAt(x);
+    flags.push(<path key={x} d={`M${x - 15} ${y.toFixed(1)}L${x + 15} ${yAt(x + 15).toFixed(1)}L${x} ${(y + 34).toFixed(1)}z`} fill={colors[i % colors.length]} />);
+  }
+  return (
+    <>
+      <path d={line} stroke="#ffe28a" strokeWidth="1.5" fill="none" opacity="0.8" />
+      {flags}
+    </>
+  );
+}
+
+function FlagScene() {
+  return (
+    <>
+      <Firework left="58%" top="20%" size="84px" delay={0} color="#ffe28a" />
+      <Firework left="70%" top="56%" size="64px" delay={1.5} color="#ffffff" />
+      <Firework left="94%" top="58%" size="56px" delay={2.8} color="#ffd400" />
+      <div className="ev-bigstar">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d={starPath(50, 52, 48, 19)} fill="#ffd400" />
+        </svg>
+      </div>
+      <svg className="ev-bunting" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+        <Bunting top={-4} sag={34} offset={20} colors={["#ffd400", "#ffffff", "#ffd400", "#7a0a06"]} />
+      </svg>
+      <svg className="ev-baseline ev-baseline--short" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110V82c200 16 400 16 600 0s400-16 600 0v28z" fill="#6e0905" opacity="0.45" />
+      </svg>
+    </>
+  );
+}
+
+// --- 20/10: hoa sen trên mặt nước + cánh hoa rơi ---
+
+function Lotus({ left, width, flip }) {
+  const petal = "M60 64C49 50 49 30 60 16c11 14 11 34 0 48z";
+  return (
+    <div className="ev-lotus" style={{ left, width, transform: flip ? "scaleX(-1)" : undefined }}>
+      <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
+        <ellipse cx="60" cy="70" rx="52" ry="9" fill="#7fb796" />
+        <path d="M60 70l40-6" stroke="#5f9a78" strokeWidth="1.2" />
+        {[-58, 58, -32, 32].map((a) => (
+          <path key={a} d={petal} transform={`rotate(${a} 60 64)`} fill="#f6b6c2" stroke="#e1899b" strokeWidth="0.8" />
+        ))}
+        {[-14, 14, 0].map((a) => (
+          <path key={a} d={petal} transform={`rotate(${a} 60 64)`} fill="#ee8ca0" stroke="#d2566b" strokeWidth="0.8" />
+        ))}
+        <ellipse cx="60" cy="52" rx="7" ry="4" fill="#f5c84c" />
+      </svg>
+    </div>
+  );
+}
+
+function LotusScene() {
+  return (
+    <>
+      {Array.from({ length: 16 }, (_, i) => (
+        <span
+          key={i}
+          className="ev-petal"
+          style={{
+            left: `${(i * 41 + 3) % 100}%`,
+            animationDelay: `${(i % 8) * 1.3}s`,
+            animationDuration: `${12 + (i % 5) * 2}s`,
+          }}
+        >
+          <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M7 0c3 3.5 4.5 6 4.5 8.2A4.6 4.6 0 0 1 7 13a4.6 4.6 0 0 1-4.5-4.8C2.5 6 4 3.5 7 0z" fill="#ee8ca0" opacity="0.8" />
+          </svg>
+        </span>
+      ))}
+      <svg className="ev-baseline ev-baseline--short" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110V74c120 14 240 14 360 0s240-14 360 0 240 14 360 0 120-10 120-6v42z" fill="#9cc9b4" opacity="0.35" />
+        <path d="M0 110V90c150 12 300 12 450 0s300-12 450 0 300 10 300 6v14z" fill="#7fb796" opacity="0.35" />
+      </svg>
+      <Lotus left="62%" width="clamp(70px, 9vw, 120px)" />
+      <Lotus left="76%" width="clamp(50px, 6vw, 84px)" flip />
+      <Lotus left="88%" width="clamp(60px, 8vw, 104px)" />
+    </>
+  );
+}
+
+// --- Halloween: trăng cam, dơi bay ngang, nhện thả tơ, bí ngô phát sáng ---
+
+const BAT =
+  "M30 10C27 4 24 3 22 3l1 4C18 3 10 1 2 3c4 3 5 7 4 11 4-3 8-3 11 0 2-3 5-3 7 0 2-2 4-2 6 2 2-4 4-4 6-2 2-3 5-3 7 0 3-3 7-3 11 0-1-4 0-8 4-11-8-2-16 0-21 4l1-4c-2 0-5 1-8 7z";
+
+function Pumpkin({ left, width }) {
+  return (
+    <div className="ev-pumpkin" style={{ left, width }}>
+      <svg viewBox="0 0 80 64" fill="none" aria-hidden="true">
+        <path d="M40 12c0-6 3-10 8-11" stroke="#3f6b2a" strokeWidth="4" strokeLinecap="round" />
+        <ellipse cx="22" cy="38" rx="18" ry="22" fill="#d9600b" />
+        <ellipse cx="58" cy="38" rx="18" ry="22" fill="#d9600b" />
+        <ellipse cx="40" cy="38" rx="20" ry="24" fill="#f07a12" />
+        <path d="M27 30l7 6h-10zM53 30l3 6H46z" fill="#ffd36b" />
+        <path d="M24 46c6 6 26 6 32 0l-4 2-3-3-4 4-4-4-4 4-4-4-3 3z" fill="#ffd36b" />
+      </svg>
+    </div>
+  );
+}
+
+function SpookyScene() {
+  return (
+    <>
+      <Sky stars={24} />
+      <div className="ev-moon">
+        <svg width="150" height="150" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+          <circle cx="75" cy="75" r="50" fill="#f6a43a" opacity="0.25" />
+          <circle cx="75" cy="75" r="44" fill="#ffc46b" />
+          <circle cx="60" cy="64" r="7" fill="#f0a44a" opacity="0.6" />
+          <circle cx="88" cy="86" r="5" fill="#f0a44a" opacity="0.55" />
+        </svg>
+      </div>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <span
+          key={i}
+          className="ev-bat"
+          style={{ top: `${8 + ((i * 17) % 48)}%`, animationDelay: `${i * -3.4}s`, animationDuration: `${14 + (i % 3) * 3}s` }}
+        >
+          <svg width={58 - i * 6} height={25 - i * 2.6} viewBox="0 0 60 26" aria-hidden="true">
+            <path d={BAT} fill="#0a0612" />
+          </svg>
+        </span>
+      ))}
+      <div className="ev-spider">
+        <svg width="30" height="120" viewBox="0 0 30 120" fill="none" aria-hidden="true">
+          <path d="M15 0v96" stroke="#e9dcff" strokeWidth="0.8" opacity="0.6" />
+          <g stroke="#0a0612" strokeWidth="1.6" strokeLinecap="round">
+            <path d="M15 102l-10-6-3 4M15 104l-11 1-2 4M15 106l-10 6-1 4M15 102l10-6 3 4M15 104l11 1 2 4M15 106l10 6 1 4" />
+          </g>
+          <ellipse cx="15" cy="104" rx="5.5" ry="7" fill="#0a0612" />
+          <circle cx="13" cy="101" r="1" fill="#f07a12" />
+          <circle cx="17" cy="101" r="1" fill="#f07a12" />
+        </svg>
+      </div>
+      <svg className="ev-baseline ev-baseline--short" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110V76c140-22 300-18 460 0s320 20 460 2 220-16 280-8v40z" fill="#0a0612" opacity="0.65" />
+      </svg>
+      <Pumpkin left="66%" width="clamp(54px, 6vw, 80px)" />
+      <Pumpkin left="80%" width="clamp(40px, 4.5vw, 60px)" />
+    </>
+  );
+}
+
 const SCENES = {
+  tet: TetScene,
+  gala: GalaScene,
+  heart: HeartScene,
+  flag: FlagScene,
+  lotus: LotusScene,
+  spooky: SpookyScene,
   lantern: LanternScene,
   snow: SnowScene,
   mountain: MountainScene,

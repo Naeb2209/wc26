@@ -22,7 +22,10 @@ export default async function EventsPage({ searchParams }) {
   const allYears = eventsByYear();
   const flat = allYears.flatMap(([, list]) => list);
   const types = [...new Set(flat.map((e) => e.type))];
-  const upcoming = flat.filter((e) => e.status === "upcoming");
+  // Dòng thời gian xếp mới -> cũ, còn "sắp diễn ra" thì gần nhất đứng đầu.
+  const upcoming = flat
+    .filter((e) => e.status === "upcoming")
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
   // Bộ lọc chỉ áp cho dòng thời gian; khối "sắp diễn ra" luôn hiện đủ.
   const years = allYears
