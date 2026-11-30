@@ -4,7 +4,8 @@ import SideRail from "@/components/SideRail";
 import Footer from "@/components/Footer";
 import AuthProvider from "@/components/hub/AuthProvider";
 import { railEventThemes, railMenus } from "@/lib/railMenus";
-import { currentSeason, railSeason } from "@/lib/season";
+import { currentSeason, railSeason, stickerSeason } from "@/lib/season";
+import SeasonSticker from "@/components/SeasonSticker";
 
 export const metadata = {
   title: "DC42 Hub",
@@ -39,6 +40,7 @@ export default function RootLayout({ children }) {
           <SideRail menus={railMenus()} eventThemes={railEventThemes()} season={railSeason()} />
           <div className="flex-grow flex flex-col">{children}</div>
           <Footer />
+          <SeasonSticker season={stickerSeason()} />
         </AuthProvider>
         <Analytics />
       </body>

@@ -25,9 +25,8 @@ const KIND_ICON = { session: "groups", event: "celebration", match: "sports_socc
 
 export default function HomePage() {
   const hub = getHub();
-  // Mùa lễ (Noel, Tết…): chip đầu hero dẫn tới trang sự kiện của dịp + minh hoạ nhỏ ở góc.
+  // Mùa lễ (Noel, Tết…): chip đầu hero dẫn tới trang sự kiện của dịp.
   const fest = currentSeason();
-  const festArt = fest?.theme.art?.empty || null;
   const feed = upcomingFeed(7);
   const next = feed[0];
   const running = tournaments().filter((t) => t.status === "running");
@@ -86,10 +85,6 @@ export default function HomePage() {
           canh giữa; hoạt động gần nhất nằm trong khung kính mờ ngay dưới, chân hero là nút cuộn. */}
       <header className="ewc-hero">
         <HeroBackdrop image={heroImage()} />
-        {festArt ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={festArt} alt="" aria-hidden="true" className="season-hero-art" />
-        ) : null}
         <div className="mx-auto flex min-h-[420px] w-full max-w-container-max flex-col items-center justify-center gap-9 px-margin-mobile pb-8 pt-14 text-center md:min-h-[540px] md:px-margin-desktop md:pb-10 md:pt-20">
           <div className="flex w-full max-w-4xl flex-col items-center">
             {fest?.event ? (
