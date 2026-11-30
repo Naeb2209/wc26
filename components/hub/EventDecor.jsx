@@ -80,31 +80,97 @@ function LanternScene() {
   );
 }
 
+// --- Giáng sinh: kiểu vẽ nét theo bộ minh hoạ "Christmas Dolty" (nền kem, đỏ, vàng kim,
+// nét nâu). Dây châu treo mép trên, bông tuyết + dấu sao vẽ nét rơi chậm, đồi tuyết viền nâu.
+
+const INK = "#3a2424";
+
+// Bông tuyết vẽ nét: 3 trục + nhánh nhỏ ở đầu mỗi trục.
+function DoodleFlake({ color }) {
+  return (
+    <svg viewBox="-12 -12 24 24" fill="none" aria-hidden="true">
+      <g stroke={color} strokeWidth="1.6" strokeLinecap="round">
+        {[0, 60, 120].map((a) => (
+          <g key={a} transform={`rotate(${a})`}>
+            <path d="M0 -10V10M-3 -8l3 3 3-3M-3 8l3-3 3 3" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+// Dấu sao 8 tia mảnh như trong hình.
+function DoodleSpark({ color }) {
+  return (
+    <svg viewBox="-10 -10 20 20" fill="none" aria-hidden="true">
+      <path d="M0-9V9M-9 0H9M-6-6l12 12M6-6L-6 6" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+// Dây châu võng ngang mép trên hero: dây nâu + quả châu đỏ/vàng viền nâu.
+function OrnamentGarland() {
+  const yAt = (x) => 6 + 26 * Math.sin((x / 1200) * Math.PI * 3) ** 2;
+  let rope = `M0 ${yAt(0)}`;
+  for (let x = 20; x <= 1200; x += 20) rope += `L${x} ${yAt(x).toFixed(1)}`;
+  const balls = [];
+  for (let x = 70, i = 0; x < 1200; x += 130, i++) {
+    const y = yAt(x);
+    const len = 10 + (i % 3) * 8;
+    const fill = ["#c8102e", "#e0b25a", "#ffffff"][i % 3];
+    const r = 9 + (i % 2) * 3;
+    balls.push(
+      <g key={x} className="ev-bauble" style={{ transformOrigin: `${x}px ${y}px`, animationDelay: `${(i % 5) * -0.9}s` }}>
+        <path d={`M${x} ${y}v${len}`} stroke={INK} strokeWidth="1.2" />
+        <rect x={x - 3.5} y={y + len - 1} width="7" height="5" rx="1" fill="#e0b25a" stroke={INK} strokeWidth="1.1" />
+        <circle cx={x} cy={y + len + 4 + r} r={r} fill={fill} stroke={INK} strokeWidth="1.4" />
+        <path
+          d={`M${x - r * 0.55} ${y + len + 4 + r * 0.7}q${r * 0.55} ${r * 0.5} ${r * 1.1} 0`}
+          stroke={fill === "#ffffff" ? "#c8102e" : "#ffffff"}
+          strokeWidth="1.2"
+          fill="none"
+          opacity="0.85"
+        />
+      </g>
+    );
+  }
+  return (
+    <svg className="ev-garland" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <path d={rope} stroke={INK} strokeWidth="1.4" fill="none" />
+      {balls}
+    </svg>
+  );
+}
+
 function SnowScene() {
   return (
     <>
-      {Array.from({ length: 34 }, (_, i) => {
-        const size = 3 + ((i * 5) % 4);
+      <OrnamentGarland />
+      {Array.from({ length: 22 }, (_, i) => {
+        const size = 10 + ((i * 5) % 4) * 3;
+        const spark = i % 3 === 1;
         return (
           <span
             key={i}
-            className="ev-flake"
+            className="ev-flake ev-flake--doodle"
             style={{
-              left: `${(i * 29) % 100}%`,
+              left: `${(i * 29 + 4) % 100}%`,
               width: `${size}px`,
               height: `${size}px`,
-              animationDelay: `${(i % 11) * 0.9}s`,
-              animationDuration: `${9 + (i % 6) * 1.6}s`,
-              opacity: 0.35 + (i % 4) * 0.15,
+              animationDelay: `${(i % 11) * -1.4}s`,
+              animationDuration: `${13 + (i % 6) * 2}s`,
+              opacity: 0.55 + (i % 3) * 0.15,
             }}
-          />
+          >
+            {spark ? <DoodleSpark color="#d9a441" /> : <DoodleFlake color="#c8102e" />}
+          </span>
         );
       })}
-      <svg className="ev-baseline" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M120 140 150 40 180 140zM95 140 150 62 205 140z" fill="#08201a" opacity="0.5" />
-        <path d="M1010 140 1046 26 1082 140zM980 140 1046 54 1112 140z" fill="#08201a" opacity="0.45" />
-        <path d="M0 140V96c90 18 180 6 300 14s210-14 320-8 200 16 320 6 180-16 260-6v38z" fill="#f5fbf7" opacity="0.14" />
-        <path d="M0 140V116c110 14 210 2 330 8s220-12 330-6 190 14 300 4 150-12 240-4v22z" fill="#f5fbf7" opacity="0.2" />
+      <svg className="ev-baseline ev-baseline--short" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110V72c120-20 240-20 380 0s280 22 420 2 260-22 400-4v40z" fill="#ffffff" />
+        <path d="M0 72c120-20 240-20 380 0s280 22 420 2 260-22 400-4" stroke={INK} strokeWidth="1.4" fill="none" vectorEffect="non-scaling-stroke" />
+        <path d="M0 110V92c160-14 320-10 500 2s360 10 700-4v20z" fill="#f3e7d6" />
       </svg>
     </>
   );
@@ -310,11 +376,12 @@ function Blossom({ x, y, r, turn = 0 }) {
           ry={r * 0.56}
           transform={`rotate(${a})`}
           fill="#ffcf33"
-          stroke="#f0a21c"
-          strokeWidth="0.6"
+          stroke="#3f2415"
+          strokeWidth="1.1"
         />
       ))}
-      <circle r={r * 0.24} fill="#e07b10" />
+      {/* Viền nâu đậm cùng kiểu hoạt hình với mèo múa lân / đầu lân (bộ Vecteezy). */}
+      <circle r={r * 0.24} fill="#e07b10" stroke="#3f2415" strokeWidth="0.9" />
       {[20, 92, 164, 236, 308].map((a) => (
         <circle key={a} cx={Math.cos((a * Math.PI) / 180) * r * 0.36} cy={Math.sin((a * Math.PI) / 180) * r * 0.36} r={r * 0.07} fill="#a64b06" />
       ))}
@@ -344,7 +411,7 @@ function MaiBranch() {
           <path d="M176 98C170 126 160 150 142 174" strokeWidth="2.5" />
         </g>
         {MAI_BUDS.map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r="3.6" fill="#f5b52a" stroke="#4a2615" strokeWidth="0.8" />
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="3.6" fill="#f5b52a" stroke="#3f2415" strokeWidth="1.1" />
         ))}
         {MAI_BLOSSOMS.map(([x, y, r, t]) => (
           <Blossom key={`${x}-${y}`} x={x} y={y} r={r} turn={t} />
@@ -412,21 +479,69 @@ function cloudRow(y, r, count) {
   return `${d}V110z`;
 }
 
-function TetScene() {
+// Vị trí đèn lồng ảnh (theme.art.lanterns): treo từ mép trên, tránh cột chữ bên trái và
+// hình minh hoạ lớn ở góc phải.
+const LANTERN_SPOTS = [
+  { left: "2.5%", height: 92, delay: 0.4 },
+  { left: "54%", height: 118, delay: 0 },
+  { left: "63%", height: 86, delay: 1.3 },
+  { left: "46%", height: 74, delay: 2.1 },
+];
+
+// Hero căn giữa (TetLayout): chữ ở giữa nên đèn dạt ra hai mép.
+const LANTERN_SPOTS_CENTER = [
+  { left: "3%", height: 112, delay: 0.4 },
+  { left: "12%", height: 84, delay: 1.6 },
+  { left: "84%", height: 84, delay: 0.9 },
+  { left: "92.5%", height: 112, delay: 0 },
+];
+
+function TetScene({ art, variant }) {
+  const lanterns = art?.lanterns;
+  const center = variant === "center";
+  const spots = center ? LANTERN_SPOTS_CENTER : LANTERN_SPOTS;
   return (
     <>
-      <Firework left="62%" top="2%" size="84px" delay={0} color="#ffd36b" />
+      <Firework left={center ? "22%" : "62%"} top="2%" size="84px" delay={0} color="#ffd36b" />
       <Firework left="84%" top="40%" size="70px" delay={1.6} color="#ff9aa8" />
-      <Firework left="74%" top="-6%" size="60px" delay={2.9} color="#fff0c2" />
+      <Firework left={center ? "70%" : "74%"} top="-6%" size="60px" delay={2.9} color="#fff0c2" />
 
       <MaiBranch />
+      {center ? (
+        <div className="ev-mai-mirror">
+          <MaiBranch />
+        </div>
+      ) : null}
 
-      <RedLantern left="4%" top="-12%" scale={0.8} delay={0.4} />
-      <RedLantern left="72%" top="-10%" scale={0.95} delay={0} />
-      <RedLantern left="86%" top="-4%" scale={0.7} delay={1.3} />
+      {lanterns?.length ? (
+        lanterns.slice(0, spots.length).map((src, i) => {
+          const s = spots[i];
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={src}
+              src={src}
+              alt=""
+              className="ev-lantern-img"
+              style={{ left: s.left, height: `${s.height}px`, animationDelay: `${s.delay}s` }}
+            />
+          );
+        })
+      ) : (
+        <>
+          <RedLantern left="4%" top="-12%" scale={0.8} delay={0.4} />
+          <RedLantern left="72%" top="-10%" scale={0.95} delay={0} />
+          <RedLantern left="86%" top="-4%" scale={0.7} delay={1.3} />
+        </>
+      )}
 
-      <LiXi left="76%" top="46%" scale={1} delay={0.5} tilt={-12} />
-      <LiXi left="93%" top="34%" scale={0.85} delay={1.8} tilt={14} />
+      {/* Có hình minh hoạ lớn (vd mèo tung lì xì) thì thôi bao lì xì SVG cho đỡ rối. */}
+      {art?.hero ? null : (
+        <>
+          <LiXi left="76%" top="46%" scale={1} delay={0.5} tilt={-12} />
+          <LiXi left="93%" top="34%" scale={0.85} delay={1.8} tilt={14} />
+        </>
+      )}
 
       {Array.from({ length: 16 }, (_, i) => (
         <span
@@ -748,12 +863,12 @@ const SCENES = {
   festival: FestivalScene,
 };
 
-export default function EventDecor({ decor }) {
+export default function EventDecor({ decor, art, variant }) {
   const Scene = SCENES[decor];
   if (!Scene) return null;
   return (
     <div className="ev-decor" aria-hidden="true">
-      <Scene />
+      <Scene art={art} variant={variant} />
     </div>
   );
 }

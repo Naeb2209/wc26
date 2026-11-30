@@ -98,7 +98,7 @@ export default function RankingPage() {
       </Section>
 
       <div className="bg-[#f5f5f5]">
-        <section className="mx-auto w-full max-w-container-max px-margin-mobile py-12 md:px-margin-desktop md:py-16">
+        <section id="chuyen-can" className="mx-auto w-full max-w-container-max scroll-mt-6 px-margin-mobile py-12 md:px-margin-desktop md:py-16">
           <CenteredTitle title={`Vua chuyên cần ${year}`} hint={`Người có mặt nhiều buổi giao lưu nhất trong năm.${resetNote}`} />
 
           {attendance.length === 0 ? (
@@ -139,7 +139,7 @@ export default function RankingPage() {
         </section>
       </div>
 
-      <Section title="Vua phá lưới cộng dồn" hint="Tính trên các giải có dữ liệu bàn thắng từng trận.">
+      <Section id="vua-pha-luoi" title="Vua phá lưới cộng dồn" hint="Tính trên các giải có dữ liệu bàn thắng từng trận.">
         {scorers.length === 0 ? (
           <EmptyState icon="sports_soccer" title="Chưa có dữ liệu bàn thắng" />
         ) : (
@@ -178,7 +178,7 @@ export default function RankingPage() {
       </Section>
 
       <div className="bg-[#f5f5f5]">
-        <section className="mx-auto w-full max-w-container-max px-margin-mobile py-12 md:px-margin-desktop md:py-16">
+        <section id="danh-hieu" className="mx-auto w-full max-w-container-max scroll-mt-6 px-margin-mobile py-12 md:px-margin-desktop md:py-16">
           <CenteredTitle title="Phòng danh hiệu" hint="Mọi huy chương và giải thưởng DC mang về, xếp theo năm." />
           <div className="mt-10 flex flex-col gap-12">
             {honours.map(([y, list]) => (
@@ -201,6 +201,7 @@ export default function RankingPage() {
       </div>
 
       <Section
+        id="fantasy"
         title="Fantasy"
         hint="Phần chơi cùng các giải lớn. Chi tiết nằm trong Thể thao › Bóng đá › Fantasy."
       >

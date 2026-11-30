@@ -893,6 +893,2369 @@ body {
   }
 }
 
+/* ============================================================
+   Bố cục riêng trang Tết (components/events/tet/TetLayout.jsx)
+   Đỏ son + vàng kim + giấy điều kem. Mỗi dịp lớn có thể có bố cục riêng,
+   không bắt buộc chung khuôn với trang sự kiện mặc định.
+   ============================================================ */
+
+/* 1. Hero căn giữa với khung viền vàng kép */
+.tet-hero {
+  min-height: clamp(460px, 62vh, 620px);
+  display: flex;
+  align-items: center;
+}
+
+.tet-hero__frame {
+  position: absolute;
+  inset: 14px;
+  z-index: 1;
+  border: 2px solid rgba(242, 193, 78, 0.75);
+  border-radius: 18px;
+  outline: 1px solid rgba(242, 193, 78, 0.35);
+  outline-offset: 5px;
+  pointer-events: none;
+}
+
+.tet-hero__brush {
+  margin-top: 0.6rem;
+  /* Xuống dòng cân 2 nửa ("Chúc Mừng / Năm Mới"), không để một chữ lẻ ở dòng dưới. */
+  text-wrap: balance;
+  font-size: clamp(54px, 9vw, 112px);
+  line-height: 1.05;
+  color: #ffd36b;
+  background: linear-gradient(180deg, #fff1b8 0%, #f2c14e 55%, #d8962a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 10px rgba(60, 0, 0, 0.45));
+}
+
+.tet-hero__title {
+  margin-top: 0.4rem;
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2.6vw, 30px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ev-hero-ink);
+}
+
+.tet-hero__mascot {
+  position: absolute;
+  z-index: 5;
+  right: clamp(16px, 7vw, 120px);
+  bottom: 6px;
+  width: clamp(118px, 13vw, 190px);
+  height: auto;
+  pointer-events: none;
+  /* Viền trắng kiểu sticker cho khớp các con dê cắt từ tấm sticker (đã có viền trắng sẵn). */
+  filter: drop-shadow(3px 0 0 #ffffff) drop-shadow(-3px 0 0 #ffffff) drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff) drop-shadow(0 6px 10px rgba(40, 0, 0, 0.35));
+}
+
+/* Dê bên trái (cắt từ tấm sticker) đã có viền trắng sẵn -> chỉ giữ bóng đổ. */
+.tet-hero__mascot--left {
+  filter: drop-shadow(0 6px 10px rgba(40, 0, 0, 0.35));
+}
+
+.tet-hero__mascot--left {
+  right: auto;
+  left: clamp(16px, 7vw, 120px);
+  bottom: 28px;
+  width: clamp(90px, 9vw, 140px);
+  rotate: -8deg;
+}
+
+/* Bong bóng thoại của linh vật dê: "Chúc mừng năm mới!". */
+.tet-hero__bubble {
+  position: absolute;
+  z-index: 6;
+  /* Thấp, bên trái chân mèo: dưới hàng chip, không đè dòng mô tả ở giữa hero. */
+  right: calc(clamp(16px, 7vw, 120px) + clamp(110px, 11vw, 170px));
+  bottom: clamp(48px, 4.5vw, 72px);
+  padding: 6px 16px 8px;
+  border-radius: 18px;
+  border: 2px solid #3f2415;
+  background: #fff6e0;
+  color: #a3141c;
+  font-size: 22px;
+  line-height: 1.1;
+  white-space: nowrap;
+  rotate: -6deg;
+  box-shadow: 3px 3px 0 rgba(63, 36, 21, 0.35);
+  pointer-events: none;
+}
+
+/* Đuôi bong bóng chĩa sang phải, về phía mèo */
+.tet-hero__bubble::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background: #fff6e0;
+  border-top: 2px solid #3f2415;
+  border-right: 2px solid #3f2415;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 900px) {
+  .tet-hero__bubble {
+    display: none;
+  }
+}
+
+.ev-mai-mirror {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 900px) {
+  .tet-hero__mascot--left {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Điện thoại: mèo ra giữa chân hero, nhỏ lại; khối chữ chừa pb-48 phía dưới cho mèo. */
+  .tet-hero__mascot {
+    right: 50%;
+    translate: 50% 0;
+    width: 96px;
+  }
+  .tet-hero__frame {
+    inset: 8px;
+  }
+}
+
+/* 2. Giấy điều kem: câu đối + tờ lịch */
+.tet-paper {
+  background-color: #fdf4e2;
+  background-image: radial-gradient(rgba(200, 22, 30, 0.07) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.tet-paper--album {
+  border-top: 1px solid #f1d9a6;
+}
+
+.tet-scroll {
+  justify-self: center;
+  width: min(100%, 260px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tet-scroll__rod {
+  width: 112%;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8a5a1c 0%, #5a3510 100%);
+  box-shadow: 0 3px 6px rgba(60, 20, 0, 0.3);
+}
+
+.tet-scroll__paper {
+  width: 100%;
+  min-height: 210px;
+  padding: 26px 20px;
+  background: linear-gradient(180deg, #c8161e 0%, #a3141c 100%);
+  border-left: 3px solid #f2c14e;
+  border-right: 3px solid #f2c14e;
+  text-align: center;
+  box-shadow: inset 0 0 0 6px rgba(242, 193, 78, 0.18);
+}
+
+.tet-scroll__label {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f3d48b;
+}
+
+.tet-scroll__main {
+  margin-top: 12px;
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #fff6e0;
+}
+
+.tet-scroll__sub {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #f3d48b;
+}
+
+/* Tờ lịch xé */
+.tet-cal {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 300px);
+  padding: 30px 22px 22px;
+  border-radius: 14px;
+  background: #ffffff;
+  border-top: 10px solid #c8161e;
+  box-shadow: 0 18px 40px rgba(120, 20, 0, 0.18), 0 2px 0 #f1d9a6;
+  text-align: center;
+  rotate: -1.5deg;
+}
+
+.tet-cal__rings {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 120px;
+  height: 18px;
+  translate: -50% 0;
+  background: radial-gradient(circle at 12px 9px, #5a3510 5px, transparent 6px) 0 0 / 32px 18px repeat-x;
+}
+
+.tet-cal__head {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8f0e14;
+}
+
+.tet-cal__day {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 104px;
+  line-height: 1;
+  color: #c8161e;
+}
+
+.tet-cal__weekday {
+  font-weight: 700;
+  font-size: 15px;
+  color: #3a1a1f;
+}
+
+.tet-cal__lunar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #f1d9a6;
+  font-weight: 700;
+  font-size: 14px;
+  color: #8f0e14;
+}
+
+.tet-cal__lunar span {
+  display: block;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: #7d4a50;
+}
+
+.tet-countdown {
+  margin-top: 14px;
+  padding: 12px 8px 10px;
+  border-radius: 10px;
+  background: #8f0e14;
+  color: #fff6e0;
+}
+
+.tet-countdown__label {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f3d48b;
+}
+
+.tet-countdown__grid {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.tet-countdown__num {
+  display: block;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #ffd36b;
+}
+
+.tet-countdown__unit {
+  font-size: 11px;
+  color: #f3d48b;
+}
+
+.tet-countdown__wish {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #ffd36b;
+}
+
+.tet-card {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #f1d9a6;
+  box-shadow: 0 8px 20px rgba(120, 20, 0, 0.06);
+}
+
+.tet-card__title {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8f0e14;
+}
+
+.tet-program__row {
+  display: flex;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #f1d9a6;
+}
+
+.tet-program__row:last-child {
+  border-bottom: 0;
+}
+
+.tet-program__time {
+  width: 56px;
+  flex: none;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  color: #c8161e;
+}
+
+/* 3. Bốc lì xì */
+.tet-lixi-section {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #b3161e 0%, #7a0b10 70%);
+}
+
+.tet-lixi-section__deco {
+  position: absolute;
+  bottom: 18px;
+  width: clamp(90px, 10vw, 150px);
+  height: auto;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+.tet-lixi-section__deco--left {
+  left: clamp(12px, 4vw, 64px);
+  rotate: -10deg;
+}
+
+.tet-lixi-section__deco--right {
+  right: clamp(12px, 4vw, 64px);
+  rotate: 8deg;
+}
+
+@media (max-width: 900px) {
+  .tet-lixi-section__deco {
+    display: none;
+  }
+}
+
+.tet-section-brush {
+  font-size: clamp(38px, 5.5vw, 60px);
+  line-height: 1.1;
+  color: #ffd36b;
+}
+
+.tet-section-brush--ink {
+  text-align: center;
+  color: #a3141c;
+}
+
+.lixi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 132px));
+  justify-content: center;
+  gap: 18px;
+}
+
+@media (max-width: 640px) {
+  .lixi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.lixi {
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.lixi:focus-visible {
+  outline: 3px solid #ffd36b;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.lixi__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lixi:hover:not(.lixi--open) .lixi__inner {
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+.lixi--open .lixi__inner {
+  transform: rotateY(180deg);
+}
+
+.lixi__front,
+.lixi__back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 2px solid #f2c14e;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 10px 22px rgba(40, 0, 0, 0.35);
+}
+
+.lixi__front {
+  overflow: hidden;
+  background: linear-gradient(160deg, #e0262f 0%, #b3121b 100%);
+}
+
+.lixi__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44%;
+  background: linear-gradient(160deg, #ee434a 0%, #c51a22 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+  filter: drop-shadow(0 2px 0 #f2c14e);
+}
+
+.lixi__seal {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-top: 12%;
+  border-radius: 999px;
+  background: #c8161e;
+  border: 2px solid #f2c14e;
+}
+
+.lixi__hint {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ffd36b;
+}
+
+.lixi__back {
+  padding: 10px;
+  transform: rotateY(180deg);
+  background: radial-gradient(circle at 50% 40%, #fffaf0 0%, #fbefd8 100%);
+}
+
+.lixi__wish {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #8f0e14;
+}
+
+@media (max-width: 640px) {
+  .lixi__seal {
+    width: 30px;
+    height: 30px;
+  }
+  .lixi__seal svg {
+    width: 18px;
+    height: 18px;
+  }
+  .lixi__hint {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .lixi__wish {
+    font-size: 11.5px;
+  }
+}
+
+.lixi-reset {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #f2c14e;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd36b;
+  transition: background-color 0.16s ease;
+}
+
+.lixi-reset:hover {
+  background: rgba(242, 193, 78, 0.15);
+}
+
+/* 4. Album khung vàng như tranh treo ngày Tết */
+.tet-frame {
+  padding: 8px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f7d77e 0%, #c9952e 50%, #f2c14e 100%);
+  box-shadow: 0 10px 22px rgba(120, 60, 0, 0.18);
+}
+
+.tet-frame > * {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lixi__inner {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Bố cục riêng trang Noel (components/events/noel/NoelLayout.jsx)
+   Kiểu thiệp vẽ tay theo bộ Christmas Dolty: nền kem, viền nét nâu,
+   đổ bóng lệch kiểu sticker; đỏ #c8102e, xanh thông #2f6b4f, vàng #d9a441.
+   ============================================================ */
+/* Không đặt min-height: màn hẹp/cao sẽ đẩy ba hình xuống đáy, hở một khoảng trống lớn dưới
+   dòng mô tả. Hero ôm vừa nội dung, ba hình đứng ngay dưới chữ. */
+.noel-hero {
+  display: flex;
+  flex-direction: column;
+}
+
+.noel-hero__hand {
+  margin-top: 0.3rem;
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 1.1;
+  color: #c8102e;
+  text-shadow: 3px 3px 0 rgba(217, 164, 65, 0.35);
+}
+
+.noel-hero__title {
+  margin-top: 0.3rem;
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 2.3vw, 26px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #3a2424;
+}
+
+.noel-hero__scene {
+  position: relative;
+  z-index: 5;
+  margin-top: auto;
+  padding-top: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0px, 2vw, 28px);
+  margin-bottom: -6px;
+  pointer-events: none;
+}
+
+.noel-hero__art {
+  height: auto;
+  user-select: none;
+}
+
+.noel-hero__art--main {
+  width: clamp(200px, 27vw, 370px);
+}
+
+.noel-hero__art--side {
+  width: clamp(104px, 15vw, 210px);
+  margin-bottom: 10px;
+}
+
+/* Điện thoại: ba hình phải vừa 375px, không bị cắt mép. */
+@media (max-width: 640px) {
+  .noel-hero__art--main {
+    width: 178px;
+  }
+  .noel-hero__art--side {
+    width: 82px;
+  }
+}
+
+.noel-paper {
+  background-color: #fdf8f1;
+  background-image: radial-gradient(rgba(58, 36, 36, 0.07) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Vé mời mép răng cưa */
+.noel-ticket {
+  position: relative;
+  display: flex;
+  max-width: 880px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 2px solid #3a2424;
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 #c8102e;
+}
+
+.noel-ticket__stub {
+  position: relative;
+  flex: none;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 22px 10px;
+  border-radius: 16px 0 0 16px;
+  border-right: 2px dashed #3a2424;
+  background: #c8102e;
+  color: #ffffff;
+}
+
+/* Hai khấc tròn ở hai đầu đường xé */
+.noel-ticket__stub::before,
+.noel-ticket__stub::after {
+  content: "";
+  position: absolute;
+  right: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #fdf8f1;
+  border: 2px solid #3a2424;
+}
+
+.noel-ticket__stub::before {
+  top: -14px;
+}
+
+.noel-ticket__stub::after {
+  bottom: -14px;
+}
+
+.noel-ticket__admit {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #ffe9b0;
+}
+
+.noel-ticket__date {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.noel-ticket__year {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.noel-ticket__body {
+  flex: 1;
+  min-width: 0;
+  padding: 22px 28px;
+}
+
+@media (max-width: 640px) {
+  .noel-ticket {
+    flex-direction: column;
+  }
+  .noel-ticket__stub {
+    width: auto;
+    flex-direction: row;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px 16px 0 0;
+    border-right: 0;
+    border-bottom: 2px dashed #3a2424;
+  }
+  .noel-ticket__stub::before,
+  .noel-ticket__stub::after {
+    right: auto;
+    top: auto;
+    bottom: -13px;
+  }
+  .noel-ticket__stub::before {
+    left: -14px;
+  }
+  .noel-ticket__stub::after {
+    right: -14px;
+  }
+  .noel-ticket__date {
+    font-size: 34px;
+  }
+  .noel-ticket__body {
+    padding: 20px;
+  }
+}
+
+.noel-label {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8f0a20;
+}
+
+.noel-value {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 17px;
+  color: #3a2424;
+}
+
+.noel-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #7a5548;
+}
+
+.noel-card {
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #3a2424;
+  box-shadow: 4px 4px 0 #2f6b4f;
+}
+
+.noel-card__title {
+  font-size: 28px;
+  line-height: 1.1;
+  color: #c8102e;
+}
+
+.noel-program__row {
+  display: flex;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #ecd9c6;
+}
+
+.noel-program__row:last-child {
+  border-bottom: 0;
+}
+
+.noel-program__time {
+  width: 56px;
+  flex: none;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  color: #2f6b4f;
+}
+
+.noel-section-title {
+  font-size: clamp(40px, 5.5vw, 60px);
+  line-height: 1.1;
+  text-align: center;
+  color: #c8102e;
+}
+
+@media (min-width: 768px) {
+  .noel-section-title--left {
+    text-align: left;
+  }
+}
+
+/* Lịch Advent trên nền xanh thông */
+.noel-advent-section {
+  background-color: #24543f;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
+}
+
+.noel-advent-section .noel-section-title {
+  color: #fdf8f1;
+  text-shadow: 3px 3px 0 rgba(200, 16, 46, 0.55);
+}
+
+.noel-advent-section__sub {
+  font-size: 15px;
+  color: #cfe3d6;
+}
+
+.noel-advent-section__art {
+  width: clamp(90px, 10vw, 130px);
+  height: auto;
+  border-radius: 999px;
+  background: #fdf8f1;
+  padding: 6px;
+  border: 2px solid #3a2424;
+}
+
+@media (max-width: 640px) {
+  .noel-advent-section__art {
+    display: none;
+  }
+}
+
+.noel-advent__note {
+  margin-bottom: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: #f3e7d6;
+}
+
+.noel-advent {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .noel-advent {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.noel-door {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  padding: 6px;
+  border-radius: 12px;
+  border: 2px solid #3a2424;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+/* Ba màu hộp quà, mỗi màu một màu ruy băng tương phản (--ribbon). */
+.noel-door--c0 {
+  --ribbon: #f2c14e;
+  background-color: #c8102e;
+  color: #ffffff;
+}
+
+.noel-door--c1 {
+  --ribbon: #c8102e;
+  background-color: #fdf8f1;
+  color: #3a2424;
+}
+
+.noel-door--c2 {
+  --ribbon: #2f6b4f;
+  background-color: #e0b25a;
+  color: #3a2424;
+}
+
+/* Hộp quà chưa mở: ruy băng dọc + ngang bắt chéo ở giữa. */
+.noel-door--locked,
+.noel-door--today {
+  background-image: linear-gradient(90deg, transparent 43%, var(--ribbon) 43%, var(--ribbon) 57%, transparent 57%),
+    linear-gradient(0deg, transparent 43%, var(--ribbon) 43%, var(--ribbon) 57%, transparent 57%);
+}
+
+/* Nơ trên nắp hộp, chồm lên mép trên ô. */
+.noel-door__bow {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 40%;
+  max-width: 46px;
+  translate: -50% 0;
+  overflow: visible;
+}
+
+.noel-door__bow path,
+.noel-door__bow circle {
+  fill: var(--ribbon);
+  stroke: #3a2424;
+  stroke-width: 1.6;
+}
+
+/* Số ngày trong huy hiệu tròn trắng đặt ngay chỗ ruy băng bắt chéo. */
+.noel-door--locked .noel-door__day,
+.noel-door--today .noel-door__day {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 999px;
+  border: 2px solid #3a2424;
+  background: #ffffff;
+  color: #3a2424;
+  font-size: clamp(14px, 2vw, 20px);
+}
+
+/* Ô hôm nay: hộp lắc nhẹ mời bấm (thay cho phóng to). */
+.noel-door--today .noel-door__bow {
+  animation: noel-bow 1.2s ease-in-out infinite;
+}
+
+@keyframes noel-bow {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: -8deg; }
+}
+
+.noel-door--locked {
+  cursor: default;
+}
+
+.noel-door--today:hover,
+.noel-door--open:hover {
+  transform: translateY(-2px);
+}
+
+.noel-door--today {
+  outline: 3px solid #ffe08a;
+  outline-offset: 2px;
+  animation: noel-pulse 1.6s ease-in-out infinite;
+}
+
+.noel-door--open {
+  background: #fffaf2;
+  color: #3a2424;
+  cursor: default;
+}
+
+.noel-door--shake {
+  animation: noel-shake 0.5s ease;
+}
+
+.noel-door__front,
+.noel-door__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.noel-door__day {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 3vw, 30px);
+  line-height: 1;
+}
+
+.noel-door__day--small {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 12px;
+  color: #c8102e;
+}
+
+.noel-door__text {
+  padding: 8px 2px 0;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .noel-door__text {
+    font-size: 10px;
+  }
+}
+
+.noel-door__tag {
+  margin-top: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #3a2424;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@keyframes noel-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes noel-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px) rotate(-2deg); }
+  40% { transform: translateX(4px) rotate(2deg); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+/* Đổi quà bí mật */
+.noel-gift__art {
+  justify-self: center;
+  width: clamp(170px, 22vw, 270px);
+  height: auto;
+}
+
+.noel-steps {
+  counter-reset: noel-step;
+  margin-top: 8px;
+  max-width: 60ch;
+}
+
+.noel-steps li {
+  position: relative;
+  margin-top: 14px;
+  padding-left: 44px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #3a2424;
+}
+
+.noel-steps li::before {
+  counter-increment: noel-step;
+  content: counter(noel-step);
+  position: absolute;
+  top: -2px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px solid #3a2424;
+  background: #c8102e;
+  color: #ffffff;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+}
+
+/* Album polaroid kẹp trên dây */
+.noel-album-section {
+  background: #fbf3ea;
+  border-top: 1px solid #ecd9c6;
+}
+
+.noel-line {
+  position: relative;
+  margin-top: 26px;
+  padding-top: 16px;
+}
+
+.noel-line__rope {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+}
+
+/* Ảnh xếp giữa sợi dây (ít ảnh không bị dồn trái), mỗi tấm cùng một cỡ. */
+.noel-line__photos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 34px 26px;
+  padding-top: 14px;
+}
+
+.noel-polaroid {
+  position: relative;
+  width: clamp(170px, 21vw, 250px);
+  padding: 10px 10px 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(58, 36, 36, 0.16);
+  rotate: -2deg;
+}
+
+/* Khung ảnh chung (MediaTile) -> ảnh polaroid: vuông, gần như không bo, không viền;
+   chú thích đè trên ảnh ẩn đi, thay bằng chú thích viết tay ở dải trắng bên dưới. */
+/* Điện thoại: hai tấm một hàng thay vì một tấm chiếm cả bề ngang. */
+@media (max-width: 640px) {
+  .noel-line__photos {
+    gap: 28px 16px;
+  }
+  .noel-polaroid {
+    width: calc(50% - 8px);
+    padding: 7px 7px 9px;
+  }
+  .noel-polaroid__caption {
+    font-size: 13px;
+  }
+}
+
+.noel-polaroid > figure {
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 2px;
+}
+
+.noel-polaroid figcaption {
+  display: none;
+}
+
+.noel-polaroid__caption {
+  margin-top: 8px;
+  min-height: 2.4em;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.2;
+  color: #3a2424;
+}
+
+.noel-polaroid:nth-child(2n) {
+  rotate: 2deg;
+}
+
+.noel-polaroid:nth-child(3n) {
+  rotate: -1deg;
+}
+
+.noel-polaroid__pin {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  z-index: 2;
+  translate: -50% 0;
+  width: 14px;
+  height: 26px;
+  border-radius: 3px;
+  border: 2px solid #3a2424;
+  background: #c9955a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noel-door--today,
+  .noel-door--today .noel-door__bow,
+  .noel-door--shake {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Bố cục riêng trang Trung thu (components/events/trung-thu/TrungThuLayout.jsx)
+   "Đêm rằm": tím đêm (khớp cảnh giấy cắt #545198 -> #3e3a6c), vàng trăng #f2c14e,
+   giấy kem ấm; ông trăng màu nước. Chữ tiêu đề Lobster.
+   ============================================================ */
+.tt-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(480px, 64vh, 640px);
+  background: linear-gradient(180deg, #545198 0%, #3e3a6c 100%);
+}
+
+/* Cảnh giấy cắt neo bên phải, mép trái mờ dần vào nền tím cho liền. */
+.tt-hero__bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -2;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+}
+
+.tt-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(38, 30, 84, 0.85) 0%, rgba(38, 30, 84, 0.4) 40%, rgba(38, 30, 84, 0) 65%);
+}
+
+.tt-hero__stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tt-hero__title {
+  margin-top: 0.4rem;
+  font-size: clamp(60px, 9vw, 110px);
+  line-height: 1;
+  color: #ffd977;
+  text-shadow: 0 0 28px rgba(255, 210, 110, 0.45), 0 4px 0 rgba(30, 20, 70, 0.5);
+}
+
+.tt-hero__name {
+  margin-top: 0.6rem;
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 2.2vw, 26px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fdf6e6;
+}
+
+/* Điện thoại: ảnh ra giữa, mờ đi làm nền; lớp tối phủ đều cho chữ đọc được. */
+@media (max-width: 767px) {
+  .tt-hero {
+    align-items: flex-end;
+    min-height: 600px;
+  }
+  .tt-hero__bg {
+    right: 50%;
+    translate: 50% 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tt-hero__shade {
+    background: linear-gradient(180deg, rgba(38, 30, 84, 0.15) 0%, rgba(38, 30, 84, 0.65) 45%, rgba(38, 30, 84, 0.92) 100%);
+  }
+}
+
+.tt-paper {
+  background-color: #fdf6e6;
+  background-image: radial-gradient(circle at 20% 10%, rgba(242, 193, 78, 0.12) 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(232, 98, 47, 0.08) 0, transparent 35%);
+}
+
+.tt-moon-art {
+  justify-self: center;
+  width: min(100%, 460px);
+  height: auto;
+  animation: ev-float 9s ease-in-out infinite;
+}
+
+.tt-info {
+  padding: 28px 30px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid #ecdcb9;
+  box-shadow: 0 18px 40px rgba(80, 50, 120, 0.1);
+}
+
+.tt-info__lunar {
+  font-size: clamp(40px, 5vw, 58px);
+  line-height: 1.05;
+  color: #b9761f;
+}
+
+.tt-info__year {
+  margin-top: 2px;
+  font-size: 14px;
+  color: #7a6a8f;
+}
+
+.tt-label {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b4a86;
+}
+
+.tt-value {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 17px;
+  color: #2b1b3a;
+}
+
+.tt-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #7a6a8f;
+}
+
+.tt-count {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #3e3a6c 0%, #545198 100%);
+  color: #fdf6e6;
+}
+
+.tt-count--done {
+  font-weight: 700;
+  text-align: center;
+  color: #ffd977;
+}
+
+.tt-count__label {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e2cfae;
+}
+
+.tt-count__row {
+  margin-top: 6px;
+  display: flex;
+  gap: 18px;
+}
+
+.tt-count__cell {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 13px;
+  color: #e2cfae;
+}
+
+.tt-count__cell b {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  color: #ffd977;
+}
+
+.tt-card {
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #ecdcb9;
+  box-shadow: 0 10px 24px rgba(80, 50, 120, 0.07);
+}
+
+.tt-card__title {
+  font-size: 28px;
+  line-height: 1.1;
+  color: #6b4a86;
+}
+
+/* Lịch trình như dây đèn: mỗi mốc là một chấm đèn vàng trên sợi dây dọc */
+.tt-timeline {
+  position: relative;
+  margin-top: 12px;
+  padding-left: 22px;
+}
+
+.tt-timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, #f2c14e, #e8622f);
+  border-radius: 2px;
+}
+
+.tt-timeline li {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 7px 0;
+}
+
+.tt-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #f2a93b;
+  box-shadow: 0 0 0 3px #fdf6e6, 0 0 12px rgba(242, 169, 59, 0.8);
+}
+
+.tt-timeline__time {
+  width: 52px;
+  flex: none;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  color: #b9761f;
+}
+
+/* Thả đèn ước: trời đêm */
+.tt-sky {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 120%, #5d4a9e 0%, #2a2160 55%, #1b1440 100%);
+}
+
+.tt-section-title {
+  font-size: clamp(40px, 5.5vw, 62px);
+  line-height: 1.1;
+  text-align: center;
+  color: #ffd977;
+  text-shadow: 0 0 24px rgba(255, 210, 110, 0.35);
+}
+
+.tt-section-title--ink {
+  color: #6b4a86;
+  text-shadow: none;
+}
+
+.tt-lanterns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 34px);
+  min-height: 140px;
+}
+
+.tt-lantern {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 0;
+  animation: ev-sway 5s ease-in-out infinite;
+  /* Bóng lệch như lớp giấy nổi (giống tranh giấy cắt ở hero) + quầng sáng ấm. */
+  filter: drop-shadow(3px 4px 0 rgba(20, 12, 50, 0.45)) drop-shadow(0 0 14px rgba(255, 170, 70, 0.5));
+}
+
+.tt-lantern:hover {
+  filter: drop-shadow(3px 4px 0 rgba(20, 12, 50, 0.45)) drop-shadow(0 0 22px rgba(255, 200, 90, 0.9));
+}
+
+.tt-lantern:focus-visible {
+  outline: 2px solid #ffd977;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.tt-lantern--gone {
+  cursor: default;
+  animation: tt-fly 2.6s ease-in forwards;
+}
+
+@keyframes tt-fly {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-420px) scale(0.55) rotate(8deg); opacity: 0; }
+}
+
+.tt-wishes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px auto 0;
+  max-width: 760px;
+}
+
+.tt-wishes__hint {
+  font-size: 14px;
+  color: #e2cfae;
+}
+
+.tt-wish {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 246, 224, 0.12);
+  border: 1px solid rgba(255, 217, 119, 0.4);
+  color: #fdf6e6;
+  font-size: 14px;
+  animation: tt-wish-in 0.5s ease-out;
+}
+
+.tt-wish__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--tt-lantern);
+  box-shadow: 0 0 10px var(--tt-lantern);
+}
+
+@keyframes tt-wish-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tt-reset {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid #ffd977;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd977;
+}
+
+.tt-reset:hover {
+  background: rgba(255, 217, 119, 0.12);
+}
+
+/* Album khung tròn như mặt trăng */
+.tt-moonframe {
+  padding: 8px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff3c9 0%, #f2c14e 100%);
+  box-shadow: 0 0 0 4px #fdf6e6, 0 0 26px rgba(242, 193, 78, 0.55);
+}
+
+.tt-moonframe > figure {
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  border: 0;
+}
+
+/* Nhãn "Ảnh/Video" ở góc và chú thích đè dưới ảnh đều bị vành tròn cắt -> ẩn; chú thích
+   hiện bên dưới vòng tròn (.tt-moon-caption). */
+.tt-moonframe > figure > span,
+.tt-moonframe figcaption {
+  display: none;
+}
+
+.tt-moon-caption {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #6b4a86;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-moon-art,
+  .tt-lantern {
+    animation: none;
+  }
+  .tt-lantern--gone {
+    animation: none;
+    opacity: 0.25;
+  }
+  .tt-wish {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Bố cục riêng trang 8/3 (components/events/phu-nu/WomensDayLayout.jsx)
+   "Thiệp hoa": hồng phấn, chữ serif nghiêng, bó hoa SVG, thiệp có con tem.
+   ============================================================ */
+.wd-hero__title {
+  margin-top: 0.4rem;
+  text-wrap: balance;
+  font-size: clamp(44px, 6.5vw, 84px);
+  line-height: 1.05;
+  color: #b8436a;
+}
+
+.wd-hero__name {
+  margin-top: 0.5rem;
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: clamp(17px, 2vw, 24px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #3d1727;
+}
+
+.wd-bouquet {
+  justify-self: center;
+  width: min(100%, 300px);
+  height: auto;
+  filter: drop-shadow(0 16px 24px rgba(140, 47, 78, 0.18));
+  animation: ev-float 8s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .wd-bouquet {
+    width: 200px;
+  }
+}
+
+.wd-paper {
+  background-color: #fffafb;
+  background-image: radial-gradient(rgba(232, 106, 142, 0.12) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+.wd-card {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px 36px 28px;
+  border-radius: 6px;
+  background: #ffffff;
+  outline: 1px dashed #f2cfdc;
+  outline-offset: -12px;
+  box-shadow: 0 18px 40px rgba(140, 47, 78, 0.12);
+}
+
+/* Con tem góc thiệp ghi ngày */
+.wd-card__stamp {
+  position: absolute;
+  top: -18px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 96px;
+  border: 3px solid #ffffff;
+  outline: 2px dashed #e86a8e;
+  background: #fbe3ea;
+  rotate: 6deg;
+  box-shadow: 0 6px 14px rgba(140, 47, 78, 0.2);
+  font-size: 26px;
+  color: #b8436a;
+}
+
+.wd-card__greet {
+  padding-right: 90px;
+  font-size: 28px;
+  color: #b8436a;
+}
+
+.wd-card__sign {
+  margin-top: 22px;
+  text-align: right;
+  font-size: 22px;
+  color: #8c2f4e;
+}
+
+@media (max-width: 640px) {
+  .wd-card {
+    padding: 30px 22px 24px;
+  }
+  .wd-card__stamp {
+    width: 64px;
+    height: 74px;
+    right: 14px;
+    font-size: 19px;
+  }
+  .wd-card__greet {
+    padding-right: 64px;
+    font-size: 23px;
+  }
+}
+
+.wd-label {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b8436a;
+}
+
+.wd-value {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 17px;
+  color: #3d1727;
+}
+
+.wd-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #7a4257;
+}
+
+.wd-program__row {
+  display: flex;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+.wd-program__time {
+  width: 56px;
+  flex: none;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  color: #b8436a;
+}
+
+.wd-note {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #f2cfdc;
+}
+
+.wd-garden-section {
+  background: linear-gradient(180deg, #fbe3ea 0%, #f7dfe8 100%);
+}
+
+.wd-section-title {
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.1;
+  text-align: center;
+  color: #b8436a;
+}
+
+.wd-garden {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px clamp(4px, 2vw, 24px);
+}
+
+.wd-flower {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 112px;
+}
+
+@media (max-width: 640px) {
+  .wd-flower {
+    width: 96px;
+  }
+}
+
+.wd-flower__btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 0.2s ease;
+}
+
+.wd-flower__btn:hover:not(.wd-flower__btn--open) {
+  transform: rotate(-4deg);
+}
+
+.wd-flower__btn:focus-visible {
+  outline: 2px solid #b8436a;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+.wd-flower__bloom {
+  transform-origin: 40px 58px;
+  animation: wd-bloom 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@keyframes wd-bloom {
+  from { transform: scale(0.2); opacity: 0.2; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.wd-flower__wish {
+  min-height: 3.9em;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: #8c2f4e;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.wd-flower__wish--show {
+  opacity: 1;
+  transform: none;
+}
+
+.wd-reset {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid #b8436a;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b8436a;
+}
+
+.wd-reset:hover {
+  background: rgba(184, 67, 106, 0.08);
+}
+
+.wd-frame {
+  padding: 6px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f7c6d3 0%, #fdf0f4 100%);
+  box-shadow: 0 10px 22px rgba(140, 47, 78, 0.12);
+}
+
+/* ============================================================
+   Bố cục riêng trang Hội thao (components/events/hoi-thao/SportsLayout.jsx)
+   "Sân đấu": xanh cobalt + vạch sân, bảng điện tử LED vàng, thẻ bộ môn trên sân cỏ.
+   ============================================================ */
+.ht-hero__pitch {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 80% 50%, transparent 0 120px, rgba(255, 255, 255, 0.14) 121px 123px, transparent 124px),
+    linear-gradient(90deg, transparent calc(80% - 1px), rgba(255, 255, 255, 0.14) calc(80% - 1px) calc(80% + 1px), transparent calc(80% + 1px)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 80px, transparent 80px 160px);
+}
+
+.ht-hero__title {
+  margin-top: 0.5rem;
+  font-size: clamp(36px, 5.2vw, 66px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 3px 0 rgba(10, 40, 120, 0.5);
+}
+
+.ht-board {
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 3px solid #1c2a44;
+  background: #0b1220;
+  box-shadow: inset 0 0 0 2px #050a14, 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.ht-board__label {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8fb3e8;
+}
+
+.ht-board__big {
+  margin-top: 4px;
+  font-family: var(--font-sport), "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #ffd400;
+  text-shadow: 0 0 12px rgba(255, 212, 0, 0.55);
+}
+
+.ht-board__units {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #8fb3e8;
+}
+
+.ht-board__rows {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed #243656;
+}
+
+.ht-board__rows div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.ht-board__rows dt {
+  color: #8fb3e8;
+}
+
+.ht-board__rows dd {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Sân cỏ: sọc cắt cỏ xanh */
+.ht-field {
+  background: repeating-linear-gradient(90deg, #12863f 0 72px, #0f7a3a 72px 144px);
+}
+
+.ht-field--light {
+  background: #eef6ff;
+}
+
+.ht-section-title {
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ht-section-title--ink {
+  color: #0f2f9e;
+}
+
+.ht-pick__count {
+  margin: 6px 0 16px;
+  font-size: 14px;
+  color: #e6f6ea;
+}
+
+.ht-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.ht-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 14px 14px 12px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: #ffffff;
+  text-align: left;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.ht-card:hover {
+  transform: translateY(-2px);
+}
+
+.ht-card:focus-visible {
+  outline: 3px solid #ffd400;
+  outline-offset: 2px;
+}
+
+.ht-card--on {
+  border-color: #ffd400;
+  background: linear-gradient(160deg, #fffbe0 0%, #ffffff 100%);
+}
+
+.ht-card__no {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: #9fbde3;
+}
+
+.ht-card__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #1160b8;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.ht-card--on .ht-card__icon {
+  background: #12863f;
+}
+
+.ht-card__name {
+  margin-top: 6px;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: #0b1a3a;
+}
+
+.ht-card__note {
+  font-size: 12px;
+  color: #5f6b80;
+}
+
+.ht-card__tag {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1160b8;
+}
+
+.ht-card--on .ht-card__tag {
+  color: #12863f;
+}
+
+.ht-paper {
+  background: #f5f9ff;
+}
+
+/* Lịch thi đấu kiểu bảng tỉ số: mốc giờ ô vàng, nội dung nền đen */
+.ht-fixtures {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ht-fixtures li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0b1220;
+}
+
+.ht-fixtures__time {
+  display: grid;
+  place-items: center;
+  padding: 12px 6px;
+  background: #ffd400;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #0b1220;
+}
+
+.ht-fixtures__what {
+  padding: 12px 16px;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.ht-info {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid #c3e2f7;
+  background: #ffffff;
+}
+
+.ht-info--accent {
+  border-left: 5px solid #29b3f0;
+}
+
+.ht-label {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1160b8;
+}
+
+.ht-value {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #0b1a3a;
+}
+
+/* Album khung cắt vát hai góc kiểu thẻ thể thao */
+.ht-frame {
+  padding: 4px;
+  background: #1160b8;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+.ht-frame > figure {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-bouquet,
+  .wd-flower__bloom {
+    animation: none;
+  }
+}
+
+/* ---- Rail mặc đồ theo sự kiện (components/RailTheme.jsx) ----
+   Chỉ bật ở /su-kien/<slug>. Màu nhấn đổi qua --rail-gold (SideRail ghi đè trên <nav>);
+   ở đây lo chi tiết gắn lên logo và lớp hạt rơi mờ phía sau các mục.
+   Chữ DC42 cách mép rail ~16px mỗi bên: chi tiết thò ra quá ~12px sẽ lấn sang hero. */
+.rail__wordmark {
+  position: relative;
+  display: inline-block;
+}
+
+.rail__badge {
+  position: absolute;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.rail__badge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Mũ Noel đội lệch lên chữ D */
+.rail__badge--hat {
+  top: -15px;
+  left: -10px;
+  width: 27px;
+  rotate: -18deg;
+}
+
+/* Nhành mai chồm lên góc số 42 */
+.rail__badge--sprig {
+  top: -17px;
+  right: -10px;
+  width: 25px;
+}
+
+/* Lồng đèn treo đung đưa bên phải */
+.rail__badge--hang {
+  top: -6px;
+  right: -11px;
+  width: 11px;
+  transform-origin: 50% 0;
+  animation: ev-sway 4.5s ease-in-out infinite;
+}
+
+/* Dơi lượn trên số 42 */
+.rail__badge--fly {
+  top: -16px;
+  right: -9px;
+  width: 22px;
+  animation: ev-bob 3.5s ease-in-out infinite;
+}
+
+/* Tim đập nhẹ ở góc */
+.rail__badge--corner {
+  top: -10px;
+  right: -10px;
+  width: 14px;
+  animation: rail-beat 1.6s ease-in-out infinite;
+}
+
+/* Dịp chưa có hình riêng: chấm tròn màu theme + icon */
+.rail__badge--dot {
+  top: -12px;
+  right: -11px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--rail-gold);
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.rail__badge--dot .material-symbols-outlined {
+  font-size: 12px;
+  color: #ffffff;
+}
+
+/* z-index âm trong stacking context của .rail: nằm trên nền trắng, dưới mọi mục. */
+.rail__decor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--rail-gold);
+}
+
+/* Tuyết đỏ thì kỳ: Noel dùng xanh băng nhạt cho hạt. */
+.rail[data-rail-theme="noel"] .rail__decor {
+  color: #7fa6bf;
+}
+
+.rail__particle {
+  position: absolute;
+  top: -20px;
+  opacity: 0.2;
+  animation: rail-fall linear infinite;
+}
+
+.rail__particle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes rail-fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(calc(100vh + 40px)) rotate(220deg); }
+}
+
+@keyframes rail-beat {
+  0%, 100% { scale: 1; }
+  15% { scale: 1.18; }
+  30% { scale: 1; }
+}
+
+@media (max-width: 767px) {
+  /* Bottom bar thấp: bỏ hạt rơi, chi tiết logo thu nhỏ theo chữ 20px. */
+  .rail__decor {
+    display: none;
+  }
+  .rail__badge {
+    scale: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__decor {
+    display: none;
+  }
+  .rail__badge {
+    animation: none !important;
+  }
+}
+
+/* Sub menu kiểu EWC (components/SideRail.jsx › MegaPanel): panel kính mờ trải ngang,
+   ô icon mực vuông + nhãn trắng đậm. Nền đủ tối để chữ trắng vẫn đọc được khi nằm đè
+   lên trang nền trắng, không chỉ trên hero tối. */
+.rail__mega {
+  position: fixed;
+  /* Kích thước đo theo menu Programs của EWC, quy về rail 110px: panel cao ~115px,
+     ô icon 34px, nhãn 14px, cách rail 16px. */
+  /* Panel ôm vừa nội dung, mỗi cột rộng tối đa --mega-col-w, tối đa 4 cột/hàng
+     (SideRail đặt --mega-cols = min(số mục, 4)); mục thứ 5 trở đi xuống hàng.
+     Muốn panel dài/ngắn hơn thì chỉnh --mega-col-w. */
+  --mega-col-w: 210px;
+  left: calc(var(--rail-w) + 16px);
+  width: max-content;
+  max-width: calc(100vw - var(--rail-w) - 40px);
+  z-index: 70;
+  min-height: 116px;
+  padding: 18px 28px;
+  display: grid;
+  grid-template-columns: repeat(var(--mega-cols, 4), minmax(0, var(--mega-col-w)));
+  align-content: center;
+  gap: 6px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(100deg, rgba(24, 22, 21, 0.8) 0%, rgba(58, 50, 46, 0.7) 55%, rgba(92, 76, 66, 0.66) 100%);
+  /* Không viết thêm -webkit-backdrop-filter: bộ gộp CSS sẽ giữ bản -webkit- và bỏ bản
+     chuẩn, Chrome mới không hiểu -webkit- nên mất blur. Autoprefixer tự lo Safari. */
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  text-align: left;
+  animation: rail-mega-in 0.18s ease-out;
+}
+
+/* Cầu nối trong suốt phủ khe giữa rail và panel: rê chuột qua khe không bị đóng. */
+.rail__mega::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -24px;
+  width: 24px;
+}
+
+.rail__mega-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: #ffffff;
+  transition: background-color 0.16s ease;
+}
+
+.rail__mega-item:hover,
+.rail__mega-item:focus-visible {
+  background: rgba(255, 255, 255, 0.09);
+  outline: none;
+}
+
+.rail__mega-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: #151515;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.rail__mega-tile .material-symbols-outlined {
+  font-size: 19px;
+  color: #ffffff;
+}
+
+.rail__mega-item:hover .rail__mega-tile,
+.rail__mega-item:focus-visible .rail__mega-tile,
+.rail__mega-item[aria-current="page"] .rail__mega-tile {
+  background: var(--rail-gold);
+}
+
+.rail__mega-item:hover .rail__mega-tile {
+  transform: translateY(-1px);
+}
+
+.rail__mega-label {
+  display: block;
+  font-family: "Chakra Petch", "Hanken Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.rail__mega-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* Màn vừa (tablet ngang): tối đa 2 cột. */
+@media (max-width: 1100px) {
+  .rail__mega {
+    grid-template-columns: repeat(min(var(--mega-cols, 4), 2), minmax(0, var(--mega-col-w)));
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .rail__mega {
+    display: none;
+  }
+}
+
+@keyframes rail-mega-in {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__mega {
+    animation: none;
+  }
+}
+
 /* Ô tài khoản ở chân rail: chữ cái đầu + tên, bấm xổ menu Điểm danh / Đổi mật khẩu / Đăng xuất. */
 .rail__account {
   position: relative;
@@ -1204,6 +3567,164 @@ button.rail__flyout-item {
   border-radius: 9999px;
   background: #ffffff;
   animation: ev-fall linear infinite;
+}
+
+/* Minh hoạ lớn bên phải hero (theme.art.hero): chân hình chạm dải tuyết ở đáy hero. */
+.ev-hero-art {
+  flex: none;
+  align-self: flex-end;
+  width: clamp(190px, 26vw, 340px);
+  height: auto;
+  margin-bottom: -3rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .ev-hero-art {
+    margin-bottom: -4rem;
+  }
+}
+
+/* Hero nền tối (Tết): hình nét trong suốt đặt trong khung tròn nền kem, viền vàng kép
+   như tấm thiệp tròn — không chạm dải chân hero như bản không khung. */
+.ev-hero-art--framed {
+  align-self: center;
+  width: clamp(200px, 22vw, 300px);
+  margin-bottom: 0;
+  padding: clamp(14px, 1.6vw, 22px);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 45%, #fffaf0 0%, #fbefd8 70%, #f3dfb8 100%);
+  border: 4px solid #f2c14e;
+  box-shadow: 0 0 0 6px rgba(242, 193, 78, 0.25), 0 18px 40px rgba(40, 0, 0, 0.35);
+}
+
+@media (min-width: 768px) {
+  .ev-hero-art--framed {
+    margin-bottom: 0;
+  }
+}
+
+/* Hình đứng (heroShape "tall", vd mèo múa lân): hẹp hơn, chân chạm dải mây đáy hero. */
+.ev-hero-art--tall {
+  width: clamp(140px, 15vw, 215px);
+  margin-bottom: -2.5rem;
+}
+
+@media (min-width: 768px) {
+  .ev-hero-art--tall {
+    margin-bottom: -3.25rem;
+  }
+}
+
+/* Đèn lồng ảnh (theme.art.lanterns) treo từ mép trên hero, đung đưa; quầng vàng để
+   đèn đỏ phẳng không chìm vào nền đỏ. */
+.ev-lantern-img {
+  position: absolute;
+  top: -14px;
+  width: auto;
+  transform-origin: 50% 0;
+  animation: ev-sway 5.5s ease-in-out infinite;
+  /* Viền nâu 4 phía kiểu sticker cho khớp mèo/đầu lân viền đậm, rồi mới tới quầng vàng. */
+  filter: drop-shadow(1.5px 0 0 #3f2415) drop-shadow(-1.5px 0 0 #3f2415) drop-shadow(0 1.5px 0 #3f2415)
+    drop-shadow(0 -1.5px 0 #3f2415) drop-shadow(0 0 12px rgba(255, 196, 90, 0.5));
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .ev-lantern-img {
+    scale: 0.7;
+    transform-origin: 50% 0;
+  }
+}
+
+/* Minh hoạ trên ô sự kiện ở /su-kien (ô chưa có ảnh bìa): góc phải trên, tránh vệt chữ ở chân ô. */
+.ev-tile-art {
+  position: absolute;
+  top: 10%;
+  right: 4%;
+  width: 42%;
+  max-width: 280px;
+  height: auto;
+}
+
+.ev-tile-art--framed {
+  top: 8%;
+  right: 6%;
+  width: 34%;
+  max-width: 220px;
+  padding: 3%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 45%, #fffaf0 0%, #fbefd8 70%, #f3dfb8 100%);
+  border: 3px solid #f2c14e;
+}
+
+.ev-tile-art--tall {
+  top: 6%;
+  right: 7%;
+  width: auto;
+  height: 66%;
+  max-width: none;
+}
+
+/* Dải minh hoạ trước Album (theme.art.strip): cuộn ngang trên màn hẹp. */
+.ev-art-strip {
+  display: flex;
+  gap: clamp(8px, 2vw, 28px);
+  justify-content: space-between;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ev-art-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.ev-art-strip img {
+  flex: none;
+  width: clamp(120px, 17vw, 190px);
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+.ev-art-strip img:hover {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+/* Noel kiểu vẽ nét: bông tuyết/dấu sao là SVG, xoay nhẹ khi rơi. */
+.ev-flake--doodle {
+  background: none;
+  border-radius: 0;
+  animation-name: ev-flake-doodle;
+}
+
+.ev-flake--doodle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ev-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(56px, 7vw, 92px);
+}
+
+.ev-bauble {
+  transform-box: view-box;
+  animation: ev-bauble 4.8s ease-in-out infinite;
+}
+
+@keyframes ev-flake-doodle {
+  0% { transform: translateY(-10px) translateX(0) rotate(0deg); }
+  100% { transform: translateY(380px) translateX(30px) rotate(200deg); }
+}
+
+@keyframes ev-bauble {
+  0%, 100% { rotate: -5deg; }
+  50% { rotate: 5deg; }
 }
 
 /* --- Du lịch / teambuilding: mặt trời + mây --- */
@@ -1529,6 +4050,7 @@ button.rail__flyout-item {
   .ev-beam,
   .ev-kit,
   .ev-mai,
+  .ev-bauble,
   .ev-firework,
   .ev-glasses,
   .ev-bigstar,

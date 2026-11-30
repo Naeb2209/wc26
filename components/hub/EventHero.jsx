@@ -5,13 +5,15 @@ import { themeVars } from "@/lib/eventThemes";
 // Hero riêng cho trang sự kiện: cùng bố cục với PageHeader nhưng nền và màu chữ
 // lấy từ theme của sự kiện, cộng thêm lớp trang trí phía sau.
 export default function EventHero({ theme, event, meta, chips }) {
+  // Theme có minh hoạ lớn: ảnh chiếm cột phải, chip trạng thái dời xuống dưới dòng meta.
+  const art = theme.art?.hero;
   return (
     <header
       className={`ev-hero ${theme.dark ? "ev-hero--dark" : ""}`}
       style={themeVars(theme)}
       data-event-theme={theme.key}
     >
-      <EventDecor decor={theme.decor} />
+      <EventDecor decor={theme.decor} art={theme.art} />
 
       <div className="relative z-10 mx-auto w-full max-w-container-max px-margin-mobile py-12 md:px-margin-desktop md:py-16">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -36,9 +38,23 @@ export default function EventHero({ theme, event, meta, chips }) {
             {meta ? (
               <p className="mt-5 text-[13.5px] font-medium text-[color:var(--ev-hero-ink-2)]">{meta}</p>
             ) : null}
+
+            {art && chips ? <div className="mt-5">{chips}</div> : null}
           </div>
 
-          {chips ? <div className="shrink-0">{chips}</div> : null}
+          {art ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={art}
+              alt=""
+              aria-hidden="true"
+              className={`ev-hero-art ${theme.art.frame ? "ev-hero-art--framed" : ""} ${
+                theme.art.heroShape === "tall" ? "ev-hero-art--tall" : ""
+              }`}
+            />
+          ) : chips ? (
+            <div className="shrink-0">{chips}</div>
+          ) : null}
         </div>
       </div>
     </header>

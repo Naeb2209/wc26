@@ -3,6 +3,11 @@ import { notFound } from "next/navigation";
 import { eventBySlug, events, fmtDate, fmtTime, mediaFor, memberName, posts, relativeDay, weekdayOf } from "@/lib/dc42";
 import { Card, Chip, EmptyState, MediaTile, Section, StatusChip } from "@/components/hub/ui";
 import EventHero from "@/components/hub/EventHero";
+import TetLayout from "@/components/events/tet/TetLayout";
+import NoelLayout from "@/components/events/noel/NoelLayout";
+import TrungThuLayout from "@/components/events/trung-thu/TrungThuLayout";
+import WomensDayLayout from "@/components/events/phu-nu/WomensDayLayout";
+import SportsLayout from "@/components/events/hoi-thao/SportsLayout";
 import { eventTheme, themeVars } from "@/lib/eventThemes";
 
 // Trang tĩnh nhưng có nhãn thời gian tương đối ("còn 3 ngày") -> làm mới mỗi giờ.
@@ -26,6 +31,13 @@ export default async function EventPage({ params }) {
   const theme = eventTheme(e);
   const album = mediaFor(e.slug);
   const related = posts().filter((p) => p.activity === e.slug);
+
+  // Dịp lớn có bố cục riêng (mỗi sự kiện một thiết kế); còn lại dùng khuôn mặc định bên dưới.
+  if (theme.key === "tet") return <TetLayout event={e} theme={theme} album={album} related={related} />;
+  if (theme.key === "noel") return <NoelLayout event={e} theme={theme} album={album} related={related} />;
+  if (theme.key === "trung-thu") return <TrungThuLayout event={e} theme={theme} album={album} related={related} />;
+  if (theme.key === "quoc-te-phu-nu") return <WomensDayLayout event={e} theme={theme} album={album} related={related} />;
+  if (theme.key === "hoi-thao") return <SportsLayout event={e} theme={theme} album={album} related={related} />;
 
   const when = `${weekdayOf(e.date)}, ${fmtDate(e.date)}${fmtTime(e.date) ? ` · ${fmtTime(e.date)}` : ""}`;
 
@@ -174,9 +186,30 @@ export default async function EventPage({ params }) {
         </div>
       </Section>
 
+      {theme.art?.strip?.length ? (
+        // Dải minh hoạ trang trí giữa phần thông tin và Album — chỉ để vui mắt, không mang nội dung.
+        <div className="mx-auto w-full max-w-container-max px-margin-mobile pb-6 md:px-margin-desktop" aria-hidden="true">
+          <div className="ev-art-strip">
+            {theme.art.strip.map((src) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} src={src} alt="" loading="lazy" />
+            ))}
+          </div>
+        </div>
+      ) : null}
+
       <div className="border-t border-dc-line" style={{ background: "var(--ev-soft)" }}>
         <Section title="Album">
-          {album.length === 0 ? (
+          {album.length === 0 && theme.art?.empty ? (
+            <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-[color:var(--ev-line)] bg-white/70 px-6 py-8 text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={theme.art.empty} alt="" aria-hidden="true" className="h-auto w-[150px]" loading="lazy" />
+              <p className="font-dc-display text-[16px] font-bold text-dc-ink">Chưa có ảnh cho sự kiện này</p>
+              <p className="max-w-[46ch] text-body-md text-dc-ink-2">
+                Sau sự kiện, ảnh anh em góp sẽ hiện ở đây và trong tab Moments.
+              </p>
+            </div>
+          ) : album.length === 0 ? (
             <EmptyState
               icon="add_a_photo"
               title="Chưa có ảnh cho sự kiện này"
@@ -189,6 +222,17 @@ export default async function EventPage({ params }) {
               ))}
             </div>
           )}
+          {theme.art?.credit ? (
+            <p className="mt-6 text-[12px] text-dc-ink-2">
+              {theme.art.creditHref ? (
+                <a href={theme.art.creditHref} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-dc-ink">
+                  {theme.art.credit}
+                </a>
+              ) : (
+                theme.art.credit
+              )}
+            </p>
+          ) : null}
         </Section>
       </div>
     </div>

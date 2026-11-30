@@ -22,10 +22,12 @@ export default async function EventsPage({ searchParams }) {
   const allYears = eventsByYear();
   const flat = allYears.flatMap(([, list]) => list);
   const types = [...new Set(flat.map((e) => e.type))];
-  // Dòng thời gian xếp mới -> cũ, còn "sắp diễn ra" thì gần nhất đứng đầu.
-  const upcoming = flat
-    .filter((e) => e.status === "upcoming")
-    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  // Dòng thời gian xếp mới -> cũ. Khối đầu trang: sự kiện đang diễn ra (vd hội thao kéo dài
+  // nhiều tuần) đứng trước, rồi tới sắp diễn ra, gần nhất trước.
+  const upcoming = [
+    ...flat.filter((e) => e.status === "running"),
+    ...flat.filter((e) => e.status === "upcoming").sort((a, b) => String(a.date).localeCompare(String(b.date))),
+  ];
 
   // Bộ lọc chỉ áp cho dòng thời gian; khối "sắp diễn ra" luôn hiện đủ.
   const years = allYears
@@ -43,7 +45,10 @@ export default async function EventsPage({ searchParams }) {
       />
 
       {upcoming.length > 0 && (
-        <Section title="Sắp diễn ra" hint="Đăng ký, chương trình và chỗ hẹn nằm trong từng sự kiện.">
+        <Section
+          title={upcoming.some((e) => e.status === "running") ? "Đang và sắp diễn ra" : "Sắp diễn ra"}
+          hint="Đăng ký, chương trình và chỗ hẹn nằm trong từng sự kiện."
+        >
           <div className="grid gap-5 md:grid-cols-2">
             {upcoming.map((e) => (
               <EventTile key={e.slug} event={e} size="lg" />
@@ -106,7 +111,10 @@ function EventTile({ event: e, size = "md" }) {
   const lg = size === "lg";
   // Chữ trên ô luôn trắng: theme nền sáng (mặc định, 8/3…) mà chưa có ảnh thì đổi sang nền mực ấm.
   const vars = themeVars(theme);
-  if (!cover && !theme.dark) {
+  // Theme có minh hoạ nét (Noel): giữ nền kem của theme để thấy hình; chữ trắng vẫn nằm
+  // trên vệt tối ở chân ô nên đọc được.
+  const art = !cover ? theme.art?.hero : null;
+  if (!cover && !theme.dark && !(art && !theme.art.frame)) {
     vars["--ev-hero-from"] = "#1f1c18";
     vars["--ev-hero-to"] = "#3a3125";
   }
@@ -129,7 +137,18 @@ function EventTile({ event: e, size = "md" }) {
         />
       ) : (
         <div className="absolute inset-0 -z-10 transition-transform duration-500 group-hover:scale-105">
-          <EventDecor decor={theme.decor} />
+          <EventDecor decor={theme.decor} art={theme.art} />
+          {art ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={art}
+              alt=""
+              loading="lazy"
+              className={`ev-tile-art ${theme.art.frame ? "ev-tile-art--framed" : ""} ${
+                theme.art.heroShape === "tall" ? "ev-tile-art--tall" : ""
+              }`}
+            />
+          ) : null}
         </div>
       )}
       <span
@@ -142,7 +161,9 @@ function EventTile({ event: e, size = "md" }) {
           <span className="material-symbols-outlined text-[14px] text-[color:var(--ev-accent)]">{theme.icon}</span>
           {e.type}
         </span>
-        {e.status === "upcoming" ? (
+        {e.status === "running" ? (
+          <span className="ewc-chip !rounded-lg !px-2.5 !py-1 !text-[11px]">Đang diễn ra</span>
+        ) : e.status === "upcoming" ? (
           <span className="ewc-chip !rounded-lg !px-2.5 !py-1 !text-[11px]">
             {/* relativeDay trả về đúng ngày khi đã xa — ngày đã nằm ở dòng dưới nên chip nói trạng thái. */}
             {relativeDay(e.date) === fmtDate(e.date) ? "Sắp diễn ra" : relativeDay(e.date)}

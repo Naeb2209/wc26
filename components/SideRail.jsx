@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAuth } from "./hub/AuthProvider";
+import { RailBadge, RailDecor } from "./RailTheme";
 
 /* Rail điều hướng dọc của DC42 Hub (dựng theo layout side-rail của Esports World Cup):
    cột trắng cố định 110px bên trái ở desktop, chuyển thành bottom bar ở mobile. */
@@ -27,13 +28,21 @@ const MORE = [
   { href: "/live", label: "Trực tiếp", icon: "sensors" },
 ];
 
-export default function SideRail() {
+const MORE_KEY = "more";
+
+export default function SideRail({ menus = {}, eventThemes = {} }) {
   const pathname = usePathname();
+  // Đang ở trang một sự kiện -> rail mặc đồ theo theme của sự kiện đó (rời trang là thôi).
+  const eventSlug = pathname.match(/^\/su-kien\/([^/]+)/)?.[1];
+  const theme = eventSlug ? eventThemes[decodeURIComponent(eventSlug)] : null;
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef(null);
+  const canHover = useCanHover();
+  const mega = useMegaMenu(pathname);
 
   const isActive = (l) => (l.exact ? pathname === l.href : pathname.startsWith(l.href));
   const moreActive = MORE.some((l) => pathname.startsWith(l.href));
+  const moreItems = MORE.map((l) => ({ ...l, hint: l.href === "/fantasy" ? "Theo mùa giải" : undefined }));
 
   useEffect(() => setMoreOpen(false), [pathname]);
 
@@ -52,38 +61,62 @@ export default function SideRail() {
   }, [moreOpen]);
 
   return (
-    <nav aria-label="Điều hướng chính" className="rail">
+    <nav
+      aria-label="Điều hướng chính"
+      className="rail"
+      data-rail-theme={theme?.key}
+      style={theme ? { "--rail-gold": theme.accent } : undefined}
+    >
+      <RailDecor theme={theme} />
+
       <Link href="/" className="rail__brand" aria-label="DC42 – trang chủ">
         <span className="rail__wordmark">
           DC<span>42</span>
+          <RailBadge theme={theme} />
         </span>
       </Link>
 
       <div className="rail__scroll">
         <ul className="rail__list">
-          {LINKS.map((l) => (
-            <li key={l.href} className="rail__slot">
-              <Link href={l.href} className="rail__item" aria-current={isActive(l) ? "page" : undefined}>
-                <span className="material-symbols-outlined" data-anim={l.icon}>{l.icon}</span>
-                <span className="rail__label">{l.label}</span>
-              </Link>
-            </li>
-          ))}
+          {LINKS.map((l) => {
+            const sub = canHover ? menus[l.href] : null;
+            const open = !!sub?.length && mega.openKey === l.href;
+            return (
+              <li key={l.href} className="rail__slot" {...(sub?.length ? mega.slotProps(l.href) : {})}>
+                <Link
+                  href={l.href}
+                  className="rail__item"
+                  aria-current={isActive(l) ? "page" : undefined}
+                  aria-haspopup={sub?.length ? "true" : undefined}
+                  aria-expanded={sub?.length ? open : undefined}
+                >
+                  <span className="material-symbols-outlined" data-anim={l.icon}>{l.icon}</span>
+                  <span className="rail__label">{l.label}</span>
+                </Link>
+                {open && <MegaPanel items={sub} pathname={pathname} label={l.label} mega={mega} />}
+              </li>
+            );
+          })}
 
-          <li className="rail__slot" ref={moreRef}>
+          <li className="rail__slot" ref={moreRef} {...(canHover ? mega.slotProps(MORE_KEY) : {})}>
             <button
               type="button"
               className="rail__item"
               aria-haspopup="true"
-              aria-expanded={moreOpen}
+              aria-expanded={canHover ? mega.openKey === MORE_KEY : moreOpen}
               aria-current={moreActive ? "page" : undefined}
-              onClick={() => setMoreOpen((v) => !v)}
+              // Desktop: More mở cùng panel kính như các mục khác (bấm cũng mở, cho ai không rê chuột).
+              onClick={() => (canHover ? mega.toggle(MORE_KEY) : setMoreOpen((v) => !v))}
             >
               <span className="material-symbols-outlined" data-anim="more_horiz">more_horiz</span>
               <span className="rail__label">More</span>
             </button>
 
-            {moreOpen && (
+            {canHover && mega.openKey === MORE_KEY && (
+              <MegaPanel items={moreItems} pathname={pathname} label="Lối tắt World Cup 2026" mega={mega} />
+            )}
+
+            {!canHover && moreOpen && (
               <div className="rail__flyout" role="menu">
                 <p className="rail__flyout-head">Lối tắt · World Cup 2026</p>
                 {MORE.map((l) => (
@@ -106,6 +139,123 @@ export default function SideRail() {
         <AccountMenu pathname={pathname} />
       </div>
     </nav>
+  );
+}
+
+/* ---------------- Sub menu kiểu EWC ----------------
+   Rê chuột vào một mục rail -> panel kính mờ trải ngang màn hình, căn giữa theo mục đó;
+   mỗi mục con là ô icon mực vuông + nhãn trắng đậm. Chỉ bật trên máy có chuột và màn
+   ≥ 768px; điện thoại vẫn là bottom bar như cũ. */
+
+function useCanHover() {
+  const [can, setCan] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)");
+    const sync = () => setCan(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  return can;
+}
+
+function useMegaMenu(pathname) {
+  const [openKey, setOpenKey] = useState(null);
+  const [anchorY, setAnchorY] = useState(0);
+  const closeTimer = useRef(null);
+
+  const cancelClose = () => clearTimeout(closeTimer.current);
+  const close = () => {
+    cancelClose();
+    setOpenKey(null);
+  };
+
+  const open = (key, slot) => {
+    cancelClose();
+    const r = slot.getBoundingClientRect();
+    setAnchorY(r.top + r.height / 2);
+    setOpenKey(key);
+  };
+
+  useEffect(close, [pathname]);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+
+  useEffect(() => {
+    if (!openKey) return;
+    const onKey = (e) => e.key === "Escape" && close();
+    // Panel đặt fixed theo vị trí mục lúc mở -> cuộn rail / đổi cỡ cửa sổ thì đóng cho khỏi lệch.
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", close);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", close);
+    };
+  }, [openKey]);
+
+  return {
+    openKey,
+    anchorY,
+    close,
+    toggle: (key) => (openKey === key ? close() : setOpenKey(key)),
+    slotProps: (key) => ({
+      onMouseEnter: (e) => open(key, e.currentTarget),
+      // Trễ một nhịp để kịp rê chuột băng qua khe giữa rail và panel.
+      onMouseLeave: () => {
+        cancelClose();
+        closeTimer.current = setTimeout(() => setOpenKey(null), 140);
+      },
+      onFocus: (e) => openKey !== key && open(key, e.currentTarget),
+      onBlur: (e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpenKey(null);
+      },
+    }),
+  };
+}
+
+function MegaPanel({ items, pathname, label, mega }) {
+  const ref = useRef(null);
+  const [top, setTop] = useState(null);
+
+  // Căn giữa panel theo mục rail, nhưng không để tràn khỏi mép trên/dưới màn hình.
+  useLayoutEffect(() => {
+    const h = ref.current?.offsetHeight || 0;
+    const max = window.innerHeight - h - 16;
+    setTop(Math.max(16, Math.min(mega.anchorY - h / 2, max)));
+  }, [mega.anchorY, items.length]);
+
+  const cols = Math.min(items.length, 4);
+
+  return (
+    <div
+      ref={ref}
+      className="rail__mega"
+      role="menu"
+      aria-label={label}
+      style={{ top: top ?? mega.anchorY, visibility: top == null ? "hidden" : undefined, "--mega-cols": cols }}
+    >
+      {items.map((it) => {
+        // Chỉ tô "đang xem" cho link trang thuần; link có ?lọc hay #neo thì không đoán.
+        const here = !/[?#]/.test(it.href) && pathname === it.href;
+        return (
+          <Link
+            key={it.href}
+            href={it.href}
+            role="menuitem"
+            className="rail__mega-item"
+            aria-current={here ? "page" : undefined}
+            onClick={mega.close}
+          >
+            <span className="rail__mega-tile">
+              <span className="material-symbols-outlined">{it.icon}</span>
+            </span>
+            <span className="min-w-0">
+              <span className="rail__mega-label">{it.label}</span>
+              {it.hint ? <span className="rail__mega-hint">{it.hint}</span> : null}
+            </span>
+          </Link>
+        );
+      })}
+    </div>
   );
 }
 

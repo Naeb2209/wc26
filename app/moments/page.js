@@ -45,7 +45,7 @@ export default async function MomentsPage({ searchParams }) {
       </Section>
 
       <div className="border-y border-dc-line bg-dc-paper">
-        <Section title="Album theo hoạt động">
+        <Section id="album" title="Album theo hoạt động">
           <div className="mb-6 flex flex-wrap items-center gap-2">
             <span className="mr-1 font-dc-display text-[10px] font-bold uppercase tracking-[0.16em] text-dc-ink-2">Năm</span>
             <YearLink label="Tất cả" value="all" active={year === "all"} />
@@ -83,7 +83,7 @@ export default async function MomentsPage({ searchParams }) {
         </Section>
       </div>
 
-      <Section title="Góp ảnh">
+      <Section id="gop-anh" title="Góp ảnh">
         <Card className="flex flex-col gap-3 p-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-[62ch]">
             <p className="font-dc-display text-[17px] font-bold text-dc-ink">Ảnh của bạn cũng nên nằm ở đây</p>
