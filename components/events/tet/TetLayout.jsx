@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
 import { fmtDate, fmtTime, memberName, relativeDay, weekdayOf } from "@/lib/dc42";
-import { canChi, lunarDayLabel, lunarMonthLabel, solarToLunar, tetMidnight } from "@/lib/amLich";
+import { canChi, lunarDayLabel, lunarMonthLabel, solarToLunar, tetMidnight, tetYearOf } from "@/lib/amLich";
 import { themeVars } from "@/lib/eventThemes";
 import { Chip, MediaTile, StatusChip } from "@/components/hub/ui";
 import EventDecor from "@/components/hub/EventDecor";
@@ -36,7 +36,7 @@ export default function TetLayout({ event: e, theme, album, related }) {
   const [y, m, d] = String(e.date).slice(0, 10).split("-").map(Number);
   const lunar = solarToLunar(d, m, y);
   // Sự kiện cuối năm âm (tất niên tháng Chạp) vẫn hướng về Tết sắp tới.
-  const tetYear = lunar.month >= 10 ? lunar.year + 1 : lunar.year;
+  const tetYear = tetYearOf(e.date);
   const xuan = canChi(tetYear);
   const art = theme.art || {};
   const time = fmtTime(e.date);
@@ -58,7 +58,7 @@ export default function TetLayout({ event: e, theme, album, related }) {
             <span>{e.type}</span>
           </p>
 
-          {/* Linh vật là con dê đúng con giáp năm Mùi -> để tên năm làm chữ lớn nhất. */}
+          {/* Linh vật (nếu có) theo đúng con giáp của năm — xem art.mascots trong eventThemes. Tên năm là chữ lớn nhất. */}
           <p className={`${brush.className} tet-hero__brush`}>Xuân {xuan}</p>
           <h1 className="tet-hero__title">{e.name}</h1>
           {e.summary ? <p className="mx-auto mt-3 max-w-[56ch] text-body-lg text-[color:var(--ev-hero-ink-2)]">{e.summary}</p> : null}

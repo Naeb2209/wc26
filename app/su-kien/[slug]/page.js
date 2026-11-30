@@ -8,6 +8,7 @@ import NoelLayout from "@/components/events/noel/NoelLayout";
 import TrungThuLayout from "@/components/events/trung-thu/TrungThuLayout";
 import WomensDayLayout from "@/components/events/phu-nu/WomensDayLayout";
 import SportsLayout from "@/components/events/hoi-thao/SportsLayout";
+import OtherYears from "@/components/events/OtherYears";
 import { eventTheme, themeVars } from "@/lib/eventThemes";
 
 // Trang tĩnh nhưng có nhãn thời gian tương đối ("còn 3 ngày") -> làm mới mỗi giờ.
@@ -33,11 +34,21 @@ export default async function EventPage({ params }) {
   const related = posts().filter((p) => p.activity === e.slug);
 
   // Dịp lớn có bố cục riêng (mỗi sự kiện một thiết kế); còn lại dùng khuôn mặc định bên dưới.
-  if (theme.key === "tet") return <TetLayout event={e} theme={theme} album={album} related={related} />;
-  if (theme.key === "noel") return <NoelLayout event={e} theme={theme} album={album} related={related} />;
-  if (theme.key === "trung-thu") return <TrungThuLayout event={e} theme={theme} album={album} related={related} />;
-  if (theme.key === "quoc-te-phu-nu") return <WomensDayLayout event={e} theme={theme} album={album} related={related} />;
-  if (theme.key === "hoi-thao") return <SportsLayout event={e} theme={theme} album={album} related={related} />;
+  // Mọi bố cục đều kết thúc bằng dải "qua các năm" nếu dịp này lặp lại nhiều năm.
+  const Custom = {
+    tet: TetLayout,
+    noel: NoelLayout,
+    "trung-thu": TrungThuLayout,
+    "quoc-te-phu-nu": WomensDayLayout,
+    "hoi-thao": SportsLayout,
+  }[theme.key];
+  if (Custom)
+    return (
+      <>
+        <Custom event={e} theme={theme} album={album} related={related} />
+        <OtherYears event={e} theme={theme} />
+      </>
+    );
 
   const when = `${weekdayOf(e.date)}, ${fmtDate(e.date)}${fmtTime(e.date) ? ` · ${fmtTime(e.date)}` : ""}`;
 
@@ -235,6 +246,7 @@ export default async function EventPage({ params }) {
           ) : null}
         </Section>
       </div>
+      <OtherYears event={e} theme={theme} />
     </div>
   );
 }

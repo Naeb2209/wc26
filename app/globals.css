@@ -4277,3 +4277,71 @@ html:has(.ewc-hero) {
     scroll-behavior: auto;
   }
 }
+/* ---------- Dải "qua các năm" cuối trang sự kiện (components/events/OtherYears) ----------
+   Nền trắng trung tính để nằm yên dưới bố cục nào cũng được; chỉ năm đang xem lấy màu theme. */
+.ev-years {
+  background: #fff;
+  border-top: 1px solid var(--ev-line, #e5e5e5);
+}
+.ev-years__eyebrow {
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ev-accent-deep, #555);
+}
+.ev-years__title {
+  margin-top: 4px;
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #141414;
+  text-wrap: balance;
+}
+.ev-years__list {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ev-years__item {
+  display: flex;
+  min-width: 132px;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--ev-line, #e5e5e5);
+  border-radius: 16px;
+  background: var(--ev-soft, #f7f7f7);
+  padding: 12px 16px;
+  color: #141414;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.ev-years__item:hover {
+  border-color: var(--ev-accent, #141414);
+  transform: translateY(-2px);
+}
+.ev-years__item--current {
+  border-color: var(--ev-accent, #141414);
+  background: var(--ev-accent, #141414);
+  color: #fff;
+}
+.ev-years__year {
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ev-years__meta {
+  font-size: 12.5px;
+  opacity: 0.75;
+}
+@media (min-width: 768px) {
+  .ev-years__title { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-years__item { transition: none; }
+  .ev-years__item:hover { transform: none; }
+}
