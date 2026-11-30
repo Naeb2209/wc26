@@ -4,6 +4,7 @@ import SideRail from "@/components/SideRail";
 import Footer from "@/components/Footer";
 import AuthProvider from "@/components/hub/AuthProvider";
 import { railEventThemes, railMenus } from "@/lib/railMenus";
+import { currentSeason, railSeason } from "@/lib/season";
 
 export const metadata = {
   title: "DC42 Hub",
@@ -11,6 +12,8 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  // Mùa lễ (Noel, Tết…): data-season trên body bật lớp trang trí của mọi hero (xem HeroBackdrop).
+  const season = currentSeason();
   return (
     <html lang="vi">
       <head>
@@ -30,10 +33,10 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous"
         />
       </head>
-      <body className="bg-background text-on-background antialiased min-h-screen flex flex-col pb-[74px] md:pb-0 md:pl-[110px]">
+      <body data-season={season?.key} className="bg-background text-on-background antialiased min-h-screen flex flex-col pb-[74px] md:pb-0 md:pl-[110px]">
         {/* Đăng nhập dùng chung toàn site: menu tài khoản trên rail + trang điểm danh. */}
         <AuthProvider>
-          <SideRail menus={railMenus()} eventThemes={railEventThemes()} />
+          <SideRail menus={railMenus()} eventThemes={railEventThemes()} season={railSeason()} />
           <div className="flex-grow flex flex-col">{children}</div>
           <Footer />
         </AuthProvider>

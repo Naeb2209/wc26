@@ -4345,3 +4345,67 @@ html:has(.ewc-hero) {
   .ev-years__item { transition: none; }
   .ev-years__item:hover { transform: none; }
 }
+/* ---------- Chủ đề mùa lễ trên hero (HeroBackdrop › SeasonLayer, bật bằng body[data-season]) ----------
+   Hạt rơi: tuyết trắng cho Noel, cánh mai vàng cho Tết. */
+.season-layer { display: none; }
+body[data-season] .season-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+.season-flake {
+  position: absolute;
+  top: -12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  animation: season-fall 11s linear infinite;
+}
+.season-flake:nth-child(3n) { width: 4px; height: 4px; opacity: 0.7; }
+.season-flake:nth-child(4n) { width: 8px; height: 8px; opacity: 0.55; }
+body[data-season="tet"] .season-flake {
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #ffcf33;
+  box-shadow: none;
+}
+@keyframes season-fall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(18px, 300px) rotate(140deg); }
+  100% { transform: translate(-6px, 620px) rotate(300deg); }
+}
+
+/* Trang chủ trong mùa lễ: chip dẫn tới trang sự kiện + minh hoạ nhỏ ở góc hero. */
+.season-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.season-chip:hover { filter: brightness(1.08); }
+.season-hero-art {
+  position: absolute;
+  right: clamp(12px, 4vw, 56px);
+  bottom: 0;
+  z-index: 0;
+  display: none;
+  width: clamp(120px, 13vw, 190px);
+  height: auto;
+  pointer-events: none;
+  /* Minh hoạ nét đen trên nền hero tối: viền trắng kiểu sticker để nổi lên. */
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+}
+@media (min-width: 1024px) {
+  .season-hero-art { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-flake { animation: none; }
+  .season-flake { display: none; }
+}

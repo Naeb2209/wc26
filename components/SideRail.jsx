@@ -30,11 +30,12 @@ const MORE = [
 
 const MORE_KEY = "more";
 
-export default function SideRail({ menus = {}, eventThemes = {} }) {
+export default function SideRail({ menus = {}, eventThemes = {}, season = null }) {
   const pathname = usePathname();
   // Đang ở trang một sự kiện -> rail mặc đồ theo theme của sự kiện đó (rời trang là thôi).
   const eventSlug = pathname.match(/^\/su-kien\/([^/]+)/)?.[1];
-  const theme = eventSlug ? eventThemes[decodeURIComponent(eventSlug)] : null;
+  // Đang ở trang sự kiện có theme thì rail mặc theo sự kiện đó; không thì theo mùa lễ (nếu có).
+  const theme = (eventSlug ? eventThemes[decodeURIComponent(eventSlug)] : null) || season;
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef(null);
   const canHover = useCanHover();

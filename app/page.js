@@ -17,6 +17,7 @@ import {
 } from "@/lib/dc42";
 import { Card, Chip, EmptyState, HeroBackdrop, LeagueLogo, ScrollCue, Section, SportChip, StatusChip } from "@/components/hub/ui";
 import MomentsRail from "@/components/hub/MomentsRail";
+import { currentSeason } from "@/lib/season";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,9 @@ const KIND_ICON = { session: "groups", event: "celebration", match: "sports_socc
 
 export default function HomePage() {
   const hub = getHub();
+  // Mùa lễ (Noel, Tết…): chip đầu hero dẫn tới trang sự kiện của dịp + minh hoạ nhỏ ở góc.
+  const fest = currentSeason();
+  const festArt = fest?.theme.art?.empty || null;
   const feed = upcomingFeed(7);
   const next = feed[0];
   const running = tournaments().filter((t) => t.status === "running");
@@ -82,9 +86,23 @@ export default function HomePage() {
           canh giữa; hoạt động gần nhất nằm trong khung kính mờ ngay dưới, chân hero là nút cuộn. */}
       <header className="ewc-hero">
         <HeroBackdrop image={heroImage()} />
+        {festArt ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={festArt} alt="" aria-hidden="true" className="season-hero-art" />
+        ) : null}
         <div className="mx-auto flex min-h-[420px] w-full max-w-container-max flex-col items-center justify-center gap-9 px-margin-mobile pb-8 pt-14 text-center md:min-h-[540px] md:px-margin-desktop md:pb-10 md:pt-20">
           <div className="flex w-full max-w-4xl flex-col items-center">
-            <span className="ewc-chip">{hub.org.tagline}</span>
+            {fest?.event ? (
+              <Link href={`/su-kien/${fest.event.slug}`} className="ewc-chip season-chip">
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  {fest.theme.icon}
+                </span>
+                {fest.event.name.replace(/\s*\d{4}$/, "")}
+                {fest.event.status === "upcoming" ? ` · ${relativeDay(fest.event.date)}` : " · Đang diễn ra"}
+              </Link>
+            ) : (
+              <span className="ewc-chip">{hub.org.tagline}</span>
+            )}
             <h1 className="mt-5 font-dc-display text-[42px] font-bold uppercase italic leading-[0.95] tracking-tight text-white sm:text-[56px] md:text-[80px]">
               Tuần này DC có gì
             </h1>

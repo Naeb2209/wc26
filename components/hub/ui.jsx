@@ -42,7 +42,30 @@ export function HeroBackdrop({ image }) {
       ) : (
         <span className="ewc-hero__glow" aria-hidden="true" />
       )}
+      <SeasonLayer />
     </>
+  );
+}
+
+/* Lớp trang trí mùa lễ trên mọi hero: hạt rơi (tuyết Noel, cánh mai Tết). Luôn có trong HTML nhưng ẩn bằng CSS, chỉ hiện khi <body data-season="…">
+   (app/layout.js đặt theo lib/season.js) — nên ui.jsx không phải đọc dữ liệu, dùng được cả
+   trong component client. */
+const FLAKES = [
+  [4, 0, 9], [11, 5.5, 12], [19, 2, 10], [26, 8, 13], [33, 3.5, 11], [41, 10, 9], [48, 1, 12],
+  [56, 6.5, 10], [63, 3, 13], [70, 9, 11], [77, 0.5, 9], [84, 7, 12], [91, 4, 10], [96, 11, 13],
+];
+
+function SeasonLayer() {
+  return (
+    <span className="season-layer" aria-hidden="true">
+      {FLAKES.map(([left, delay, dur], i) => (
+        <span
+          key={i}
+          className="season-flake"
+          style={{ left: `${left}%`, animationDelay: `${-delay}s`, animationDuration: `${dur}s` }}
+        />
+      ))}
+    </span>
   );
 }
 
