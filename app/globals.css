@@ -4539,3 +4539,7 @@ body[data-season="tet"] .season-flake {
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.2));
 }
 .season-sticker:has(.season-sticker__char--lottie):has(.season-sticker__bubble) .season-sticker__close { bottom: 136px; }
+/* Tuyết Lottie (components/hub/SeasonSnow) phủ kín hero; tải xong thì tắt tuyết CSS. */
+.season-snow { position: absolute; inset: 0; opacity: 0.75; }
+.season-snow svg { display: block; }
+.season-layer--lottie .season-flake { display: none; }

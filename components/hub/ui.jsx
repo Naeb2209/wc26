@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SeasonSnow from "./SeasonSnow";
 
 // Bộ UI dùng chung cho các tab DC42 Hub. Giữ đúng ngôn ngữ thị giác của side rail:
 // chữ Chakra Petch in hoa giãn chữ cho nhãn, mực #151515, điểm nhấn vàng #987c4b.
@@ -58,6 +59,7 @@ const FLAKES = [
 function SeasonLayer() {
   return (
     <span className="season-layer" aria-hidden="true">
+      <SeasonSnow />
       {FLAKES.map(([left, delay, dur], i) => (
         <span
           key={i}
