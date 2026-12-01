@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 //   - Bấm vào: bong bóng đếm ngày + link sang trang sự kiện của mùa.
 //   - Nút ✕ ẩn trong lần mở web này (sessionStorage); đóng tab mở lại thì sticker hiện lại.
 //   - Cuộn xuống thì thu nhỏ để đỡ che nội dung; chỉ hiện trên màn hình rộng (CSS).
-//   - Không hiện trên mọi trang chi tiết sự kiện (mỗi trang đã có thiết kế riêng).
+//   - Trên trang chi tiết sự kiện chỉ hiện nếu sự kiện đó cùng dịp với mùa (vd Noel).
 // Dữ liệu mùa dựng ở server (lib/season.js) rồi truyền xuống qua app/layout.js.
 export default function SeasonSticker({ season }) {
   const pathname = usePathname();
@@ -41,8 +41,10 @@ export default function SeasonSticker({ season }) {
   useEffect(() => setOpen(false), [pathname]);
 
   if (!season || !shown) return null;
-  // Trang chi tiết sự kiện (Noel, Tết, Trung thu…) đã có trang trí riêng -> không chen sticker mùa vào.
-  if (/^\/su-kien\/[^/]+/.test(pathname)) return null;
+  // Trang chi tiết sự kiện của dịp khác (Tết, Trung thu…) đã có trang trí riêng -> không chen sticker
+  // mùa vào; trang của chính dịp đang tới (vd các trang Noel trong mùa Noel) thì vẫn hiện.
+  const eventSlug = pathname.match(/^\/su-kien\/([^/]+)/)?.[1];
+  if (eventSlug && !season.slugs?.includes(decodeURIComponent(eventSlug))) return null;
 
   const dismiss = () => {
     setShown(false);

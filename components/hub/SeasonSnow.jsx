@@ -7,11 +7,12 @@ import { useEffect, useRef } from "react";
 // hai lớp. Người xem bật giảm chuyển động -> không chạy gì (tuyết CSS cũng tắt sẵn).
 const SRC = { noel: "/events/noel/let-it-snow.json" };
 
-export default function SeasonSnow() {
+// season: ép dùng tuyết của một mùa (vd trang Noel luôn có tuyết, kể cả ngoài mùa).
+export default function SeasonSnow({ season = null, className = "season-snow" }) {
   const box = useRef(null);
 
   useEffect(() => {
-    const src = SRC[document.body.dataset.season];
+    const src = SRC[season || document.body.dataset.season];
     if (!src || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
     let anim = null;
     let dead = false;
@@ -39,7 +40,7 @@ export default function SeasonSnow() {
       dead = true;
       anim?.destroy();
     };
-  }, []);
+  }, [season]);
 
-  return <span ref={box} className="season-snow" aria-hidden="true" />;
+  return <span ref={box} className={className} aria-hidden="true" />;
 }

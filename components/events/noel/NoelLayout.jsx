@@ -4,6 +4,7 @@ import { fmtDate, fmtTime, memberName, relativeDay, weekdayOf } from "@/lib/dc42
 import { themeVars } from "@/lib/eventThemes";
 import { Chip, MediaTile, StatusChip } from "@/components/hub/ui";
 import EventDecor from "@/components/hub/EventDecor";
+import SeasonSnow from "@/components/hub/SeasonSnow";
 import AdventCalendar from "./AdventCalendar";
 
 // Bố cục riêng cho Noel — kiểu "thiệp vẽ tay" theo bộ minh hoạ Christmas Dolty:
@@ -27,6 +28,7 @@ export default function NoelLayout({ event: e, theme, album, related }) {
       {/* 1. Hero */}
       <header className="ev-hero noel-hero">
         <EventDecor decor={theme.decor} />
+        <SeasonSnow season="noel" className="season-snow noel-hero__snow" />
         <div className="relative z-10 mx-auto w-full max-w-container-max px-margin-mobile pt-24 text-center md:px-margin-desktop md:pt-28">
           <p className="flex items-center justify-center gap-2 font-dc-display text-[11px] font-bold uppercase tracking-[0.22em] text-[color:var(--ev-hero-ink-2)]">
             <span className="material-symbols-outlined text-[16px]">{theme.icon}</span>
