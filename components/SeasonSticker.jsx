@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 // Sticker mùa lễ ở góc dưới phải màn hình (cây thông Lottie mùa Noel, linh vật mùa Tết…).
 //   - Trồi lên từ mép dưới sau khi trang tải, đứng lắc lư nhẹ, thỉnh thoảng nhún vẫy.
-//   - Bấm vào: bong bóng đếm ngày + link sang trang sự kiện của mùa.
+//   - Rê chuột vào (hoặc bấm / Tab tới): bong bóng đếm ngày + link sang trang sự kiện của mùa.
 //   - Nút ✕ ẩn trong lần mở web này (sessionStorage); đóng tab mở lại thì sticker hiện lại.
 //   - Cuộn xuống thì thu nhỏ để đỡ che nội dung; chỉ hiện trên màn hình rộng (CSS).
 //   - Trên trang chi tiết sự kiện chỉ hiện nếu sự kiện đó cùng dịp với mùa (vd Noel).
@@ -15,7 +15,9 @@ export default function SeasonSticker({ season }) {
   const pathname = usePathname();
   const storeKey = season ? `dc42-sticker-${season.key}-${season.year}` : "";
   const [shown, setShown] = useState(false); // chỉ hiện sau khi mount -> không lệch hydrate
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); // bấm (bàn phím / ghim mở)
+  const [hover, setHover] = useState(false); // rê chuột vào là hiện thông tin, không cần bấm
+  const leaveTimer = useRef(null);
   const [small, setSmall] = useState(false);
 
   useEffect(() => {
@@ -38,7 +40,11 @@ export default function SeasonSticker({ season }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setHover(false);
+  }, [pathname]);
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
 
   if (!season || !shown) return null;
   // Trang chi tiết sự kiện của dịp khác (Tết, Trung thu…) đã có trang trí riêng -> không chen sticker
@@ -55,17 +61,34 @@ export default function SeasonSticker({ season }) {
     }
   };
 
+  const onEnter = () => {
+    clearTimeout(leaveTimer.current);
+    setHover(true);
+  };
+  // Trễ một nhịp khi rời chuột để kịp di từ cây thông lên bong bóng (bấm link) mà không bị tắt.
+  const onLeave = () => {
+    leaveTimer.current = setTimeout(() => setHover(false), 220);
+  };
+  const showInfo = (open || hover) && season.event;
+  const onEventPage = season.event && eventSlug === season.event.slug;
+
   return (
-    <div className={`season-sticker ${small && !open ? "season-sticker--small" : ""}`}>
-      {open && season.event ? (
+    <div
+      className={`season-sticker ${small && !showInfo ? "season-sticker--small" : ""}`}
+      onMouseEnter={onEnter}
+      onMouseLeave={onLeave}
+    >
+      {showInfo ? (
         <div className="season-sticker__bubble" role="status">
           <p className="season-sticker__line">{season.message}</p>
-          <Link href={`/su-kien/${season.event.slug}`} className="season-sticker__link">
-            Xem sự kiện
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-              arrow_forward
-            </span>
-          </Link>
+          {onEventPage ? null : (
+            <Link href={`/su-kien/${season.event.slug}`} className="season-sticker__link">
+              Xem sự kiện
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                arrow_forward
+              </span>
+            </Link>
+          )}
         </div>
       ) : null}
 
