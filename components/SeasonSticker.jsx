@@ -123,13 +123,14 @@ export default function SeasonSticker({ season }) {
 }
 
 // Nhân vật Lottie (vd cây thông Noel). Thư viện phát (lottie-web bản light, chỉ SVG) chỉ tải khi
-// sticker hiện ra. Người xem bật giảm chuyển động -> dừng ở khung cuối (cây đã mọc xong), không chạy.
+// sticker hiện ra. Người xem bật giảm chuyển động -> cây mọc lên một lượt rồi đứng yên.
 // Tải lỗi -> không hiện gì (sticker chỉ còn nút ✕, bấm là ẩn).
 function LottieChar({ src }) {
   const box = useRef(null);
 
   useEffect(() => {
-    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    // Máy bật "giảm chuyển động": cây vẫn mọc lên một lượt rồi đứng yên, không lặp.
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     let anim = null;
     let dead = false;
     import("lottie-web/build/player/lottie_light")
@@ -138,12 +139,11 @@ function LottieChar({ src }) {
         anim = lottie.loadAnimation({
           container: box.current,
           renderer: "svg",
-          loop: !still,
-          autoplay: !still,
+          loop: !calm,
+          autoplay: true,
           path: src,
           rendererSettings: { preserveAspectRatio: "xMidYMax meet" },
         });
-        if (still) anim.addEventListener("DOMLoaded", () => anim.goToAndStop(anim.totalFrames - 1, true));
       })
       .catch(() => {
         /* không tải được thì giữ hình tĩnh */
