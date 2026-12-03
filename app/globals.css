@@ -4543,3 +4543,24 @@ body[data-season="tet"] .season-flake {
 .season-snow { position: absolute; inset: 0; opacity: 0.75; }
 .season-snow svg { display: block; }
 .season-layer--lottie .season-flake { display: none; }
+
+/* Modal "xem cả bảng" (components/hub/ListModal + RankList). Chỉ khai mốc "from" nên tắt
+   animation là mọi thứ đứng sẵn ở trạng thái cuối — giảm chuyển động vẫn thấy đủ nội dung. */
+.lm-fade { animation: lm-fade 0.2s ease-out; }
+.lm-panel { animation: lm-sheet 0.34s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@media (min-width: 640px) {
+  .lm-panel { animation-name: lm-pop; }
+}
+.lm-row { animation: lm-row 0.36s ease-out both; }
+.lm-bar { transform-origin: left center; animation: lm-bar 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes lm-fade { from { opacity: 0; } }
+@keyframes lm-sheet { from { transform: translateY(100%); } }
+@keyframes lm-pop { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes lm-row { from { opacity: 0; transform: translateY(6px); } }
+@keyframes lm-bar { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .lm-fade,
+  .lm-panel,
+  .lm-row,
+  .lm-bar { animation: none; }
+}

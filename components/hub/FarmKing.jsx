@@ -1,4 +1,6 @@
 import { fmtDayMonth, memberName, scoreWord } from "@/lib/dc42";
+import ListModal from "./ListModal";
+import RankList, { MORE_BUTTON } from "./RankList";
 
 /* "Vua farm gà" — ghi nhiều nhất ở các buổi giao lưu nội bộ trong năm.
 
@@ -31,6 +33,7 @@ export default function FarmKing({ data, sport, year, from = null }) {
   }
 
   const [king, ...rest] = data.rows.slice(0, PODIUM);
+  const more = data.rows.length > PODIUM;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-dc-gold/40 bg-dc-gold-soft">
@@ -64,7 +67,7 @@ export default function FarmKing({ data, sport, year, from = null }) {
       </div>
 
       {rest.length > 0 && (
-        <ul className="mt-1 flex flex-col px-5 pb-4">
+        <ul className={`mt-1 flex flex-col px-5 ${more ? "" : "pb-4"}`}>
           {rest.map((r, i) => (
             <li
               key={r.id}
@@ -80,6 +83,43 @@ export default function FarmKing({ data, sport, year, from = null }) {
           ))}
         </ul>
       )}
+
+      {/* Thẻ chỉ giữ top PODIUM cho gọn; ai muốn xem mình đứng thứ mấy thì mở cả bảng. */}
+      {more ? (
+        <div className="px-5 pb-4 pt-1">
+          <ListModal
+            title={`Vua farm gà ${year}`}
+            sub="Bảng vàng sân nhà"
+            icon="crown"
+            stats={[
+              [data.rows.length, "người ghi"],
+              [data.goals, word],
+              [data.sessions, "buổi"],
+            ]}
+            buttonClassName={MORE_BUTTON}
+            summary={
+              <>
+                Xem cả bảng · {data.rows.length} người
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px] leading-none">
+                  chevron_right
+                </span>
+              </>
+            }
+          >
+            {/* Đánh số liền như top 5 trên thẻ, để số hạng ở hai chỗ khớp nhau. */}
+            <RankList
+              unit={word}
+              ties={false}
+              rows={data.rows.map((r) => ({
+                id: r.id,
+                name: memberName(r.id),
+                meta: `${r.sessions} buổi có ${word}`,
+                value: r.goals,
+              }))}
+            />
+          </ListModal>
+        </div>
+      ) : null}
     </div>
   );
 }

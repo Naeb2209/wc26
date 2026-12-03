@@ -1,8 +1,11 @@
 import { memberName, scoreWord } from "@/lib/dc42";
+import ListModal from "./ListModal";
+import RankList from "./RankList";
 
 /* Kết quả một buổi giao lưu: buổi chia 2–3 đội đá vòng tròn với nhau.
 
-   variant "card": chỉ bảng đội + hiệu số, vừa một thẻ trong lưới hai cột.
+   variant "card": chỉ bảng đội + hiệu số, vừa một thẻ trong lưới hai cột. Dòng ghi bàn
+   chỉ điểm ba người đầu, bấm vào mở modal đủ cả danh sách (`caption` là ngày buổi, in ở đầu modal).
    variant "page": thêm người ghi của từng bên mỗi trận và đội hình từng đội.
    Đội hình đã kèm số bàn mỗi người nên không có danh sách ghi bàn thứ hai lặp lại. */
 
@@ -53,10 +56,12 @@ function Tally({ n, ball, one = true, className = "" }) {
   );
 }
 
-export default function SessionResult({ result, sport, nameOf, variant = "page" }) {
+export default function SessionResult({ result, sport, nameOf, variant = "page", caption = "" }) {
   if (!result) return null;
 
   const { table, matches, scorers } = result;
+  // Đếm trên chính danh sách ghi bàn (không gồm phản lưới nhà) cho khớp với các dòng trong modal.
+  const totalGoals = scorers.reduce((n, s) => n + s.goals, 0);
   const full = variant === "page";
   // Hai đội thì bảng xếp hạng chỉ là hai dòng nói lại đúng một tỉ số -> thay bằng
   // chính tỉ số cộng dồn giữa hai bên. Ba đội mới cần bảng và cột hiệu số.
@@ -127,18 +132,47 @@ export default function SessionResult({ result, sport, nameOf, variant = "page" 
       </ul>
       )}
 
-      {/* Thẻ trong lưới chỉ điểm mặt vài người ghi nhiều nhất; chi tiết nằm ở trang buổi. */}
+      {/* Thẻ trong lưới chỉ điểm mặt vài người ghi nhiều nhất; bấm vào thì modal hiện đủ cả danh sách. */}
       {!full && scorers.length > 0 && (
-        <p className="text-[12.5px] text-dc-ink-2">
-          <span className={`${label} mr-1.5`}>Ghi {word}</span>
-          {scorers.slice(0, 3).map((s, i) => (
-            <span key={s.id}>
-              {i > 0 ? " · " : ""}
-              {nameOrId(s.id)} <Tally n={s.goals} ball={ball} className="align-[-2px]" />
-            </span>
-          ))}
-          {scorers.length > 3 ? <span className="text-dc-ink-2/70"> · +{scorers.length - 3} người</span> : null}
-        </p>
+        <ListModal
+          title={`Ghi ${word}`}
+          sub={caption}
+          icon={ball ? "sports_soccer" : "military_tech"}
+          stats={[
+            [scorers.length, "người ghi"],
+            [totalGoals, word],
+            [matches.length, "trận"],
+          ]}
+          summary={
+            <>
+              <span className={`${label} mr-1.5`}>Ghi {word}</span>
+              {scorers.slice(0, 3).map((s, i) => (
+                <span key={s.id}>
+                  {i > 0 ? " · " : ""}
+                  {nameOrId(s.id)} <Tally n={s.goals} ball={ball} className="align-[-2px]" />
+                </span>
+              ))}
+              <span className="text-dc-ink-2/70 group-hover/list:text-dc-ink">
+                {scorers.length > 3 ? ` · +${scorers.length - 3} người` : ""}
+                <span aria-hidden="true" className="material-symbols-outlined ml-0.5 align-[-3px] text-[15px] leading-none">
+                  chevron_right
+                </span>
+              </span>
+            </>
+          }
+        >
+          {/* Người bằng bàn chung một hạng; dòng phụ là đội, chấm màu áo đứng trước tên. */}
+          <RankList
+            unit={word}
+            rows={scorers.map((s) => ({
+              id: s.id,
+              name: nameOrId(s.id),
+              meta: s.teamId ? `Đội ${teamName[s.teamId] || s.teamId}` : "",
+              dotClass: DOT[colorOf(s.teamId)] || "bg-dc-ink-2",
+              value: s.goals,
+            }))}
+          />
+        </ListModal>
       )}
 
       {full && (

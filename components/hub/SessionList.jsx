@@ -286,7 +286,13 @@ export default function SessionList({ sessions, members, templates, shared, spor
                   {s.cancelled ? (
                     <p className="text-[12.5px] text-dc-ink-2">Đã huỷ{s.cancelReason ? ` · ${s.cancelReason}` : ""}</p>
                   ) : s.result ? (
-                    <SessionResult result={s.result} sport={s.sport} nameOf={nameOf} variant="card" />
+                    <SessionResult
+                      result={s.result}
+                      sport={s.sport}
+                      nameOf={nameOf}
+                      variant="card"
+                      caption={`${weekdayOf(s.startsAt)}, ${fmtDate(s.startsAt)}`}
+                    />
                   ) : (
                     <p className="text-[12.5px] text-dc-ink-2">Chưa nhập kết quả.</p>
                   )}

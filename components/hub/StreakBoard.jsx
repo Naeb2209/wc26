@@ -1,5 +1,7 @@
 import { fmtDayMonth, memberName } from "@/lib/dc42";
 import FlameIcon from "./FlameIcon";
+import ListModal from "./ListModal";
+import RankList, { MORE_BUTTON } from "./RankList";
 
 /* "Giữ chuỗi" — ai có mặt liên tiếp nhiều buổi giao lưu nhất tính tới buổi vừa rồi.
 
@@ -38,6 +40,7 @@ export default function StreakBoard({ data }) {
   const top = rows[0];
   // Chưa ai nối được 2 buổi thì không có "chuỗi" nào để khoe — chuyển sang giọng rủ rê.
   const alive = top.streak >= 2;
+  const more = data.rows.length > SHOWN;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-dc-gold/40 bg-dc-gold-soft">
@@ -90,7 +93,7 @@ export default function StreakBoard({ data }) {
         </div>
       ) : null}
 
-      <ul className={`${alive ? "mt-1" : "mt-3"} flex flex-col px-5 pb-4`}>
+      <ul className={`${alive ? "mt-1" : "mt-3"} flex flex-col px-5 ${more ? "" : "pb-4"}`}>
         {(alive ? rows.slice(1) : rows).map((r, i) => (
           <li
             key={r.id}
@@ -120,6 +123,48 @@ export default function StreakBoard({ data }) {
           </li>
         ))}
       </ul>
+
+      {/* Thẻ chỉ giữ top SHOWN; cả sổ (kể cả người đứt chuỗi) nằm trong modal. */}
+      {more ? (
+        <div className="px-5 pb-4 pt-1">
+          <ListModal
+            title="Giữ chuỗi"
+            sub={`Tính tới buổi ${fmtDayMonth(data.last)}`}
+            icon={<FlameIcon streak={top.streak} size={24} className="text-white" />}
+            stats={[
+              [data.holders, "đang giữ"],
+              [data.rows.length, "người"],
+              [data.sessions, "buổi ghi sổ"],
+            ]}
+            buttonClassName={MORE_BUTTON}
+            summary={
+              <>
+                Xem cả bảng · {data.rows.length} người
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px] leading-none">
+                  chevron_right
+                </span>
+              </>
+            }
+          >
+            {/* Đánh số liền như trên thẻ; người đứt chuỗi xám, lửa rỗng. */}
+            <RankList
+              unit="buổi"
+              ties={false}
+              rows={data.rows.map((r) => ({
+                id: r.id,
+                name: memberName(r.id),
+                meta:
+                  r.streak > 0
+                    ? `Từ ${fmtDayMonth(r.since)} · ${r.total} buổi trong sổ`
+                    : `Đứt chuỗi · dài nhất ${r.best} buổi`,
+                value: r.streak,
+                muted: r.streak === 0,
+                icon: <FlameIcon streak={r.streak} size={16} lit={r.streak > 0} />,
+              }))}
+            />
+          </ListModal>
+        </div>
+      ) : null}
     </div>
   );
 }
