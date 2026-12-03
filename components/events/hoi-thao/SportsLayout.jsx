@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Oswald } from "next/font/google";
-import { fmtDate, fmtTime, memberName, relativeDay, weekdayOf } from "@/lib/dc42";
+import { fmtDate, fmtDeadline, fmtTime, memberName, relativeDay, weekdayOf } from "@/lib/dc42";
 import { themeVars } from "@/lib/eventThemes";
 import { Chip, MediaTile, StatusChip } from "@/components/hub/ui";
 import EventDecor from "@/components/hub/EventDecor";
@@ -102,7 +102,7 @@ export default function SportsLayout({ event: e, theme, album, related }) {
                 </p>
                 {e.deadline ? (
                   <p className="mt-2 text-[13.5px] font-medium text-[#1160b8]">
-                    Hạn chót: hết ngày {fmtDate(e.deadline)} · {relativeDay(e.deadline)}
+                    Hạn chót: {fmtDeadline(e.deadline)} · {relativeDay(e.deadline)}
                   </p>
                 ) : null}
               </div>

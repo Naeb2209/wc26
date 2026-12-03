@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Pangolin } from "next/font/google";
-import { fmtDate, fmtTime, memberName, relativeDay, weekdayOf } from "@/lib/dc42";
+import { fmtDate, fmtDeadline, fmtTime, isPastDeadline, memberName, relativeDay, weekdayOf } from "@/lib/dc42";
 import { themeVars } from "@/lib/eventThemes";
 import { Chip, MediaTile, StatusChip } from "@/components/hub/ui";
 import EventDecor from "@/components/hub/EventDecor";
@@ -11,7 +11,7 @@ import AdventCalendar from "./AdventCalendar";
 //   1. Hero nền kem, tiêu đề chữ vẽ tay, ba hình đứng trên đồi tuyết.
 //   2. Vé mời mép răng cưa (thời gian, địa điểm, đếm ngày).
 //   3. Lịch Advent 24 ô cửa.
-//   4. Đổi quà bí mật (khi sự kiện có trò này).
+//   4. Có gì ở tiệc (khi sự kiện có highlights) và/hoặc Đổi quà bí mật (khi có trò này).
 //   5. Album polaroid kẹp trên dây.
 const hand = Pangolin({ subsets: ["vietnamese"], weight: ["400"], display: "swap" });
 
@@ -22,6 +22,7 @@ export default function NoelLayout({ event: e, theme, album, related }) {
   const [, mm, dd] = String(e.date).slice(0, 10).split("-");
   const time = fmtTime(e.date);
   const hasGiftSwap = !!e.secretSanta || /đổi quà/i.test(`${e.summary || ""} ${e.recap || ""}`);
+  const closed = isPastDeadline(e.deadline);
 
   return (
     <div style={themeVars(theme)} data-event-theme={theme.key} className="noel-page">
@@ -88,6 +89,7 @@ export default function NoelLayout({ event: e, theme, album, related }) {
                 <div>
                   <dt className="noel-label">Địa điểm</dt>
                   <dd className="noel-value">{e.place}</dd>
+                  {e.placeNote ? <dd className="noel-sub">{e.placeNote}</dd> : null}
                 </div>
               </dl>
               {e.recap ? (
@@ -100,7 +102,14 @@ export default function NoelLayout({ event: e, theme, album, related }) {
           </div>
 
           {e.program?.length || (e.status === "upcoming" && e.rsvp) || related.length ? (
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            // Chỉ một thẻ thì cho trải hết hàng, khỏi để trống nửa bên phải.
+            <div
+              className={`mt-8 grid gap-4 ${
+                [e.program?.length, e.status === "upcoming" && e.rsvp, related.length].filter(Boolean).length > 1
+                  ? "md:grid-cols-2"
+                  : ""
+              }`}
+            >
               {e.program?.length ? (
                 <div className="noel-card">
                   <h2 className={`${hand.className} noel-card__title`}>Chương trình</h2>
@@ -122,8 +131,15 @@ export default function NoelLayout({ event: e, theme, album, related }) {
                   </p>
                   {e.deadline ? (
                     <p className="mt-2 text-[13.5px] font-medium text-[#8f0a20]">
-                      Hạn chót: hết ngày {fmtDate(e.deadline)} · {relativeDay(e.deadline)}
+                      Hạn chót: {fmtDeadline(e.deadline)}
+                      {closed ? " · đã khoá đăng ký" : ` · ${relativeDay(e.deadline)}`}
                     </p>
+                  ) : null}
+                  {e.registerUrl && !closed ? (
+                    <a href={e.registerUrl} target="_blank" rel="noopener noreferrer" className="noel-register-btn">
+                      <span className="material-symbols-outlined text-[18px]">edit_note</span>
+                      Đăng ký tham gia
+                    </a>
                   ) : null}
                 </div>
               ) : null}
@@ -164,7 +180,34 @@ export default function NoelLayout({ event: e, theme, album, related }) {
         </div>
       </section>
 
-      {/* 4. Đổi quà bí mật */}
+      {/* 4a. Có gì ở tiệc — mỗi hoạt động một món quà gói sẵn */}
+      {e.highlights?.length ? (
+        <section className="noel-paper">
+          <div className="mx-auto w-full max-w-container-max px-margin-mobile py-14 md:px-margin-desktop">
+            <div className="flex items-end justify-center gap-4 text-center">
+              <h2 className={`${hand.className} noel-section-title`}>Có gì ở tiệc?</h2>
+              {pick("presents") ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={pick("presents")} alt="" aria-hidden="true" className="noel-fun__art" loading="lazy" />
+              ) : null}
+            </div>
+            <ul className="noel-fun">
+              {e.highlights.map((h, i) => (
+                <li key={h.title} className="noel-fun__item" style={{ "--tilt": `${[-2, 1.5, -1, 2][i % 4]}deg` }}>
+                  <span className="noel-fun__ribbon" aria-hidden="true" />
+                  <span className="material-symbols-outlined noel-fun__icon" aria-hidden="true">
+                    {h.icon || "celebration"}
+                  </span>
+                  <p className={`${hand.className} noel-fun__title`}>{h.title}</p>
+                  {h.note ? <p className="noel-fun__note">{h.note}</p> : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 4b. Đổi quà bí mật */}
       {hasGiftSwap ? (
         <section className="noel-paper">
           <div className="mx-auto grid w-full max-w-container-max items-center gap-8 px-margin-mobile py-14 md:grid-cols-[auto_1fr] md:px-margin-desktop">

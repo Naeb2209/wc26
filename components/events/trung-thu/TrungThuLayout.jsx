@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Lobster } from "next/font/google";
-import { fmtDate, fmtTime, memberName, relativeDay, weekdayOf } from "@/lib/dc42";
+import { fmtDate, fmtDeadline, fmtTime, memberName, relativeDay, weekdayOf } from "@/lib/dc42";
 import { canChi, lunarDayLabel, lunarMonthLabel, solarToLunar } from "@/lib/amLich";
 import { themeVars } from "@/lib/eventThemes";
 import { Chip, MediaTile, StatusChip } from "@/components/hub/ui";
@@ -132,7 +132,7 @@ export default function TrungThuLayout({ event: e, theme, album, related }) {
                 </p>
                 {e.deadline ? (
                   <p className="mt-2 text-[13.5px] font-medium text-[#b9761f]">
-                    Hạn chót: hết ngày {fmtDate(e.deadline)} · {relativeDay(e.deadline)}
+                    Hạn chót: {fmtDeadline(e.deadline)} · {relativeDay(e.deadline)}
                   </p>
                 ) : null}
               </div>

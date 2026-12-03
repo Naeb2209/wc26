@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { eventBySlug, events, fmtDate, fmtTime, mediaFor, memberName, posts, relativeDay, weekdayOf } from "@/lib/dc42";
+import { eventBySlug, events, fmtDate, fmtDeadline, fmtTime, mediaFor, memberName, posts, relativeDay, weekdayOf } from "@/lib/dc42";
 import { Card, Chip, EmptyState, MediaTile, Section, StatusChip } from "@/components/hub/ui";
 import EventHero from "@/components/hub/EventHero";
 import TetLayout from "@/components/events/tet/TetLayout";
@@ -157,7 +157,7 @@ export default async function EventPage({ params }) {
                 {e.deadline ? (
                   <p className="flex items-center gap-1.5 text-[13.5px] font-medium text-[color:var(--ev-accent-deep)]">
                     <span className="material-symbols-outlined text-[16px]">event_busy</span>
-                    Hạn chót: hết ngày {fmtDate(e.deadline)} · {relativeDay(e.deadline)}
+                    Hạn chót: {fmtDeadline(e.deadline)} · {relativeDay(e.deadline)}
                   </p>
                 ) : null}
                 <Link

@@ -1920,6 +1920,124 @@ body {
   80% { transform: translateX(3px); }
 }
 
+/* Nút đăng ký trong thẻ Đăng ký */
+.noel-register-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 2px solid #3a2424;
+  background: #c8102e;
+  color: #ffffff;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 #3a2424;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.noel-register-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #3a2424;
+}
+
+.noel-register-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #3a2424;
+}
+
+/* Có gì ở tiệc — bốn hộp quà buộc nơ */
+.noel-fun__art {
+  width: clamp(90px, 11vw, 130px);
+  height: auto;
+}
+
+/* 1 → 2 → 4 cột, không để lẻ 3+1 */
+.noel-fun {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+@media (min-width: 560px) {
+  .noel-fun {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .noel-fun {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.noel-fun__item {
+  position: relative;
+  padding: 30px 20px 22px;
+  border-radius: 14px;
+  border: 2px solid #3a2424;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #2f6b4f;
+  text-align: center;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.2s ease;
+}
+
+.noel-fun__item:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+/* Dải ruy băng đỏ dọc giữa hộp quà */
+.noel-fun__ribbon {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 18px;
+  height: 22px;
+  transform: translateX(-50%);
+  background: #c8102e;
+  border: 2px solid #3a2424;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+}
+
+.noel-fun__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: #fdf1e1;
+  color: #c8102e;
+  font-size: 26px;
+}
+
+.noel-fun__title {
+  margin-top: 10px;
+  font-size: 24px;
+  line-height: 1.15;
+  color: #3a2424;
+}
+
+.noel-fun__note {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #7a5548;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noel-fun__item,
+  .noel-register-btn {
+    transition: none;
+  }
+}
+
 /* Đổi quà bí mật */
 .noel-gift__art {
   justify-self: center;

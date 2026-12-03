@@ -918,13 +918,23 @@
     },
     {
       "slug": "noel-2026",
-      "name": "Giáng sinh DC42 2026",
+      "name": "Christmas Party 2026",
       "type": "Lễ hội",
-      "date": "2026-12-24T18:00:00",
-      "dateNote": "Giờ và địa điểm chưa chốt.",
+      "date": "2026-12-25T15:30:00",
       "place": "Chưa chốt",
+      "placeNote": "BTC chọn địa điểm sau khi chốt số người đăng ký.",
       "status": "upcoming",
-      "summary": "Đêm Giáng sinh của DC: tiệc, trò chơi đổi quà bí mật. Chương trình sẽ cập nhật sau."
+      "rsvp": true,
+      "deadline": "2026-12-07T18:00:00",
+      "registerUrl": "https://docs.google.com/forms/d/1F50J6tgIMVml3L20bQ8o2VYdoeOz9mBGS90nKGJPHXs/viewform",
+      "registerNote": "Đăng ký qua form của BTC để BTC chuẩn bị chu đáo và chọn địa điểm phù hợp. Ai đăng ký và tham gia đều nhận quà bí mật từ ông già Noel.",
+      "summary": "Ho Ho Ho! Chiều Giáng sinh cùng văn nghệ, mini game có quà, tiệc nhẹ giao lưu — và phần quà bí mật từ ông già Noel cho mọi người tham gia.",
+      "highlights": [
+        { "icon": "music_note", "title": "Văn nghệ sôi động", "note": "Các tiết mục văn nghệ mở màn buổi tiệc." },
+        { "icon": "sports_esports", "title": "Mini game vui nhộn", "note": "Nhiều phần quà hấp dẫn cho người chơi." },
+        { "icon": "cake", "title": "Tiệc nhẹ & giao lưu", "note": "Ăn nhẹ, trò chuyện cùng đồng nghiệp." },
+        { "icon": "redeem", "title": "Quà bí mật từ ông già Noel", "note": "Dành cho tất cả ai đăng ký và tham gia." }
+      ]
     },
     {
       "slug": "hoi-thao-tma-2026",
