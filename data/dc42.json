@@ -284,14 +284,14 @@
         ["CuKiRella", "Nhân", "Vũ Đặng"],
         ["Kha", "Tungoo", "Sơn Hoàng"],
         ["m25", "Hoàng", "Đạt G"],
-        ["m31", "TC", "Tai"],
+        ["m31", "m26", "Tai"],
         ["Nam", "Vũ Đỗ", "m29"],
         ["dong ng", "m20", "Bean"]
       ],
       "teams": [
         { "id": "do", "name": "Đỏ", "color": "red", "members": ["Vũ Đặng", "Tungoo", "Hoàng", "m31", "Vũ Đỗ", "dong ng"] },
         { "id": "xanh", "name": "Xanh", "color": "blue", "members": ["CuKiRella", "Sơn Hoàng", "m25", "Tai", "m29", "Bean", "m32"] },
-        { "id": "vang", "name": "Vàng", "color": "yellow", "members": ["Nhân", "Kha", "Đạt G", "TC", "Nam", "m20"] }
+        { "id": "vang", "name": "Vàng", "color": "yellow", "members": ["Nhân", "Kha", "Đạt G", "m26", "Nam", "m20"] }
       ],
       "matches": [
         { "a": "do", "b": "vang", "as": 0, "bs": 2, "goals": [{ "m": "Đạt G", "t": "vang" }, { "m": "Nam", "t": "vang" }] },
@@ -321,28 +321,28 @@
         ["m25", "Nhân", "Vũ Đặng"],
         ["Hoàng", "Tungoo", "Ken Bạc"],
         ["m31", "Đạt G", "Tai"],
-        ["m32", "TC", "m34"],
+        ["m32", "m26", "m34"],
         ["Nam", "m30", "m29"],
         ["dong ng", "m20", "Bean"]
       ],
       "teams": [
         { "id": "do", "name": "Đỏ", "color": "red", "members": ["Vũ Đặng", "Hoàng", "Đạt G", "m32", "m29", "m20"] },
         { "id": "xanh", "name": "Xanh", "color": "blue", "members": ["Nhân", "Tungoo", "m31", "m34", "Nam", "dong ng"] },
-        { "id": "vang", "name": "Vàng", "color": "yellow", "members": ["m25", "Ken Bạc", "Tai", "TC", "m30", "Bean"] }
+        { "id": "vang", "name": "Vàng", "color": "yellow", "members": ["m25", "Ken Bạc", "Tai", "m26", "m30", "Bean"] }
       ],
       "matches": [
-        { "a": "vang", "b": "xanh", "as": 1, "bs": 0, "goals": [{ "m": "TC", "t": "vang" }] },
+        { "a": "vang", "b": "xanh", "as": 1, "bs": 0, "goals": [{ "m": "m26", "t": "vang" }] },
         { "a": "do", "b": "vang", "as": 1, "bs": 2, "goals": [{ "m": "m32", "t": "do" }, { "m": "m30", "n": 2, "t": "vang" }] },
-        { "a": "xanh", "b": "vang", "as": 1, "bs": 2, "goals": [{ "m": "m31", "t": "xanh" }, { "m": "TC", "t": "vang" }, { "m": "Bean", "t": "vang" }] },
+        { "a": "xanh", "b": "vang", "as": 1, "bs": 2, "goals": [{ "m": "m31", "t": "xanh" }, { "m": "m26", "t": "vang" }, { "m": "Bean", "t": "vang" }] },
         { "a": "xanh", "b": "do", "as": 2, "bs": 0, "goals": [{ "m": "Nhân", "t": "xanh" }, { "m": "Nam", "t": "xanh" }] },
         { "a": "xanh", "b": "vang", "as": 2, "bs": 1, "goals": [{ "m": "Tai", "t": "vang" }, { "m": "m31", "t": "xanh" }, { "m": "Nam", "t": "xanh" }] },
         { "a": "vang", "b": "do", "as": 2, "bs": 0, "goals": [{ "m": "Tai", "n": 2, "t": "vang" }] },
         { "a": "vang", "b": "xanh", "as": 0, "bs": 0 },
         { "a": "do", "b": "xanh", "as": 0, "bs": 2, "goals": [{ "m": "m31", "t": "xanh" }, { "m": "m34", "t": "xanh" }] },
         { "a": "vang", "b": "xanh", "as": 1, "bs": 2, "goals": [{ "m": "m31", "n": 2, "t": "xanh" }, { "m": "m30", "t": "vang" }] },
-        { "a": "vang", "b": "do", "as": 1, "bs": 1, "goals": [{ "m": "m29", "t": "do" }, { "m": "TC", "t": "vang" }] },
+        { "a": "vang", "b": "do", "as": 1, "bs": 1, "goals": [{ "m": "m29", "t": "do" }, { "m": "m26", "t": "vang" }] },
         { "a": "do", "b": "xanh", "as": 0, "bs": 1, "goals": [{ "m": "m31", "t": "xanh" }] },
-        { "a": "vang", "b": "xanh", "as": 2, "bs": 0, "goals": [{ "m": "m30", "t": "vang" }, { "m": "TC", "t": "vang" }] },
+        { "a": "vang", "b": "xanh", "as": 2, "bs": 0, "goals": [{ "m": "m30", "t": "vang" }, { "m": "m26", "t": "vang" }] },
         { "a": "vang", "b": "do", "as": 2, "bs": 1, "goals": [{ "m": "m30", "t": "vang" }, { "m": "Tai", "t": "vang" }, { "m": "m20", "t": "do" }] }
       ]
     }
@@ -1161,8 +1161,8 @@
   ],
 
   "attendanceLog": [
-    {"date": "2026-12-02", "sport": "football", "members": ["m45", "Hoàng", "Đạt G", "m32", "m29", "m20", "Nhân", "Tungoo", "m31", "m34", "Nam", "m22", "m25", "Ken Bạc", "aTai", "TC", "m30", "Bean"]},
-    {"date": "2026-11-25", "sport": "football", "members": ["m45", "Tungoo", "Hoàng", "m31", "m30", "m22", "CuKiRella", "Sơn Hoàng", "m25", "aTai", "m29", "Bean", "m32", "Nhân", "Kha", "Đạt G", "TC", "Nam", "m20"]},
+    {"date": "2026-12-02", "sport": "football", "members": ["m45", "Hoàng", "Đạt G", "m32", "m29", "m20", "Nhân", "Tungoo", "m31", "m34", "Nam", "m22", "m25", "Ken Bạc", "aTai", "m26", "m30", "Bean"]},
+    {"date": "2026-11-25", "sport": "football", "members": ["m45", "Tungoo", "Hoàng", "m31", "m30", "m22", "CuKiRella", "Sơn Hoàng", "m25", "aTai", "m29", "Bean", "m32", "Nhân", "Kha", "Đạt G", "m26", "Nam", "m20"]},
     {"date": "2026-11-18", "sport": "football", "members": ["Huy Hòe", "m20", "m33", "m27", "m32", "Hoàng", "Nhân", "m22", "Heiniken", "m26", "m30", "Đạt G", "m45", "Bean", "aTai", "m29", "Nam"]},
     {"date": "2026-09-03", "sport": "badminton", "members": ["m13", "m14", "m02", "m07", "m11"]},
     {"date": "2026-08-27", "sport": "football", "members": ["m01", "m02", "m03", "m05", "m06", "m08", "m10", "m12", "m04"]},
