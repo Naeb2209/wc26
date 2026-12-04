@@ -2187,6 +2187,98 @@ body {
   color: #3a2424;
 }
 
+/* Bảng tổng chung cuộc — bục 2–1–3 */
+.noel-final {
+  scroll-margin-top: 24px;
+  margin-top: 56px;
+  text-align: center;
+}
+
+.noel-final__podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  max-width: 640px;
+  margin: 28px auto 0;
+}
+
+.noel-final__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.noel-final__medal {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.noel-final__name {
+  max-width: 100%;
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.15;
+  color: #3a2424;
+}
+
+.noel-final__score {
+  margin-top: 2px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #8f0a20;
+}
+
+.noel-final__block {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin-top: 10px;
+  border: 2px solid #3a2424;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: #2f6b4f;
+  color: #ffffff;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.noel-final__step--1 .noel-final__block {
+  height: 130px;
+  background: #c8102e;
+}
+
+.noel-final__step--2 .noel-final__block {
+  height: 96px;
+}
+
+.noel-final__step--3 .noel-final__block {
+  height: 72px;
+  background: #e0b25a;
+  color: #3a2424;
+}
+
+.noel-final__rest {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px 16px 16px;
+  border: 2px solid #3a2424;
+  border-radius: 0 0 16px 16px;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #2f6b4f;
+  text-align: left;
+}
+
+.noel-final__rest .noel-board__row:nth-child(-n + 3) .noel-board__rank {
+  color: #a1806f;
+}
+
 /* Có gì ở tiệc — bốn hộp quà buộc nơ */
 .noel-fun__art {
   width: clamp(90px, 11vw, 130px);

@@ -89,7 +89,12 @@ export default function XmasRounds({ event: e, hand }) {
         <div className="text-center">
           <h2 className={`${hand} noel-section-title`}>{rounds.length} vòng thi Noel</h2>
           <p className="noel-rounds__sub">Điểm từng vòng cộng dồn vào bảng tổng — vòng cuối nhân đôi.</p>
-          {e.finalRankUrl ? (
+          {e.finalBoard?.length ? (
+            <a href="#bang-tong" className="noel-register-btn">
+              <span className="material-symbols-outlined text-[18px]">emoji_events</span>
+              Bảng tổng chung cuộc
+            </a>
+          ) : e.finalRankUrl ? (
             <a href={e.finalRankUrl} target="_blank" rel="noopener noreferrer" className="noel-register-btn">
               <span className="material-symbols-outlined text-[18px]">emoji_events</span>
               Bảng tổng điểm cuối cùng
@@ -133,6 +138,15 @@ export default function XmasRounds({ event: e, hand }) {
                       <li key={x}>{x}</li>
                     ))}
                   </ul>
+                  {/* Vòng cuối không có bảng riêng: điểm đã cộng thẳng vào bảng tổng chung cuộc. */}
+                  {e.finalBoard?.length ? (
+                    <a href="#bang-tong" className="noel-board-btn">
+                      Kết quả: xem bảng tổng chung cuộc
+                      <span aria-hidden="true" className="material-symbols-outlined text-[16px] leading-none">
+                        south
+                      </span>
+                    </a>
+                  ) : null}
                 </div>
               ) : (
                 <div className="noel-round__foot noel-round__foot--empty">
@@ -145,7 +159,91 @@ export default function XmasRounds({ event: e, hand }) {
             </li>
           ))}
         </ol>
+
+        {e.finalBoard?.length ? <FinalBoard event={e} hand={hand} /> : null}
       </div>
     </section>
+  );
+}
+
+// Bảng tổng chung cuộc: bục 2–1–3 như lễ trao giải, hạng 4–10 ngay bên dưới, cả bảng trong modal.
+function FinalBoard({ event: e, hand }) {
+  const rows = ranked(e.finalBoard);
+  const fmt = scoreFormat(rows);
+  const at = (n) => rows.find((r) => r.rank === n);
+  const podium = [at(2), at(1), at(3)].filter(Boolean);
+  const next = rows.filter((r) => r.rank >= 4 && r.rank <= 10);
+
+  return (
+    <div id="bang-tong" className="noel-final">
+      <h3 className={`${hand} noel-section-title`}>Bảng tổng chung cuộc</h3>
+      <p className="noel-rounds__sub">Cộng điểm cả {e.rounds?.length || ""} vòng · {rows.length} người có điểm</p>
+
+      <ol className="noel-final__podium">
+        {podium.map((r) => (
+          <li key={r.rank} className={`noel-final__step noel-final__step--${r.rank}`}>
+            <span className="noel-final__medal" aria-hidden="true">
+              {MEDAL[r.rank]}
+            </span>
+            <span className={`${hand} noel-final__name`}>{r.name}</span>
+            <span className="noel-final__score">{fmt(r.score)} điểm</span>
+            <span className={`${hand} noel-final__block`}>
+              <span className="sr-only">Hạng </span>
+              {r.rank}
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      <div className="noel-final__rest">
+        <ol>
+          {next.map((r) => (
+            <li key={r.rank} className="noel-board__row">
+              <span className="noel-board__rank">{rankLabel(rows, r)}</span>
+              <span className="min-w-0 truncate font-medium text-dc-ink">{r.name}</span>
+              <span className="noel-board__score">{fmt(r.score)}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <ListModal
+            title="Bảng tổng chung cuộc"
+            sub={e.name}
+            icon="emoji_events"
+            stats={[
+              [rows.length, "người"],
+              [fmt(rows[0].score), "điểm nhất"],
+            ]}
+            buttonClassName="noel-board-btn"
+            summary={
+              <>
+                Xem cả bảng · {rows.length} người
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px] leading-none">
+                  chevron_right
+                </span>
+              </>
+            }
+          >
+            <ol>
+              {rows.map((r) => (
+                <li key={r.rank} className="noel-board__row">
+                  <span className="noel-board__rank">{rankLabel(rows, r)}</span>
+                  <span className="min-w-0 truncate font-medium text-dc-ink">{r.name}</span>
+                  <span className="noel-board__score">{fmt(r.score)}</span>
+                </li>
+              ))}
+            </ol>
+          </ListModal>
+          {e.finalRankUrl ? (
+            <a href={e.finalRankUrl} target="_blank" rel="noopener noreferrer" className="noel-board-btn">
+              Nguồn: Xmas Live Rank
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px] leading-none">
+                open_in_new
+              </span>
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </div>
   );
 }
