@@ -6,10 +6,12 @@ import { Chip, MediaTile, StatusChip } from "@/components/hub/ui";
 import EventDecor from "@/components/hub/EventDecor";
 import SeasonSnow from "@/components/hub/SeasonSnow";
 import AdventCalendar from "./AdventCalendar";
+import XmasRounds from "./XmasRounds";
 
 // Bố cục riêng cho Noel — kiểu "thiệp vẽ tay" theo bộ minh hoạ Christmas Dolty:
 //   1. Hero nền kem, tiêu đề chữ vẽ tay, ba hình đứng trên đồi tuyết.
 //   2. Vé mời mép răng cưa (thời gian, địa điểm, đếm ngày).
+//   2b. Các vòng thi kiểu X-MAS Events (khi sự kiện có rounds): thẻ bằng nhau, top 3, modal cả bảng.
 //   3. Lịch Advent 24 ô cửa.
 //   4. Có gì ở tiệc (khi sự kiện có highlights) và/hoặc Đổi quà bí mật (khi có trò này).
 //   5. Album polaroid kẹp trên dây.
@@ -160,6 +162,9 @@ export default function NoelLayout({ event: e, theme, album, related }) {
           ) : null}
         </div>
       </section>
+
+      {/* 2b. Chuỗi vòng thi (X-MAS Events) — chỉ khi sự kiện có rounds */}
+      <XmasRounds event={e} hand={hand.className} />
 
       {/* 3. Lịch Advent */}
       <section className="noel-advent-section">
