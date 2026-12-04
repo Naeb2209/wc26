@@ -169,39 +169,76 @@ export default function XmasRounds({ event: e, hand }) {
 // Bảng tổng chung cuộc: bục 2–1–3 như lễ trao giải, hạng 4–10 ngay bên dưới, cả bảng trong modal.
 function FinalBoard({ event: e, hand }) {
   const rows = ranked(e.finalBoard);
-  const fmt = scoreFormat(rows);
-  const at = (n) => rows.find((r) => r.rank === n);
-  const podium = [at(2), at(1), at(3)].filter(Boolean);
-  const next = rows.filter((r) => r.rank >= 4 && r.rank <= 10);
+  // Bảng chỉ ghi thứ hạng (không có điểm) thì ẩn hẳn cột điểm.
+  const hasScore = rows.every((r) => typeof r.score === "number");
+  const fmt = hasScore ? scoreFormat(rows) : () => "";
+  // Bục 2–1–3; một bậc có thể có nhiều người khi đồng hạng (vd hạng 3–7 nhận chung một phần quà).
+  const podium = [2, 1, 3]
+    .map((rank) => ({ rank, people: rows.filter((r) => r.rank === rank) }))
+    .filter((g) => g.people.length);
+  // Dưới bục: 7 người kế tiếp.
+  const next = rows.filter((r) => r.rank > 3).slice(0, 7);
 
   return (
     <div id="bang-tong" className="noel-final">
       <h3 className={`${hand} noel-section-title`}>Bảng tổng chung cuộc</h3>
-      <p className="noel-rounds__sub">Cộng điểm cả {e.rounds?.length || ""} vòng · {rows.length} người có điểm</p>
+      <p className="noel-rounds__sub">
+        Xếp hạng sau cả {e.rounds?.length || ""} vòng · {rows.length} người
+      </p>
 
       <ol className="noel-final__podium">
-        {podium.map((r) => (
-          <li key={r.rank} className={`noel-final__step noel-final__step--${r.rank}`}>
+        {podium.map(({ rank, people }) => (
+          <li key={rank} className={`noel-final__step noel-final__step--${rank}`}>
             <span className="noel-final__medal" aria-hidden="true">
-              {MEDAL[r.rank]}
+              {MEDAL[rank]}
             </span>
-            <span className={`${hand} noel-final__name`}>{r.name}</span>
-            <span className="noel-final__score">{fmt(r.score)} điểm</span>
+            {people.length > 1 ? (
+              // Đồng hạng: trên bục chỉ ghi số người cho cân, tên xếp ở dải ngay dưới bục.
+              <a href={`#dong-hang-${rank}`} className={`${hand} noel-final__name noel-final__name--tie`}>
+                {people.length} người
+              </a>
+            ) : (
+              <span className={`${hand} noel-final__name`}>{people[0].name}</span>
+            )}
+            {hasScore && people.length === 1 ? (
+              <span className="noel-final__score">{fmt(people[0].score)} điểm</span>
+            ) : null}
+            {people.length > 1 ? <span className="noel-final__score">đồng hạng</span> : null}
             <span className={`${hand} noel-final__block`}>
-              <span className="sr-only">Hạng </span>
-              {r.rank}
+              <span className="sr-only">{people.length > 1 ? "Đồng hạng " : "Hạng "}</span>
+              {rank}
             </span>
           </li>
         ))}
       </ol>
 
       <div className="noel-final__rest">
+        {/* Dải đồng hạng: thẻ tên như nhãn quà, kèm ghi chú phần quà chung */}
+        {podium
+          .filter((g) => g.people.length > 1)
+          .sort((a, b) => a.rank - b.rank)
+          .map(({ rank, people }) => (
+            <div key={rank} id={`dong-hang-${rank}`} className="noel-tie">
+              <p className="noel-tie__head">
+                <span aria-hidden="true">{MEDAL[rank]}</span>
+                <span className={`${hand} noel-tie__title`}>Đồng hạng {rank}</span>
+                {e.finalPrizeNotes?.[rank] ? <span className="noel-tie__note">{e.finalPrizeNotes[rank]}</span> : null}
+              </p>
+              <ul className="noel-tie__tags">
+                {people.map((r) => (
+                  <li key={r.name} className={`${hand} noel-tie__tag`}>
+                    {r.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         <ol>
           {next.map((r) => (
-            <li key={r.rank} className="noel-board__row">
+            <li key={r.name} className="noel-board__row">
               <span className="noel-board__rank">{rankLabel(rows, r)}</span>
               <span className="min-w-0 truncate font-medium text-dc-ink">{r.name}</span>
-              <span className="noel-board__score">{fmt(r.score)}</span>
+              {hasScore ? <span className="noel-board__score">{fmt(r.score)}</span> : null}
             </li>
           ))}
         </ol>
@@ -210,10 +247,7 @@ function FinalBoard({ event: e, hand }) {
             title="Bảng tổng chung cuộc"
             sub={e.name}
             icon="emoji_events"
-            stats={[
-              [rows.length, "người"],
-              [fmt(rows[0].score), "điểm nhất"],
-            ]}
+            stats={hasScore ? [[rows.length, "người"], [fmt(rows[0].score), "điểm nhất"]] : [[rows.length, "người"]]}
             buttonClassName="noel-board-btn"
             summary={
               <>
@@ -226,15 +260,16 @@ function FinalBoard({ event: e, hand }) {
           >
             <ol>
               {rows.map((r) => (
-                <li key={r.rank} className="noel-board__row">
+                <li key={r.name} className="noel-board__row">
                   <span className="noel-board__rank">{rankLabel(rows, r)}</span>
                   <span className="min-w-0 truncate font-medium text-dc-ink">{r.name}</span>
-                  <span className="noel-board__score">{fmt(r.score)}</span>
+                  {hasScore ? <span className="noel-board__score">{fmt(r.score)}</span> : null}
                 </li>
               ))}
             </ol>
           </ListModal>
-          {e.finalRankUrl ? (
+          {/* Link Canva chỉ hiện khi bảng có điểm — bảng đã chỉnh tay (chỉ thứ hạng) khác thứ tự trên Canva. */}
+          {hasScore && e.finalRankUrl ? (
             <a href={e.finalRankUrl} target="_blank" rel="noopener noreferrer" className="noel-board-btn">
               Nguồn: Xmas Live Rank
               <span aria-hidden="true" className="material-symbols-outlined text-[16px] leading-none">

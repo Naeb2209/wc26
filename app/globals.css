@@ -2264,6 +2264,81 @@ body {
   color: #3a2424;
 }
 
+/* Đồng hạng: trên bục chỉ ghi "5 người", tên nằm ở dải thẻ ngay dưới bục */
+.noel-final__name--tie {
+  text-decoration: underline dashed #e0b25a;
+  text-underline-offset: 5px;
+}
+
+.noel-tie {
+  scroll-margin-top: 24px;
+  margin: -14px -16px 12px;
+  padding: 16px 16px 18px;
+  border-bottom: 2px dashed #ecd9c6;
+  background:
+    repeating-linear-gradient(-45deg, rgba(224, 178, 90, 0.12) 0 10px, transparent 10px 20px),
+    #fffaf2;
+}
+
+.noel-tie__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  text-align: center;
+}
+
+.noel-tie__title {
+  font-size: 24px;
+  line-height: 1.1;
+  color: #8a5a12;
+}
+
+.noel-tie__note {
+  font-size: 13px;
+  color: #7a5548;
+}
+
+.noel-tie__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Thẻ tên như nhãn treo quà: lỗ xâu dây bên trái, nghiêng nhẹ xen kẽ */
+.noel-tie__tag {
+  position: relative;
+  padding: 5px 14px 5px 26px;
+  border: 2px solid #3a2424;
+  border-radius: 6px 12px 12px 6px;
+  background: #e0b25a;
+  box-shadow: 2px 2px 0 #3a2424;
+  font-size: 19px;
+  line-height: 1.2;
+  color: #3a2424;
+  transform: rotate(-2deg);
+}
+
+.noel-tie__tag:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.noel-tie__tag::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border: 2px solid #3a2424;
+  border-radius: 999px;
+  background: #fffaf2;
+}
+
 .noel-final__rest {
   max-width: 640px;
   margin: 0 auto;
