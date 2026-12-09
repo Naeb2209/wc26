@@ -358,6 +358,24 @@
         ["HOW", "Minh Nhật", "Ken Bạc"],
         ["dong ng", "Nam", "Bean"],
         ["m34", "m30", "m26"]
+      ],
+      "teams": [
+        { "id": "do", "name": "Đỏ", "color": "red", "members": ["Vũ Đặng", "Đạt G", "Tungoo", "Ken Bạc", "Bean", "m30"] },
+        { "id": "xanh", "name": "Xanh", "color": "blue", "members": ["m29", "m25", "Nicky", "Minh Nhật", "Nam", "m26"] },
+        { "id": "vang", "name": "Vàng", "color": "yellow", "members": ["umano", "Hoàng", "Tai", "HOW", "dong ng", "m34"] }
+      ],
+      "matches": [
+        { "a": "xanh", "b": "vang", "as": 0, "bs": 1, "goals": [{ "m": "m34", "t": "vang" }] },
+        { "a": "do", "b": "vang", "as": 0, "bs": 2, "goals": [{ "m": "Tai", "t": "vang" }, { "m": "m22", "t": "vang" }] },
+        { "a": "xanh", "b": "vang", "as": 2, "bs": 1, "goals": [{ "m": "m31", "t": "xanh" }, { "m": "Nhân", "t": "xanh", "og": true }, { "m": "Nhân", "t": "vang" }] },
+        { "a": "xanh", "b": "do", "as": 0, "bs": 2, "goals": [{ "m": "m30", "t": "do" }, { "m": "Bean", "t": "do" }] },
+        { "a": "vang", "b": "do", "as": 0, "bs": 0 },
+        { "a": "vang", "b": "xanh", "as": 0, "bs": 0 },
+        { "a": "do", "b": "xanh", "as": 2, "bs": 0, "goals": [{ "m": "Bean", "n": 2, "t": "do" }] },
+        { "a": "do", "b": "vang", "as": 0, "bs": 1, "goals": [{ "m": "Nhân", "t": "vang" }] },
+        { "a": "xanh", "b": "vang", "as": 1, "bs": 2, "goals": [{ "m": "m22", "t": "vang" }, { "m": "m31", "t": "xanh" }, { "m": "Tai", "t": "vang" }] },
+        { "a": "do", "b": "vang", "as": 1, "bs": 2, "goals": [{ "m": "Tai", "t": "vang" }, { "m": "m32", "t": "vang" }, { "m": "Đạt G", "t": "do" }] },
+        { "a": "do", "b": "xanh", "as": 1, "bs": 0, "goals": [{ "m": "m45", "t": "do" }] }
       ]
     }
   ],
@@ -1309,6 +1327,7 @@
   ],
 
   "attendanceLog": [
+    {"date": "2026-12-09", "sport": "football", "members": ["m45", "Nhân", "m29", "Hoàng", "Đạt G", "m25", "m31", "Tungoo", "aTai", "m32", "Minh Nhật", "Ken Bạc", "m22", "Nam", "Bean", "m34", "m30", "m26"]},
     {"date": "2026-12-02", "sport": "football", "members": ["m45", "Hoàng", "Đạt G", "m32", "m29", "m20", "Nhân", "Tungoo", "m31", "m34", "Nam", "m22", "m25", "Ken Bạc", "aTai", "m26", "m30", "Bean"]},
     {"date": "2026-11-25", "sport": "football", "members": ["m45", "Tungoo", "Hoàng", "m31", "m30", "m22", "CuKiRella", "Sơn Hoàng", "m25", "aTai", "m29", "Bean", "m32", "Nhân", "Kha", "Đạt G", "m26", "Nam", "m20"]},
     {"date": "2026-11-18", "sport": "football", "members": ["Huy Hòe", "m20", "m33", "m27", "m32", "Hoàng", "Nhân", "m22", "Heiniken", "m26", "m30", "Đạt G", "m45", "Bean", "aTai", "m29", "Nam"]},
