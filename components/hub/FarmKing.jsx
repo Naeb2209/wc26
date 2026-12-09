@@ -57,7 +57,7 @@ export default function FarmKing({ data, sport, year, from = null }) {
             {memberName(king.id)}
           </span>
           <span className="text-[12px] text-white/75 tabular-nums">
-            {king.sessions} buổi có {word}
+            Đá {king.played} buổi · {king.sessions} buổi có {word}
           </span>
         </span>
         <span className="shrink-0 text-right font-dc-display text-[30px] font-bold leading-none tabular-nums">
@@ -76,7 +76,7 @@ export default function FarmKing({ data, sport, year, from = null }) {
               <span className="font-dc-display text-[11px] font-bold tabular-nums text-dc-ink-2">{i + 2}</span>
               <span className="min-w-0 truncate text-dc-ink">
                 {memberName(r.id)}
-                <span className="ml-2 text-[11.5px] tabular-nums text-dc-ink-2">{r.sessions} buổi</span>
+                <span className="ml-2 text-[11.5px] tabular-nums text-dc-ink-2">{r.played} buổi</span>
               </span>
               <span className="text-right font-dc-display font-bold tabular-nums text-dc-ink">{r.goals}</span>
             </li>
@@ -113,7 +113,7 @@ export default function FarmKing({ data, sport, year, from = null }) {
               rows={data.rows.map((r) => ({
                 id: r.id,
                 name: memberName(r.id),
-                meta: `${r.sessions} buổi có ${word}`,
+                meta: `Đá ${r.played} buổi · ${r.sessions} buổi có ${word}`,
                 value: r.goals,
               }))}
             />
