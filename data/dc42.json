@@ -345,6 +345,20 @@
         { "a": "vang", "b": "xanh", "as": 2, "bs": 0, "goals": [{ "m": "m30", "t": "vang" }, { "m": "m26", "t": "vang" }] },
         { "a": "vang", "b": "do", "as": 2, "bs": 1, "goals": [{ "m": "m30", "t": "vang" }, { "m": "Tai", "t": "vang" }, { "m": "m20", "t": "do" }] }
       ]
+    },
+    {
+      "templateId": "st-football-thu",
+      "date": "2026-12-09",
+      "capacity": 18,
+      "splitTeams": 3,
+      "pots": [
+        ["Vũ Đặng", "umano", "m29"],
+        ["Hoàng", "Đạt G", "m25"],
+        ["Nicky", "Tungoo", "Tai"],
+        ["HOW", "Minh Nhật", "Ken Bạc"],
+        ["dong ng", "Nam", "Bean"],
+        ["m34", "m30", "m26"]
+      ]
     }
   ],
 
