@@ -56,6 +56,34 @@ function Tally({ n, ball, one = true, className = "" }) {
   );
 }
 
+/* Đội hình đã chốt của buổi chưa nhập tỉ số. */
+export function SessionLineup({ teams, variant = "page" }) {
+  return (
+    <div className={`flex flex-col gap-3 rounded-xl bg-dc-paper ${variant === "page" ? "p-5" : "grow p-3"}`}>
+      <div className="flex items-center justify-between gap-3">
+        <p className={label}>Đội hình · {teams.length} đội</p>
+        <p className={label}>Chưa nhập kết quả</p>
+      </div>
+      {teams.map((t) => (
+        <div key={t.id} className="border-t border-dc-line pt-3">
+          <p className={`${label} flex items-center gap-2 pb-1.5`}>
+            <Dot color={t.color} className="h-2 w-2" />
+            {t.name}
+            <span className="tabular-nums text-dc-ink-2/70">{t.members.length} người</span>
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {t.members.map((id) => (
+              <span key={id} className="rounded-lg bg-white px-2 py-1 text-[12.5px] text-dc-ink">
+                {memberName(id)}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function SessionResult({ result, sport, nameOf, variant = "page", caption = "" }) {
   if (!result) return null;
 

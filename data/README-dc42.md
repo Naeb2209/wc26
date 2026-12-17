@@ -188,6 +188,8 @@ Buổi đã đá thì khai `teams[]` (2 hoặc 3 đội) + `matches[]` vào chí
 }
 ```
 
+- Chưa có tỉ số thì khai `teams[]` trước, bỏ `matches`: trang buổi hiện đúng đội hình đã khai (không bốc
+  thăm nữa) kèm chữ "Chưa nhập kết quả". Áp dụng khi buổi không khai `pots`.
 - `a` / `b` trỏ tới `teams[].id`; `as` / `bs` là tỉ số trận đó. Ba đội thì cứ khai đủ các cặp đã đá.
 - `goals`: `{ "m": "<memberId>", "n": <số bàn> }`, bỏ `n` nghĩa là 1 bàn.
 - `t` (tuỳ chọn): id đội ghi bàn đó, vd `{ "m": "m31", "n": 2, "t": "do" }`. Dùng khi tên người ghi

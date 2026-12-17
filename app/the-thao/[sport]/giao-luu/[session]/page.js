@@ -5,6 +5,7 @@ import {
   fmtDate,
   fmtTime,
   formatFee,
+  hasFixedTeams,
   memberName,
   relativeDay,
   scoreWord,
@@ -16,7 +17,7 @@ import {
 import { getRsvp, rosterOf } from "@/lib/dc42-rsvp";
 import { Chip, EmptyState, PageHeader, Section, Stat } from "@/components/hub/ui";
 import SportNav from "@/components/hub/SportNav";
-import SessionResult from "@/components/hub/SessionResult";
+import SessionResult, { SessionLineup } from "@/components/hub/SessionResult";
 import TeamDraw from "@/components/hub/TeamDraw";
 
 // Buổi sinh ra từ mẫu lặp hằng tuần nên không có danh sách hữu hạn để dựng sẵn.
@@ -78,6 +79,8 @@ export default async function SessionPage({ params }) {
           <EmptyState icon="event_busy" title="Buổi này đã huỷ" hint={s.cancelReason || undefined} />
         ) : result ? (
           <SessionResult result={result} sport={s.sport} />
+        ) : hasFixedTeams(s) ? (
+          <SessionLineup teams={s.teams} />
         ) : splitsTeams(s) ? (
           <TeamDraw session={s} going={going} variant="page" />
         ) : (

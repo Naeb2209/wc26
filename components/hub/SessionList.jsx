@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { fmtDate, fmtTime, formatFee, relativeDay, splitAt, splitsTeams, weekdayOf, WEEKDAYS } from "@/lib/dc42";
+import { fmtDate, fmtTime, formatFee, hasFixedTeams, relativeDay, splitAt, splitsTeams, weekdayOf, WEEKDAYS } from "@/lib/dc42";
 import { Card, Chip, EmptyState, SportChip } from "./ui";
-import SessionResult from "./SessionResult";
+import SessionResult, { SessionLineup } from "./SessionResult";
 import TeamDraw from "./TeamDraw";
 import LoginBox from "./LoginBox";
 import { useAuth } from "./AuthProvider";
@@ -293,6 +293,8 @@ export default function SessionList({ sessions, members, templates, shared, spor
                       variant="card"
                       caption={`${weekdayOf(s.startsAt)}, ${fmtDate(s.startsAt)}`}
                     />
+                  ) : hasFixedTeams(s) ? (
+                    <SessionLineup teams={s.teams} variant="card" />
                   ) : (
                     <p className="text-[12.5px] text-dc-ink-2">Chưa nhập kết quả.</p>
                   )}

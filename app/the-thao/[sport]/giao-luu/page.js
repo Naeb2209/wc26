@@ -3,6 +3,7 @@ import {
   attendanceStreaks,
   getHub,
   pastSessionsOf,
+  hasFixedTeams,
   sessionResult,
   sessionScorers,
   sessionYears,
@@ -54,10 +55,12 @@ export default async function SportSessionsPage({ params }) {
     // Chia đội + kết quả tính sẵn ở server, client chỉ việc vẽ.
     return { ...s, ...rosterOf(s, overrides), past, result: sessionResult(s) };
   };
-  // Chỉ giữ buổi đã qua có gì để kể: có kết quả, hoặc đã khai huỷ. Buổi sinh ra từ mẫu
+  // Chỉ giữ buổi đã qua có gì để kể: có kết quả, có đội hình chốt, hoặc đã khai huỷ. Buổi sinh ra từ mẫu
   // lặp mà chưa ai nhập gì thì bày lên cũng chỉ là thẻ rỗng, còn tuần huỷ mà giấu đi
   // thì cả tuần đó biến mất khỏi trang như chưa từng có.
-  const played = pastSessionsOf(sp.id, PAST_WEEKS).filter((s) => s.cancelled || (s.matches || []).length > 0);
+  const played = pastSessionsOf(sp.id, PAST_WEEKS).filter(
+    (s) => s.cancelled || (s.matches || []).length > 0 || hasFixedTeams(s)
+  );
   const sessions = await Promise.all([
     ...upcomingSessionsOf(sp.id, 1).map((s) => withRoster(s, false)),
     ...played.map((s) => withRoster(s, true)),
