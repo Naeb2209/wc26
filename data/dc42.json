@@ -377,6 +377,22 @@
         { "a": "do", "b": "vang", "as": 1, "bs": 2, "goals": [{ "m": "Tai", "t": "vang" }, { "m": "m32", "t": "vang" }, { "m": "Đạt G", "t": "do" }] },
         { "a": "do", "b": "xanh", "as": 1, "bs": 0, "goals": [{ "m": "m45", "t": "do" }] }
       ]
+    },
+    {
+      "templateId": "st-football-thu",
+      "date": "2026-12-16",
+      "teams": [
+        { "id": "a", "name": "Team A", "members": ["m25", "m27", "Hoàng", "Nam", "m34", "m26", "Bean"] },
+        { "id": "b", "name": "Team B", "members": ["Nhân", "Khả", "Đạt G", "m22", "m30", "Tai", "m32"] }
+      ],
+      "matches": [
+        { "a": "a", "b": "b", "as": 10, "bs": 10, "goals": [
+          { "m": "m34", "n": 3, "t": "a" }, { "m": "Hoàng", "n": 2, "t": "a" }, { "m": "m26", "n": 2, "t": "a" },
+          { "m": "m27", "t": "a" }, { "m": "Bean", "t": "a" }, { "m": "Nam", "t": "a" },
+          { "m": "Tai", "n": 3, "t": "b" }, { "m": "m22", "n": 2, "t": "b" }, { "m": "m32", "n": 2, "t": "b" },
+          { "m": "Đạt G", "t": "b" }, { "m": "m30", "t": "b" }, { "m": "Khả", "t": "b" }
+        ] }
+      ]
     }
   ],
 
@@ -1327,6 +1343,7 @@
   ],
 
   "attendanceLog": [
+    {"date": "2026-12-16", "sport": "football", "members": ["m25", "m27", "Hoàng", "Nam", "m34", "m26", "Bean", "Nhân", "Khả", "Đạt G", "m22", "m30", "Tai", "m32"]},
     {"date": "2026-12-09", "sport": "football", "members": ["m45", "Nhân", "m29", "Hoàng", "Đạt G", "m25", "m31", "m27", "Tai", "m32", "m33", "Khả", "m22", "Nam", "Bean", "m34", "m30", "m26"]},
     {"date": "2026-12-02", "sport": "football", "members": ["m45", "Hoàng", "Đạt G", "m32", "m29", "m20", "Nhân", "m27", "m31", "m34", "Nam", "m22", "m25", "Khả", "Tai", "m26", "m30", "Bean"]},
     {"date": "2026-11-25", "sport": "football", "members": ["m45", "m27", "Hoàng", "m31", "m30", "m22", "CuKiRella", "Sơn Hoàng", "m25", "Tai", "m29", "Bean", "m32", "Nhân", "Khả", "Đạt G", "m26", "Nam", "m20"]},
