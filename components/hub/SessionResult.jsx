@@ -94,6 +94,13 @@ export default function SessionResult({ result, sport, nameOf, variant = "page",
   // Hai đội thì bảng xếp hạng chỉ là hai dòng nói lại đúng một tỉ số -> thay bằng
   // chính tỉ số cộng dồn giữa hai bên. Ba đội mới cần bảng và cột hiệu số.
   const head2head = table.length === 2;
+  // Dòng tỉ số tổng xếp đội dẫn bên trái -> từng trận bên dưới cũng theo đúng hai bên đó,
+  // không theo thứ tự a/b lúc khai, kẻo trên dưới ngược nhau.
+  const rows = head2head
+    ? matches.map((m) =>
+        m.a === table[0].id ? m : { ...m, a: m.b, b: m.a, as: m.bs, bs: m.as, goalsA: m.goalsB, goalsB: m.goalsA }
+      )
+    : matches;
   const word = scoreWord(sport);
   const teamName = Object.fromEntries(table.map((t) => [t.id, t.name]));
   const colorOf = (id) => table.find((t) => t.id === id)?.color;
@@ -207,7 +214,7 @@ export default function SessionResult({ result, sport, nameOf, variant = "page",
         <>
           {/* Từng trận theo đúng thứ tự đá, mỗi bên kèm người ghi của mình. */}
           <ul className="flex flex-col gap-2 border-t border-dc-line pt-3">
-            {matches.map((m, i) => (
+            {rows.map((m, i) => (
               <li
                 key={i}
                 className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-baseline gap-x-3 text-[13px]"
