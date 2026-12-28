@@ -201,6 +201,16 @@
       "only": "2026-12-29",
       "splitTeams": 2,
       "split": "17:00",
+      "pots": [
+        ["m28", "SV60"],
+        ["Nam", "m30"],
+        ["Bean", "How"],
+        ["Nicky", "Tai"],
+        ["Umano", "Huy"],
+        ["Hoàng", "ken Bạc"],
+        ["FuDon", "Duy"],
+        ["Đạt G"]
+      ],
       "start": "18:10",
       "end": "19:40",
       "venueId": "v-causuoi",
