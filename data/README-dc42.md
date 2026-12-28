@@ -85,6 +85,9 @@ Huỷ hoặc đổi một buổi cụ thể thì thêm vào `sessionOverrides[]`
 
 Override cũng ghi đè được `venueId`, `start`, `end`, `capacity`, `note`.
 
+**Buổi một lần (không lặp):** thêm `"only"` vào mẫu — một ngày `"2026-12-29"` hoặc mảng ngày. Mẫu đó chỉ sinh
+ra đúng (các) ngày đó, không hiện trong "Lịch cố định". Dùng cho buổi đá thêm, điểm danh như buổi thường.
+
 ### Dự báo thời tiết
 
 Môn khai `"outdoor": true` trong `sports[]` (hiện là bóng đá) thì buổi sắp tới tự hiện dự báo đúng khung giờ đá,

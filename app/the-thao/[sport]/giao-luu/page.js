@@ -82,7 +82,7 @@ export default async function SportSessionsPage({ params }) {
   const streaks = boards ? attendanceStreaks(sp.id) : null;
 
   const templates = (hub.sessionTemplates || [])
-    .filter((t) => t.sport === sp.id)
+    .filter((t) => t.sport === sp.id && !t.only)
     .map((t) => ({ ...t, venue: venueById(t.venueId)?.name || "" }));
 
   return (

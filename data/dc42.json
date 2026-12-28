@@ -192,6 +192,21 @@
       "regulars": []
     },
     {
+      "id": "st-football-t3-add",
+      "sport": "football",
+      "title": "Đá thêm tối thứ 3",
+      "weekday": 2,
+      "only": "2026-12-29",
+      "start": "18:10",
+      "end": "19:40",
+      "venueId": "v-causuoi",
+      "capacity": 20,
+      "fee": 30000,
+      "host": "m29",
+      "note": "Buổi đá thêm tuần này — điểm danh để chốt sân.",
+      "regulars": []
+    },
+    {
       "id": "st-badminton-thu",
       "sport": "badminton",
       "title": "Cầu lông tối thứ 5",
