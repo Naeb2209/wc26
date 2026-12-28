@@ -15,9 +15,11 @@ import {
   weekdayOf,
 } from "@/lib/dc42";
 import { getRsvp, rosterOf } from "@/lib/dc42-rsvp";
+import { sessionWeather } from "@/lib/weather";
 import { Chip, EmptyState, PageHeader, Section, Stat } from "@/components/hub/ui";
 import SportNav from "@/components/hub/SportNav";
 import SessionResult, { SessionLineup } from "@/components/hub/SessionResult";
+import SessionWeather from "@/components/hub/SessionWeather";
 import TeamDraw from "@/components/hub/TeamDraw";
 
 // Buổi sinh ra từ mẫu lặp hằng tuần nên không có danh sách hữu hạn để dựng sẵn.
@@ -39,7 +41,8 @@ export default async function SessionPage({ params }) {
   // Chặn đường dẫn lệch môn, ví dụ buổi cầu lông nằm dưới /the-thao/bong-da.
   if (!sp || !s || s.sport !== sp.id) notFound();
 
-  const { going, out } = rosterOf(s, await getRsvp(s.id));
+  const [rsvp, weather] = await Promise.all([getRsvp(s.id), sessionWeather(s)]);
+  const { going, out } = rosterOf(s, rsvp);
   const result = sessionResult(s);
   const word = scoreWord(s.sport);
   const past = new Date(`${s.endsAt}+07:00`) < new Date();
@@ -74,6 +77,8 @@ export default async function SessionPage({ params }) {
             sub={result ? `${result.matches.length} trận · ${result.table.length} đội` : null}
           />
         </div>
+
+        <SessionWeather weather={weather} className="mb-7" />
 
         {s.cancelled ? (
           <EmptyState icon="event_busy" title="Buổi này đã huỷ" hint={s.cancelReason || undefined} />

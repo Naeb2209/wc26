@@ -16,6 +16,7 @@ import {
   venueById,
 } from "@/lib/dc42";
 import { getRsvp, rosterOf } from "@/lib/dc42-rsvp";
+import { sessionWeather } from "@/lib/weather";
 import { kvConfigured } from "@/lib/kv";
 import { PageHeader, Section } from "@/components/hub/ui";
 import SportNav from "@/components/hub/SportNav";
@@ -51,9 +52,9 @@ export default async function SportSessionsPage({ params }) {
   const hub = getHub();
   // Buổi của tuần đang tới (mỗi mẫu đúng một lần) rồi tới các tuần đã đá, mới nhất lên trước.
   const withRoster = async (s, past) => {
-    const overrides = await getRsvp(s.id);
+    const [overrides, weather] = await Promise.all([getRsvp(s.id), past ? null : sessionWeather(s)]);
     // Chia đội + kết quả tính sẵn ở server, client chỉ việc vẽ.
-    return { ...s, ...rosterOf(s, overrides), past, result: sessionResult(s) };
+    return { ...s, ...rosterOf(s, overrides), past, weather, result: sessionResult(s) };
   };
   // Chỉ giữ buổi đã qua có gì để kể: có kết quả, có đội hình chốt, hoặc đã khai huỷ. Buổi sinh ra từ mẫu
   // lặp mà chưa ai nhập gì thì bày lên cũng chỉ là thẻ rỗng, còn tuần huỷ mà giấu đi

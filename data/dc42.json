@@ -11,6 +11,7 @@
       "name": "Bóng đá",
       "icon": "sports_soccer",
       "tone": "pitch",
+      "outdoor": true,
       "blurb": "Sân 5 tối thứ 4 ở Cầu Suối, TMA Futsal League mỗi năm và các giải dự đoán / Fantasy theo mùa.",
       "hasPrediction": true,
       "statsFrom": "2026-11-11"

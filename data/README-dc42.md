@@ -85,6 +85,14 @@ Huỷ hoặc đổi một buổi cụ thể thì thêm vào `sessionOverrides[]`
 
 Override cũng ghi đè được `venueId`, `start`, `end`, `capacity`, `note`.
 
+### Dự báo thời tiết
+
+Môn khai `"outdoor": true` trong `sports[]` (hiện là bóng đá) thì buổi sắp tới tự hiện dự báo đúng khung giờ đá,
+ở cả thẻ buổi lẫn trang buổi. Nguồn là Open-Meteo, cache 30 phút (`lib/weather.js`); buổi đã đá, đã huỷ, còn quá
+15 ngày hoặc không lấy được dự báo thì ô này ẩn.
+
+Mặc định lấy toạ độ khu Quận 12. Muốn đúng sân hơn thì thêm `"lat"` và `"lon"` vào sân đó trong `venues[]`.
+
 ### Tài khoản đăng nhập
 
 Muốn điểm danh thì phải đăng nhập. Tài khoản khai trong `accounts[]`, mỗi dòng buộc một

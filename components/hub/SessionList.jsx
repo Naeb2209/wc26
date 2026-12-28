@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { fmtDate, fmtTime, formatFee, hasFixedTeams, relativeDay, splitAt, splitsTeams, weekdayOf, WEEKDAYS } from "@/lib/dc42";
 import { Card, Chip, EmptyState, SportChip } from "./ui";
 import SessionResult, { SessionLineup } from "./SessionResult";
+import SessionWeather from "./SessionWeather";
 import TeamDraw from "./TeamDraw";
 import LoginBox from "./LoginBox";
 import { useAuth } from "./AuthProvider";
@@ -156,6 +157,8 @@ export default function SessionList({ sessions, members, templates, shared, spor
                       </p>
                     </div>
                   </div>
+
+                  <SessionWeather weather={s.weather} />
 
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-dc-bone">
                     <div
