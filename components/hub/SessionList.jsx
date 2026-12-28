@@ -123,7 +123,11 @@ export default function SessionList({ sessions, members, templates, shared, spor
               const row = rowOf(s);
               const iAmIn = me && row.going.includes(me);
               const iAmOut = me && row.out.includes(me);
+              const iAmRegular = me && (s.regulars || []).includes(me);
               const full = row.slotsLeft === 0 && !iAmIn;
+              // Nút chính là công tắc: chưa đi -> "in"; đang đi -> bỏ tham gia. Regular mặc định
+              // đi sẵn nên "bỏ" = báo vắng ("out"); người thường thì xoá hẳn bản ghi ("clear").
+              const joinAction = iAmIn ? (iAmRegular ? "out" : "clear") : "in";
               const pct = Math.min(100, Math.round((row.going.length / (s.capacity || 1)) * 100));
 
               return (
@@ -218,15 +222,17 @@ export default function SessionList({ sessions, members, templates, shared, spor
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
-                        disabled={busy === s.id + "in" || (me && (full || iAmIn)) || locked(s)}
-                        onClick={() => rsvp(s.id, "in")}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-dc-ink px-4 py-2 font-dc-display text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
+                        disabled={busy === s.id + joinAction || (me && !iAmIn && full) || locked(s)}
+                        onClick={() => rsvp(s.id, joinAction)}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-dc-display text-[11px] font-bold uppercase tracking-[0.12em] transition-opacity disabled:cursor-not-allowed disabled:opacity-35 ${
+                          iAmIn ? "border border-dc-ink bg-white text-dc-ink" : "bg-dc-ink text-white"
+                        }`}
                       >
-                        <span className="material-symbols-outlined text-[16px]">how_to_reg</span>
+                        <span className="material-symbols-outlined text-[16px]">{iAmIn ? "person_remove" : "how_to_reg"}</span>
                         {!me
                           ? "Đăng nhập để điểm danh"
                           : iAmIn
-                            ? "Đã đăng ký"
+                            ? "Bỏ tham gia"
                             : locked(s)
                               ? "Đã chốt"
                               : full

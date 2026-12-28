@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { findSession, splitAt, splitsTeams } from "@/lib/dc42";
 import { sessionFrom } from "@/lib/auth";
-import { getRsvp, setRsvp, rosterOf, RSVP_IN, RSVP_OUT } from "@/lib/dc42-rsvp";
+import { getRsvp, setRsvp, clearRsvp, rosterOf, RSVP_IN, RSVP_OUT, RSVP_CLEAR } from "@/lib/dc42-rsvp";
 
 export const dynamic = "force-dynamic";
 
@@ -41,8 +41,8 @@ export async function POST(req) {
   if (splitsTeams(session) && Date.now() >= splitAt(session)) {
     return NextResponse.json({ ok: false, error: "Đã chốt danh sách và chia đội cho buổi này" }, { status: 409 });
   }
-  if (status !== RSVP_IN && status !== RSVP_OUT) {
-    return NextResponse.json({ ok: false, error: "status phải là 'in' hoặc 'out'" }, { status: 400 });
+  if (status !== RSVP_IN && status !== RSVP_OUT && status !== RSVP_CLEAR) {
+    return NextResponse.json({ ok: false, error: "status phải là 'in', 'out' hoặc 'clear'" }, { status: 400 });
   }
 
   const before = await getRsvp(sessionId);
@@ -51,7 +51,8 @@ export async function POST(req) {
     return NextResponse.json({ ok: false, error: "Buổi này đã đủ người" }, { status: 409 });
   }
 
-  await setRsvp(sessionId, memberId, status);
+  if (status === RSVP_CLEAR) await clearRsvp(sessionId, memberId);
+  else await setRsvp(sessionId, memberId, status);
   const overrides = await getRsvp(sessionId);
   return NextResponse.json({ ok: true, sessionId, memberId, status, ...rosterOf(session, overrides) });
 }
