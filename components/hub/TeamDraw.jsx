@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DRAND, drandRound, drandUrl, drawTeams, fmtDate, fmtTime, memberName, splitAt, splitAtVn } from "@/lib/dc42";
+import { drandRound, drandUrl, drawTeams, fmtDate, fmtTime, memberName, splitAt, splitAtVn } from "@/lib/dc42";
+import { fetchBeacon } from "@/lib/drand";
 
 /* Bốc thăm chia đội của buổi bóng đá — đếm ngược rồi quay.
 
@@ -54,31 +55,32 @@ function Dot({ color, className = "h-2.5 w-2.5" }) {
   return <span aria-hidden="true" className={`${className} shrink-0 rounded-full ${DOT[color] || "bg-dc-ink-2"}`} />;
 }
 
-/* Round của mốc chốt chỉ được công bố vài giây sau mốc đó, nên lần gọi đầu hụt là chuyện
-   thường -> thử lại vòng qua các host. Mỗi lần gọi có hạn 3 giây để một host treo không
-   làm kẹt cả khối; hết lượt vẫn không có thì trả null và rơi về seed dự phòng. */
-async function fetchBeacon(round, tries = 10) {
-  for (let i = 0; i < tries; i++) {
-    try {
-      const res = await fetch(drandUrl(round, DRAND.hosts[i % DRAND.hosts.length]), {
-        cache: "no-store",
-        signal: AbortSignal.timeout(3000),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.randomness) return data.randomness;
-      }
-    } catch {
-      /* mạng chặn, host treo, hoặc beacon chưa ra -> thử host khác */
-    }
-    await sleep(900);
+const REFRESH_MS = 30000; // trước giờ quay, cứ bấy lâu lấy lại pot / giờ / danh sách một lần
+
+/** Dữ liệu bốc thăm mới nhất từ server; lỗi mạng thì trả null để lượt sau thử lại. */
+async function fetchLatest(sessionId) {
+  try {
+    const res = await fetch(`/api/draw?sessionId=${encodeURIComponent(sessionId)}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(12000),
+    });
+    const data = await res.json();
+    return data?.ok ? data : null;
+  } catch {
+    return null;
   }
-  return null;
 }
 
-export default function TeamDraw({ session, going, nameOf = {}, now, variant = "card" }) {
+export default function TeamDraw({ session: loaded, going: loadedGoing, nameOf = {}, now, variant = "card" }) {
   // "page": trang riêng của buổi — guồng to, pot và đội nằm hai cột, cả nhóm cùng xem.
   const full = variant === "page";
+
+  // Props là ảnh chụp lúc tải trang. Tab mở sẵn mà ban tổ chức đổi pot / giờ, hoặc có người
+  // điểm danh thêm, thì phải theo bản mới nhất của server — không thì mỗi máy quay ra một kiểu.
+  const [latest, setLatest] = useState(null);
+  const session = latest ? { ...loaded, ...latest.session } : loaded;
+  const going = latest ? latest.going : loadedGoing;
+
   const at = splitAt(session);
   const atText = splitAtVn(session);
 
@@ -94,45 +96,71 @@ export default function TeamDraw({ session, going, nameOf = {}, now, variant = "
   }, [owns]);
   const clock = owns ? self : now;
 
-  const [seed, setSeed] = useState(null); // randomness của drand, null = chưa lấy
-  const [asking, setAsking] = useState(false);
+  const [beacon, setBeacon] = useState(null); // {round, value} của drand, null = chưa lấy
   const [shown, setShown] = useState(0); // số lượt đã chốt trên màn hình
   // Khung quay: {index, until, rolling}. Giữ nguyên suốt cả lượt bốc — tháo ra lắp lại giữa
   // hai lượt thì khối co giãn và cả trang nhảy theo.
   const [frame, setFrame] = useState(null);
   const [copied, setCopied] = useState(false);
-  const asked = useRef(false);
 
   const done = clock != null && at !== null && clock >= at;
   const round = at ? drandRound(at) : null;
-  const key = going.join(",");
+  // Số của round khác (giờ quay vừa bị dời) thì coi như chưa có.
+  const seed = beacon && beacon.round === round ? beacon.value : null;
+  const asking = done && !seed;
+  const key = JSON.stringify([going, session.pots, session.splitTeams, session.splitTeamsFixed]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const draw = useMemo(() => drawTeams(session, going, seed), [session.id, key, seed]);
 
-  // Qua mốc chốt thì lấy số ngẫu nhiên công khai, đúng một lần.
+  // Trước giờ quay: theo dõi thay đổi, để đếm ngược và pot trên màn hình luôn là bản mới.
   useEffect(() => {
-    if (!done || asked.current) return;
-    asked.current = true;
+    if (done) return;
+    let alive = true;
+    const id = setInterval(async () => {
+      const data = await fetchLatest(loaded.id);
+      if (alive && data) setLatest(data);
+    }, REFRESH_MS);
+    return () => {
+      alive = false;
+      clearInterval(id);
+    };
+  }, [done, loaded.id]);
 
+  // Qua mốc chốt: lấy bản chốt của server cùng số ngẫu nhiên, thử tới khi có cả hai. Không quay
+  // bằng seed dự phòng: máy nào rớt mạng sẽ ra đội khác hẳn mọi người.
+  useEffect(() => {
+    if (!done || seed) return;
     let alive = true;
     (async () => {
-      setAsking(true);
-      const randomness = await fetchBeacon(round);
-      if (!alive) return;
-      setSeed(randomness); // null -> drawTeams tự rơi về seed dự phòng
-      setAsking(false);
+      while (alive) {
+        const data = await fetchLatest(loaded.id);
+        if (!alive) return;
+        if (data) {
+          const now = drandRound(splitAt({ ...loaded, ...data.session }));
+          const value = data.randomness || (await fetchBeacon(now));
+          if (!alive) return;
+          setLatest(data);
+          if (value) {
+            setBeacon({ round: now, value });
+            return;
+          }
+        }
+        await sleep(1500);
+      }
     })();
-
     return () => {
       alive = false;
     };
-  }, [done, round]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done, seed, loaded.id]);
 
   // Lịch chiếu: lượt thứ k bắt đầu ở một mốc cố định, nên ai mở cùng lúc thì xem cùng lượt.
   useEffect(() => {
-    if (!done || !draw || asking || !asked.current) return;
+    if (!done || !draw || !seed) return;
 
     let alive = true;
+    setShown(0);
+    setFrame(null);
     (async () => {
       let start = at + LEAD_MS;
       for (let k = 0; k < draw.picks.length; k++) {
@@ -175,17 +203,17 @@ export default function TeamDraw({ session, going, nameOf = {}, now, variant = "
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [done, asking, seed, at]);
+  }, [done, seed, at, key]);
 
   if (!at) return null;
 
   const nameOrId = (id) => nameOf[id] || memberName(id);
   const picks = draw?.picks || [];
-  const settled = picks.slice(0, shown);
+  const settled = seed ? picks.slice(0, shown) : [];
   const staged = frame !== null ? picks[frame.index] : null;
   // Pot chỉ sáng khi đang quay thật, không sáng ở nhịp nghỉ giữa hai lượt.
   const spinning = frame?.rolling ? staged : null;
-  const finished = draw && shown >= picks.length;
+  const finished = draw && seed && shown >= picks.length;
 
   // Đội dựng dần theo số lượt đã chốt, để màn hình bám đúng tiến trình.
   // Giữ cả pick (có số pot) để mỗi dòng nói được người đó ra từ pot nào.
@@ -360,21 +388,15 @@ export default function TeamDraw({ session, going, nameOf = {}, now, variant = "
           {finished && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-dc-line pt-2.5">
               <p className="text-[11px] text-dc-ink-2">
-                {seed ? (
-                  <>
-                    Số ngẫu nhiên:{" "}
-                    <a
-                      href={drandUrl(round)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline decoration-dc-line underline-offset-2 hover:text-dc-gold"
-                    >
-                      drand round #{round}
-                    </a>
-                  </>
-                ) : (
-                  "Không gọi được drand — dùng seed dự phòng từ buổi và danh sách đi."
-                )}
+                Số ngẫu nhiên:{" "}
+                <a
+                  href={drandUrl(round)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-dc-line underline-offset-2 hover:text-dc-gold"
+                >
+                  drand round #{round}
+                </a>
               </p>
               <button
                 type="button"
