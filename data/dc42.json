@@ -226,6 +226,7 @@
     }
   ],
   "sessionOverrides": [
+    { "templateId": "st-football-thu", "date": "2026-12-30", "hidden": true },
     {
       "templateId": "st-football-thu",
       "date": "2026-11-04",

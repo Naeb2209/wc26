@@ -83,6 +83,8 @@ Huỷ hoặc đổi một buổi cụ thể thì thêm vào `sessionOverrides[]`
 { "templateId": "st-football-thu", "date": "2026-09-09", "cancelled": true, "reason": "Sân sửa mặt cỏ" }
 ```
 
+**Ẩn hẳn một buổi** (khác huỷ — huỷ vẫn hiện chữ "Đã huỷ"): thêm `"hidden": true` vào override của ngày đó. Buổi đó biến mất khỏi trang như chưa từng có; tuần sau vẫn hiện bình thường. VD: `{ "templateId": "st-football-thu", "date": "2026-12-30", "hidden": true }`.
+
 Override cũng ghi đè được `venueId`, `start`, `end`, `capacity`, `note`.
 
 **Buổi một lần (không lặp):** thêm `"only"` vào mẫu — một ngày `"2026-12-29"` hoặc mảng ngày. Mẫu đó chỉ sinh
