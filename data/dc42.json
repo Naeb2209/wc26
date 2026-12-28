@@ -200,16 +200,16 @@
       "weekday": 2,
       "only": "2026-12-29",
       "splitTeams": 2,
-      "split": "2026-12-28T16:45",
+      "split": "2026-12-28T17:45",
       "pots": [
         ["m28", "SV60"],
-        ["Nam", "m30"],
+        ["Duy", "m30"],
         ["Bean", "How"],
         ["Nicky", "Tai"],
-        ["Umano", "Huy"],
+        ["m27", "Huy"],
         ["Hoàng", "Đạt G"],
-        ["FuDon", "Duy"],
-        ["m27", "ken Bạc"]
+        ["FuDon", "ken Bạc"],
+        ["Nhân"]
       ],
       "start": "18:10",
       "end": "19:40",
