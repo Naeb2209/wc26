@@ -15,9 +15,11 @@ import {
   weekdayOf,
 } from "@/lib/dc42";
 import { getRsvp, rosterOf } from "@/lib/dc42-rsvp";
+import { mvpSummary } from "@/lib/mvp";
 import { sessionWeather } from "@/lib/weather";
 import { Chip, EmptyState, PageHeader, Section, Stat } from "@/components/hub/ui";
 import SportNav from "@/components/hub/SportNav";
+import MvpVote from "@/components/hub/MvpVote";
 import SessionResult, { SessionLineup } from "@/components/hub/SessionResult";
 import SessionWeather from "@/components/hub/SessionWeather";
 import TeamDraw from "@/components/hub/TeamDraw";
@@ -41,7 +43,7 @@ export default async function SessionPage({ params }) {
   // Chặn đường dẫn lệch môn, ví dụ buổi cầu lông nằm dưới /the-thao/bong-da.
   if (!sp || !s || s.sport !== sp.id) notFound();
 
-  const [rsvp, weather] = await Promise.all([getRsvp(s.id), sessionWeather(s)]);
+  const [rsvp, weather, mvp] = await Promise.all([getRsvp(s.id), sessionWeather(s), mvpSummary(s)]);
   const { going, out } = rosterOf(s, rsvp);
   const result = sessionResult(s);
   const word = scoreWord(s.sport);
@@ -99,6 +101,15 @@ export default async function SessionPage({ params }) {
             }
           />
         )}
+
+        {mvp ? (
+          <MvpVote
+            sessionId={s.id}
+            teams={result.table}
+            initial={mvp}
+            untilText={new Date(mvp.until + 7 * 3600000).toISOString().slice(0, 19)}
+          />
+        ) : null}
 
         {/* Ai đi / ai báo vắng — phần này đúng cho cả buổi chưa đá lẫn buổi đã đá.
             Buổi huỷ thì danh sách chỉ còn là người đã chốt đi, không ai ra sân cả. */}

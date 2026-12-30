@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { fmtDate, fmtTime, formatFee, hasFixedTeams, relativeDay, splitAt, splitsTeams, weekdayOf, WEEKDAYS } from "@/lib/dc42";
+import { fmtDate, fmtTime, formatFee, hasFixedTeams, memberName, relativeDay, splitAt, splitsTeams, weekdayOf, WEEKDAYS } from "@/lib/dc42";
 import { Card, Chip, EmptyState, SportChip } from "./ui";
 import SessionResult, { SessionLineup } from "./SessionResult";
 import SessionWeather from "./SessionWeather";
@@ -22,7 +22,7 @@ const ROW_LABEL = "w-[64px] shrink-0 font-dc-display text-[10px] font-bold upper
    Buổi sắp tới: thẻ đầy đủ, có danh sách đăng ký và hai nút điểm danh.
    Buổi đã đá: thẻ gọn xếp hai cột, chỉ bảng đội + hiệu số; bấm vào thẻ mở trang buổi. */
 
-export default function SessionList({ sessions, members, templates, shared, sportSlug, farmKing, streaks }) {
+export default function SessionList({ sessions, members, templates, shared, sportSlug, farmKing, streaks, mvpBoard }) {
   // Ai đang đăng nhập + modal đăng nhập dùng chung toàn site (AuthProvider ở layout).
   const { user, setUser, openAuth } = useAuth();
   const me = user?.memberId || "";
@@ -100,6 +100,8 @@ export default function SessionList({ sessions, members, templates, shared, spor
           {streaks}
         </div>
       ) : null}
+
+      {mvpBoard}
 
       <LoginBox shared={shared} />
 
@@ -291,6 +293,17 @@ export default function SessionList({ sessions, members, templates, shared, spor
                       <span className="text-dc-ink-2/60">/{s.capacity}</span>
                     </p>
                   </div>
+
+                  {s.mvp?.open || s.mvp?.winners?.length ? (
+                    <p className="flex items-center gap-1.5 text-[13px] font-bold text-dc-gold">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[16px]">
+                        {s.mvp.open ? "how_to_vote" : "trophy"}
+                      </span>
+                      {s.mvp.open
+                        ? "Đang vote cầu thủ hay nhất"
+                        : `Hay nhất trận: ${s.mvp.winners.map((id) => nameOf[id] || memberName(id)).join(" · ")}`}
+                    </p>
+                  ) : null}
 
                   {s.cancelled ? (
                     <p className="text-[12.5px] text-dc-ink-2">Đã huỷ{s.cancelReason ? ` · ${s.cancelReason}` : ""}</p>

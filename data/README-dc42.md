@@ -221,6 +221,18 @@ Buổi đã đá thì khai `teams[]` (2 hoặc 3 đội) + `matches[]` vào chí
   có kết quả. Buổi không khai `matches` thì không tính, nên muốn ai đó lên bảng vàng
   phải khai kết quả buổi đó.
 
+### Vote cầu thủ hay nhất trận
+
+Buổi bóng đá có `teams[]` + `matches[]` thì trang buổi tự mở vote, **đóng sau giờ đá xong 48 tiếng**. Nhập
+kết quả trễ, hoặc muốn giờ khác, thì khai `"voteUntil": "2027-01-08T12:00:00"` trong override của ngày đó.
+
+- Ai có tài khoản cũng vote được, mỗi người một phiếu, đổi được tới lúc đóng, không vote cho bản thân.
+- Đang mở chỉ hiện tổng số phiếu; đóng rồi mới hiện kết quả. Bằng phiếu nhau thì đồng hạng.
+- Web tự tra tài khoản nào là cầu thủ nào; không ra thì hỏi người đó một lần rồi khoá lại. Có ai nhận
+  sai thì khai `"playerOf": { "<username>": "<mã hoặc tên trong đội hình>" }` ở gốc dc42.json — khai ở đây
+  luôn thắng.
+- Phiếu lưu ở KV: `dc42:mvp:<templateId>@<YYYY-MM-DD>`, người tự nhận lưu ở `dc42:players`.
+
 ## Thêm một giải
 
 - `status`: `running` | `finished` | `upcoming`
