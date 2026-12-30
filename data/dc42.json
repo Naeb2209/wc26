@@ -461,6 +461,7 @@
     {
       "templateId": "st-football-t3-add",
       "date": "2026-12-29",
+      "voteUntil": "2026-12-30T18:00:00",
       "teams": [
         { "id": "sang", "name": "Áo sáng", "color": "light", "members": ["m34", "m29", "m32", "Tai", "m27", "Hoàng", "Khả", "Nhân"] },
         { "id": "toi", "name": "Áo tối", "color": "dark", "members": ["m28", "m30", "Bean", "m31", "m22", "Đạt G", "m25"] }
