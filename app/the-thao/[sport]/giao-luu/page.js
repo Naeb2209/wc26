@@ -23,6 +23,7 @@ import { PageHeader, Section } from "@/components/hub/ui";
 import SportNav from "@/components/hub/SportNav";
 import SessionList from "@/components/hub/SessionList";
 import FarmKing from "@/components/hub/FarmKing";
+import MvpBanner from "@/components/hub/MvpBanner";
 import MvpBoard from "@/components/hub/MvpBoard";
 import StreakBoard from "@/components/hub/StreakBoard";
 
@@ -119,15 +120,18 @@ export default async function SportSessionsPage({ params }) {
           shared={kvConfigured()}
           sportSlug={sp.slug}
           farmKing={farm ? <FarmKing data={farm} sport={sp.id} year={year} from={from} /> : null}
-          mvpBoard={
-            <MvpBoard
-              data={mvpBoard(sessions)}
+          mvpBoard={boards ? (
+            <MvpBoard data={mvpBoard(sessions, year)} year={year} />
+          ) : null}
+          mvpBanner={
+            <MvpBanner
               voting={sessions
                 .filter((s) => s.mvp?.open)
                 .map((s) => ({
                   id: s.id,
                   date: s.date,
                   total: s.mvp.total,
+                  until: s.mvp.until,
                   href: `/the-thao/${sp.slug}/giao-luu/${encodeURIComponent(s.id)}`,
                 }))}
             />

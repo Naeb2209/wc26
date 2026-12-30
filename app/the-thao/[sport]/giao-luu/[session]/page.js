@@ -69,6 +69,15 @@ export default async function SessionPage({ params }) {
       />
 
       <Section>
+        {mvp ? (
+          <MvpVote
+            sessionId={s.id}
+            teams={result.table}
+            initial={mvp}
+            untilText={new Date(mvp.until + 7 * 3600000).toISOString().slice(0, 19)}
+          />
+        ) : null}
+
         <div className="mb-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Stat label={s.cancelled ? "Đã chốt" : "Có mặt"} value={`${going.length}/${s.capacity}`} />
           <Stat label="Tiền sân" value={formatFee(s.fee)} />
@@ -101,15 +110,6 @@ export default async function SessionPage({ params }) {
             }
           />
         )}
-
-        {mvp ? (
-          <MvpVote
-            sessionId={s.id}
-            teams={result.table}
-            initial={mvp}
-            untilText={new Date(mvp.until + 7 * 3600000).toISOString().slice(0, 19)}
-          />
-        ) : null}
 
         {/* Ai đi / ai báo vắng — phần này đúng cho cả buổi chưa đá lẫn buổi đã đá.
             Buổi huỷ thì danh sách chỉ còn là người đã chốt đi, không ai ra sân cả. */}

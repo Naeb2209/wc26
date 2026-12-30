@@ -231,6 +231,8 @@ kết quả trễ, hoặc muốn giờ khác, thì khai `"voteUntil": "2027-01-0
 - Web tự tra tài khoản nào là cầu thủ nào; không ra thì hỏi người đó một lần rồi khoá lại. Có ai nhận
   sai thì khai `"playerOf": { "<username>": "<mã hoặc tên trong đội hình>" }` ở gốc dc42.json — khai ở đây
   luôn thắng.
+- Bảng **Top MVP** ở trang Giao lưu cộng các buổi đã đóng vote trong năm: xếp theo số lần hay nhất, bằng
+  nhau thì theo tổng phiếu.
 - Phiếu lưu ở KV: `dc42:mvp:<templateId>@<YYYY-MM-DD>`, người tự nhận lưu ở `dc42:players`.
 
 ## Thêm một giải

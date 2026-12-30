@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { fmtDate, fmtTime, memberName } from "@/lib/dc42";
 import { useAuth } from "./AuthProvider";
+import Countdown from "./Countdown";
 
-/* Vote cầu thủ hay nhất trận, nằm dưới kết quả ở trang buổi. Đang mở thì chỉ hiện tổng số phiếu,
+/* Vote cầu thủ hay nhất trận, nằm đầu trang buổi. Đang mở thì chỉ hiện tổng số phiếu,
    đóng rồi mới lộ kết quả. Luật vote (một phiếu, không tự vote) do server giữ — xem lib/mvp.js. */
 
 const label = "font-dc-display text-[11px] font-bold uppercase tracking-[0.18em]";
@@ -33,6 +34,16 @@ export default function MvpVote({ sessionId, teams, initial, untilText }) {
     };
   }, [ready, user?.username, sessionId]);
 
+  // Hết giờ: hỏi server để lộ kết quả, khỏi bắt người xem F5.
+  async function close() {
+    try {
+      const d = await fetch(`/api/mvp?sessionId=${encodeURIComponent(sessionId)}`, { cache: "no-store" }).then((r) => r.json());
+      if (d.ok) setState(d);
+    } catch {
+      /* mất mạng -> Countdown gọi lại sau 5 giây */
+    }
+  }
+
   async function vote(pick) {
     if (!user) return openAuth("login", "Đăng nhập (hoặc đăng ký nếu là lần đầu) để vote.");
     if (user.needsPassword) return openAuth("password", "Đặt mật khẩu riêng trước, xong là vote được ngay.");
@@ -59,7 +70,7 @@ export default function MvpVote({ sessionId, teams, initial, untilText }) {
     if (!state.winners?.length) return null;
     const top = state.rows[0].votes;
     return (
-      <div className="mt-7 overflow-hidden rounded-2xl border border-dc-gold/40 bg-dc-gold-soft">
+      <div className="mb-7 overflow-hidden rounded-2xl border border-dc-gold/40 bg-dc-gold-soft">
         <div className="flex items-center justify-between gap-4 bg-dc-gold px-5 py-4 text-white">
           <div className="min-w-0">
             <p className={`${label} flex items-center gap-1.5 text-white/80`}>
@@ -125,15 +136,21 @@ export default function MvpVote({ sessionId, teams, initial, untilText }) {
     ));
 
   return (
-    <div className="mt-7 rounded-2xl border border-dc-gold/40 bg-dc-gold-soft p-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <div className="mb-7 rounded-2xl border border-dc-gold/40 bg-dc-gold-soft p-5">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <h2 className={`${label} flex items-center gap-1.5 text-dc-gold`}>
           <span aria-hidden="true" className="material-symbols-outlined text-[17px]">how_to_vote</span>
           Vote cầu thủ hay nhất trận
         </h2>
-        <p className="text-[12.5px] tabular-nums text-dc-ink-2">
-          {state.total} phiếu · đóng lúc {fmtTime(untilText)}, {fmtDate(untilText)}
-        </p>
+        <div className="text-[12.5px] tabular-nums text-dc-ink-2 sm:text-right">
+          <p>
+            Đóng vote sau{" "}
+            <Countdown until={state.until} onEnd={close} className="ml-1 font-dc-display text-[22px] font-bold leading-none text-dc-ink" />
+          </p>
+          <p className="mt-1">
+            {state.total} phiếu · đóng lúc {fmtTime(untilText)}, {fmtDate(untilText)}
+          </p>
+        </div>
       </div>
 
       {asking ? (

@@ -22,7 +22,7 @@ const ROW_LABEL = "w-[64px] shrink-0 font-dc-display text-[10px] font-bold upper
    Buổi sắp tới: thẻ đầy đủ, có danh sách đăng ký và hai nút điểm danh.
    Buổi đã đá: thẻ gọn xếp hai cột, chỉ bảng đội + hiệu số; bấm vào thẻ mở trang buổi. */
 
-export default function SessionList({ sessions, members, templates, shared, sportSlug, farmKing, streaks, mvpBoard }) {
+export default function SessionList({ sessions, members, templates, shared, sportSlug, farmKing, streaks, mvpBoard, mvpBanner }) {
   // Ai đang đăng nhập + modal đăng nhập dùng chung toàn site (AuthProvider ở layout).
   const { user, setUser, openAuth } = useAuth();
   const me = user?.memberId || "";
@@ -93,6 +93,9 @@ export default function SessionList({ sessions, members, templates, shared, spor
 
   return (
     <div className="flex flex-col gap-8">
+      {/* Vote có hạn giờ nên đứng trên cùng. */}
+      {mvpBanner}
+
       {/* Hai bảng vàng mở đầu trang: ghi nhiều nhất và đi đều nhất. Có đủ cả hai thì xếp cạnh nhau. */}
       {farmKing || streaks ? (
         <div className={`grid gap-3 ${farmKing && streaks ? "lg:grid-cols-2" : ""}`}>
