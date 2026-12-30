@@ -26,8 +26,16 @@ import StreakBoard from "@/components/hub/StreakBoard";
 
 export const dynamic = "force-dynamic";
 
-// Số tuần đã đá còn giữ lại trên trang.
+// Số tuần đã đá còn giữ lại trên trang, tối thiểu.
 const PAST_WEEKS = 4;
+
+/* Môn có mốc `statsFrom` thì hiện mọi buổi từ mốc đó: Vua farm gà và Giữ chuỗi đếm từ đấy,
+   danh sách bên dưới phải đủ đúng bấy nhiêu buổi, không thì hai chỗ nói hai con số. */
+function pastWeeks(from) {
+  if (!from) return PAST_WEEKS;
+  const days = (Date.parse(toIsoDate(todayVn())) - Date.parse(from)) / 86400000;
+  return Math.max(PAST_WEEKS, Math.ceil(days / 7) || 0);
+}
 
 // Môn đã bật hai bảng nội bộ (Vua farm gà + Giữ chuỗi). Hai bảng chỉ đúng khi sổ điểm
 // danh, kết quả buổi và các buổi huỷ đều được ghi đều tay; môn chưa theo kịp thì để
@@ -50,6 +58,7 @@ export default async function SportSessionsPage({ params }) {
   if (!sp) notFound();
 
   const hub = getHub();
+  const from = statsFrom(sp.id);
   // Buổi của tuần đang tới (mỗi mẫu đúng một lần) rồi tới các tuần đã đá, mới nhất lên trước.
   const withRoster = async (s, past) => {
     const [overrides, weather] = await Promise.all([getRsvp(s.id), past ? null : sessionWeather(s)]);
@@ -59,7 +68,7 @@ export default async function SportSessionsPage({ params }) {
   // Chỉ giữ buổi đã qua có gì để kể: có kết quả, có đội hình chốt, hoặc đã khai huỷ. Buổi sinh ra từ mẫu
   // lặp mà chưa ai nhập gì thì bày lên cũng chỉ là thẻ rỗng, còn tuần huỷ mà giấu đi
   // thì cả tuần đó biến mất khỏi trang như chưa từng có.
-  const played = pastSessionsOf(sp.id, PAST_WEEKS).filter(
+  const played = pastSessionsOf(sp.id, pastWeeks(from)).filter(
     (s) => s.cancelled || (s.matches || []).length > 0 || hasFixedTeams(s)
   );
   const sessions = await Promise.all([
@@ -71,7 +80,6 @@ export default async function SportSessionsPage({ params }) {
   const members = (hub.members || []).filter((m) => (m.sports || []).includes(sp.id));
 
   const boards = INTERNAL_BOARDS.includes(sp.id);
-  const from = statsFrom(sp.id);
 
   // Vua farm gà tính trên cả năm, không bó trong cửa sổ vài tuần của danh sách bên dưới.
   // Chưa có năm nào có kết quả thì lấy năm của mốc để khối mở hàng còn ghi đúng mùa.
@@ -93,7 +101,7 @@ export default async function SportSessionsPage({ params }) {
         eyebrow={`${sp.name} · Giao lưu`}
         title="Kèo hằng tuần"
         lede={`${templates.length} buổi ${sp.name.toLowerCase()} cố định mỗi tuần. Bấm điểm danh để ban tổ chức chốt sân — hết chỗ thì nút tự khoá.${
-          played.length ? ` Dưới buổi sắp tới là ${played.length} buổi gần nhất.` : ""
+          played.length ? ` Dưới buổi sắp tới là ${played.length} buổi đã qua.` : ""
         }`}
       />
 
